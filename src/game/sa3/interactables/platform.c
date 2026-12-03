@@ -47,22 +47,13 @@ const u16 sPlatformAnimsDefault[8][3] = {
 };
 
 const u16 sPlatformAnimsHubworld[7][3] = {
-    { ANIM_965, ZONE_1, 10 },
-    { ANIM_965, ZONE_2, 10 },
-    { ANIM_965, ZONE_3, 10 },
-    { ANIM_965, ZONE_4, 10 },
-    { ANIM_965, ZONE_5, 10 },
-    { ANIM_965, ZONE_6, 10 },
-    { ANIM_965, ZONE_7, 10 },
+    { ANIM_965, ZONE_1, 10 }, { ANIM_965, ZONE_2, 10 }, { ANIM_965, ZONE_3, 10 }, { ANIM_965, ZONE_4, 10 },
+    { ANIM_965, ZONE_5, 10 }, { ANIM_965, ZONE_6, 10 }, { ANIM_965, ZONE_7, 10 },
 };
 
 const u16 gUnknown_080CF4F2[7][3] = {
-    { ANIM_PLATFORM_1_1, 0, 18 },
-    { ANIM_PLATFORM_2, 0, 18 },
-    { ANIM_PLATFORM_CRUMBLING_3_IDLE, 0, 18 },
-    { ANIM_PLATFORM_4_1, 0, 18 },
-    { ANIM_PLATFORM_5_1, 0, 18 },
-    { ANIM_PLATFORM_BOSS_6, 0, 18 },
+    { ANIM_PLATFORM_1_1, 0, 18 }, { ANIM_PLATFORM_2, 0, 18 },   { ANIM_PLATFORM_CRUMBLING_3_IDLE, 0, 18 },
+    { ANIM_PLATFORM_4_1, 0, 18 }, { ANIM_PLATFORM_5_1, 0, 18 }, { ANIM_PLATFORM_BOSS_6, 0, 18 },
     { ANIM_PLATFORM_CA, 0, 18 },
 };
 
