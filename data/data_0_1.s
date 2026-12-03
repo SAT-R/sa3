@@ -6,21 +6,26 @@
 
 .section .rodata
 
-    .global gUnknown_080CF468
-gUnknown_080CF468:
-    .byte 0x78, 0x90, 0xA8, 0xC0, 0xD8, 0xF0, 0xFF, 0x78
-
-    .global gUnknown_080CF470
-gUnknown_080CF470:
-    .incbin "baserom_sa3.gba", 0x000CF470, 0x28
-
     .global sPlatformAnimsDefault
 sPlatformAnimsDefault:
-    .incbin "baserom_sa3.gba", 0x000CF498, 0x30
+    .short 871, 1, 36
+    .short 887, 0, 40
+    .short 909, 0, 36
+    .short 964, 0, 36
+    .short 974, 0, 36
+    .short 937, 1, 36
+    .short 932, 1, 36
+    .short 888, 0, 40
 
     .global sPlatformAnimsHubworld
 sPlatformAnimsHubworld:
-    .incbin "baserom_sa3.gba", 0x000CF4C8, 0x2A
+    .short 965, 0, 10
+    .short 965, 1, 10
+    .short 965, 2, 10
+    .short 965, 3, 10
+    .short 965, 4, 10
+    .short 965, 5, 10
+    .short 965, 6, 10
 
     .global gUnknown_080CF4F2
 gUnknown_080CF4F2:

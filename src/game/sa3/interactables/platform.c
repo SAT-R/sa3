@@ -414,7 +414,7 @@ bool16 sub_802F2C8(void)
     }
 }
 
-// (99.47%) https://decomp.me/scratch/dxwOr
+// (99.47%) https://decomp.me/scratch/XXByX
 // TODO: The non-match of this is basically the same as Task_802F698.
 //       So if one of them gets a match, the other one's should be free.
 //       It's about the multiple "Platform" pointers being accessed differently.
@@ -459,9 +459,7 @@ NONMATCH("asm/non_matching/game/interactables/platform__Task_802F368.inc", void 
                         Player_HitWithoutRingsUpdate(p);
                     }
                 }
-            } else if (!platform2->flags_3) {
-                continue;
-            } else if (res & 0x20000) {
+            } else if (platform2->flags_3 && res & 0x20000) {
                 if (p->moveState & MOVESTATE_GRAVITY_SWITCHED) {
                     p->qWorldY += -Q(4) + Q_8_8(res);
                 } else {
@@ -543,7 +541,7 @@ NONMATCH("asm/non_matching/game/interactables/platform__Task_802F368.inc", void 
 }
 END_NONMATCH
 
-// (99,47%) https://decomp.me/scratch/F6jFq
+// (99,47%) https://decomp.me/scratch/BytA3
 // TODO: The non-match of this is basically the same as Task_802F368.
 //       So if one of them gets a match, the other one's should be free.
 //       It's about the multiple "Platform" pointers being accessed differently.
@@ -590,9 +588,7 @@ NONMATCH("asm/non_matching/game/interactables/platform__Task_802F698.inc", void 
                         Player_HitWithoutRingsUpdate(p);
                     }
                 }
-            } else if (!platform2->flags_3) {
-                continue;
-            } else if (res & 0x20000) {
+            } else if (platform2->flags_3 && res & 0x20000) {
                 if (p->moveState & MOVESTATE_GRAVITY_SWITCHED) {
                     p->qWorldY += -Q(4) + Q_8_8(res);
                 } else {

@@ -5,6 +5,26 @@
 
 extern const s16 gSineTable[1280];
 
+#define UNITVEC2_0_DEG_X   +1.0 // = cos(0°)
+#define UNITVEC2_0_DEG_Y   +0.0 // = sin(0°)
+#define UNITVEC2_45_DEG_X  +0.70710678118654752440084436210485 // = cos(45°)
+#define UNITVEC2_45_DEG_Y  +0.70710678118654752440084436210485 // = sin(45°)
+#define UNITVEC2_90_DEG_X  +0.0 // = cos(90°)
+#define UNITVEC2_90_DEG_Y  +1.0 // = sin(90°)
+#define UNITVEC2_135_DEG_X -0.70710678118654752440084436210485 // = cos(135°)
+#define UNITVEC2_135_DEG_Y +0.70710678118654752440084436210485 // = sin(135°)
+#define UNITVEC2_180_DEG_X -1.0 // = cos(180°)
+#define UNITVEC2_180_DEG_Y -0.0 // = sin(180°)
+#define UNITVEC2_225_DEG_X -0.70710678118654752440084436210485 // = cos(225°)
+#define UNITVEC2_225_DEG_Y -0.70710678118654752440084436210485 // = sin(225°)
+#define UNITVEC2_270_DEG_X +0.0 // = cos(270°)
+#define UNITVEC2_270_DEG_Y -1.0 // = sin(270°)
+#define UNITVEC2_315_DEG_X +0.70710678118654752440084436210485 // = cos(315°)
+#define UNITVEC2_315_DEG_Y -0.70710678118654752440084436210485 // = sin(315°)
+
+#define UNITVEC2_X(angle) UNITVEC2_##angle##_DEG_X // Counter-clockwise
+#define UNITVEC2_Y(angle) UNITVEC2_##angle##_DEG_Y // Counter-clockwise
+
 #define SIN_PERIOD 1024u
 
 #define CLAMP_SIN_PERIOD(val)                                                                                                              \

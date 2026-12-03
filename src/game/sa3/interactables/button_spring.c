@@ -41,8 +41,22 @@ void sub_80336A0(u8 direction, Sprite *s);
 void sub_8033A30(struct Task *t);
 
 extern void sub_8007044(Player *p);
-extern u8 gUnknown_080CF468[];
-extern s16 gUnknown_080CF470[][2];
+const ALIGNED(4) u8 gUnknown_080CF468[] = { 120, 144, 168, 192, 216, 240, 255, 120 };
+
+// NOTE: Mirrored along the x-axis,
+//       because Camera coordinates are from top-left, not bottom-left
+const s16 gQSpringDirectionNormals[10][2] = {
+    { +Q(UNITVEC2_X(90)), -Q(UNITVEC2_Y(90)) }, //
+    { +Q(UNITVEC2_X(270)), -Q(UNITVEC2_Y(270)) }, //
+    { +Q(UNITVEC2_X(0)), -Q(UNITVEC2_Y(0)) }, //
+    { +Q(UNITVEC2_X(180)), -Q(UNITVEC2_Y(180)) }, //
+    { +Q(UNITVEC2_X(45)), -Q(UNITVEC2_Y(45)) }, //
+    { +Q(UNITVEC2_X(315)), -Q(UNITVEC2_Y(315)) }, //
+    { +Q(UNITVEC2_X(135)), -Q(UNITVEC2_Y(135)) }, //
+    { +Q(UNITVEC2_X(225)), -Q(UNITVEC2_Y(225)) }, //
+    { +Q(UNITVEC2_X(45)), -Q(UNITVEC2_Y(45)) }, //
+    { +Q(UNITVEC2_X(135)), -Q(UNITVEC2_Y(135)) }, //
+};
 
 void CreateSpringEnabledByButton(u8 direction, MapEntity *me, u16 regionX, u16 regionY, u8 id)
 {
@@ -106,7 +120,7 @@ void sub_8033374(void)
         s->variant = variant + 1;
         spring->unk36 = 1;
     } else if (!GetBit(gStageData.springTimerEnableBits, spring->unk35)) {
-        if ((s->variant == variant + 2) && (spring->unk36 == 1) && (1)) {
+        if ((s->variant == variant + 2) && (spring->unk36 == 1)) {
             s->variant = variant + 4;
             spring->unk36 = 0;
         }
@@ -186,16 +200,16 @@ void sub_8033374(void)
                 }
 
                 {
-                    s16 dirX = gUnknown_080CF470[spring->direction][0];
-                    s16 dirY = gUnknown_080CF470[spring->direction][1];
+                    s16 qDirX = gQSpringDirectionNormals[spring->direction][0];
+                    s16 qDirY = gQSpringDirectionNormals[spring->direction][1];
                     p->charFlags.unk2C_04 = 1;
 
-                    if (dirX != 0) {
-                        p->qSpeedAirX = (gUnknown_080CF468[spring->unk37] * dirX) >> 4;
+                    if (qDirX != 0) {
+                        p->qSpeedAirX = (gUnknown_080CF468[spring->unk37] * qDirX) >> 4;
                     }
 
-                    if (dirY != 0) {
-                        p->qSpeedAirY = (gUnknown_080CF468[spring->unk37] * dirY) >> 4;
+                    if (qDirY != 0) {
+                        p->qSpeedAirY = (gUnknown_080CF468[spring->unk37] * qDirY) >> 4;
                     }
 
                     if (p->moveState & MOVESTATE_GRAVITY_SWITCHED) {

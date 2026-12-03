@@ -238,7 +238,7 @@ extern Strc_03001BF0 gUnknown_03001BF0;
 
 extern u16 gMedalTimes[][2];
 extern u8 gUnknown_080CF468[];
-extern s16 gUnknown_080CF470[][2];
+extern s16 gQSpringDirectionNormals[][2];
 const s16 gUnknown_080CE5B8[9] = {
     Q(6.00), Q(6.375), Q(6.75), Q(7.125), Q(7.50), Q(7.875), Q(8.25), Q(8.625), Q(9.00),
 }; // Spindash accel related
@@ -4696,8 +4696,8 @@ void sub_8009D74(Player *p)
     p->moveState &= ~(MOVESTATE_10000000 | MOVESTATE_IGNORE_INPUT);
     p->moveState |= 4;
     p->moveState |= moveState;
-    qSpeedFactorX = gUnknown_080CF470[temp_r7][0];
-    qSpeedFactorY = gUnknown_080CF470[temp_r7][1];
+    qSpeedFactorX = gQSpringDirectionNormals[temp_r7][0];
+    qSpeedFactorY = gQSpringDirectionNormals[temp_r7][1];
 
     if (MOVESTATE_GRAVITY_SWITCHED & p->moveState) {
         qSpeedFactorY = -qSpeedFactorY;

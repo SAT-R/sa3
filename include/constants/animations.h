@@ -83,9 +83,9 @@
 #define ANIM_PLATFORM_RAISING_WHEEL    884 // 0: Still, 1: Rotating, 2: Platform
 #define ANIM_SEESAW_1                  885
 #define ANIM_ACCORDION_SPRING_2        886
-#define ANIM_PLATFORM_LONG_2_1         888
+#define ANIM_PLATFORM_TALL_2_1         888
 #define ANIM_PLATFORM_2                889
-#define ANIM_PLATFORM_LONG_2_2         890
+#define ANIM_PLATFORM_TALL_2_2         890
 #define ANIM_BUNGEE_CORD               891
 #define ANIM_SUNSET_BRIDGE             892
 #define ANIM_PLATFORM_2_2              893
