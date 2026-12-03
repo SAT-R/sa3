@@ -83,6 +83,7 @@
 #define ANIM_PLATFORM_RAISING_WHEEL    884 // 0: Still, 1: Rotating, 2: Platform
 #define ANIM_SEESAW_1                  885
 #define ANIM_ACCORDION_SPRING_2        886
+#define ANIM_PLATFORM_WIDE_2_1         887
 #define ANIM_PLATFORM_TALL_2_1         888
 #define ANIM_PLATFORM_2                889
 #define ANIM_PLATFORM_TALL_2_2         890
@@ -160,9 +161,14 @@
 #define ANIM_BREAKABLE_WALL_5          954
 #define ANIM_SUCTION_STREAM_HORIZONTAL 955
 #define ANIM_SUCTION_STREAM_VERTICAL   956
+#define ANIM_PLATFORM_5_1              957
+#define ANIM_PLATFORM_5_2              958
 #define ANIM_BOSS_7_WIDE_PLATFORM      959
 #define ANIM_BOSS_7_NARROW_PLATFORM    961
 #define ANIM_BOSS_7_TUNNEL             962
+#define ANIM_PLATFORM_4_1              963
+#define ANIM_PLATFORM_SQUARE_4         964
+#define ANIM_965                       965
 #define ANIM_BREAKABLE_WALL_6          966
 #define ANIM_PLATFORM_CRUMBLE_6        967
 #define ANIM_SEESAW_3                  968

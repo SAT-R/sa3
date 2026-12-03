@@ -6,31 +6,6 @@
 
 .section .rodata
 
-    .global sPlatformAnimsDefault
-sPlatformAnimsDefault:
-    .short 871, 1, 36
-    .short 887, 0, 40
-    .short 909, 0, 36
-    .short 964, 0, 36
-    .short 974, 0, 36
-    .short 937, 1, 36
-    .short 932, 1, 36
-    .short 888, 0, 40
-
-    .global sPlatformAnimsHubworld
-sPlatformAnimsHubworld:
-    .short 965, 0, 10
-    .short 965, 1, 10
-    .short 965, 2, 10
-    .short 965, 3, 10
-    .short 965, 4, 10
-    .short 965, 5, 10
-    .short 965, 6, 10
-
-    .global gUnknown_080CF4F2
-gUnknown_080CF4F2:
-    .incbin "baserom_sa3.gba", 0x000CF4F2, 0x2A
-
     .global gUnknown_080CF51C
 gUnknown_080CF51C:
     .incbin "baserom_sa3.gba", 0x000CF51C, 0x50

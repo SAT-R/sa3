@@ -35,9 +35,36 @@ typedef struct {
 
 static void InitSprite(u16, u16, Sprite *);
 
-extern const u16 sPlatformAnimsDefault[8][3];
-extern const u16 sPlatformAnimsHubworld[7][3];
-extern const u16 gUnknown_080CF4F2[7][3];
+const u16 sPlatformAnimsDefault[8][3] = {
+    { ANIM_PLATFORM_1_1, 1, MAX_TILES_VARIANT(ANIM_PLATFORM_1_1, 1) },
+    { ANIM_PLATFORM_WIDE_2_1, 0, MAX_TILES(ANIM_PLATFORM_WIDE_2_1) },
+    { ANIM_PLATFORM_SQUARE_3, 0, MAX_TILES(ANIM_PLATFORM_SQUARE_3) },
+    { ANIM_PLATFORM_SQUARE_4, 0, MAX_TILES(ANIM_PLATFORM_SQUARE_4) },
+    { ANIM_PLATFORM_TS, 0, MAX_TILES(ANIM_PLATFORM_TS) },
+    { ANIM_PLATFORM_BOSS_6, 1, MAX_TILES_VARIANT(ANIM_PLATFORM_BOSS_6, 1) },
+    { ANIM_PLATFORM_CA, 1, MAX_TILES_VARIANT(ANIM_PLATFORM_CA, 1) },
+    { ANIM_PLATFORM_TALL_2_1, 0, MAX_TILES(ANIM_PLATFORM_TALL_2_1) },
+};
+
+const u16 sPlatformAnimsHubworld[7][3] = {
+    { ANIM_965, ZONE_1, 10 },
+    { ANIM_965, ZONE_2, 10 },
+    { ANIM_965, ZONE_3, 10 },
+    { ANIM_965, ZONE_4, 10 },
+    { ANIM_965, ZONE_5, 10 },
+    { ANIM_965, ZONE_6, 10 },
+    { ANIM_965, ZONE_7, 10 },
+};
+
+const u16 gUnknown_080CF4F2[7][3] = {
+    { ANIM_PLATFORM_1_1, 0, 18 },
+    { ANIM_PLATFORM_2, 0, 18 },
+    { ANIM_PLATFORM_CRUMBLING_3_IDLE, 0, 18 },
+    { ANIM_PLATFORM_4_1, 0, 18 },
+    { ANIM_PLATFORM_5_1, 0, 18 },
+    { ANIM_PLATFORM_BOSS_6, 0, 18 },
+    { ANIM_PLATFORM_CA, 0, 18 },
+};
 
 void CreateEntity_Platform(s16 kindA, s16 sharedKind, MapEntity *me, u16 regionX, u16 regionY, u8 id)
 {

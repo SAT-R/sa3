@@ -52,6 +52,12 @@
 #define ANIM_RAMP_VAR1_WIDTH                         40
 #define ANIM_RAMP_VAR1_HEIGHT                        24
 
+// 871
+#define ANIM_PLATFORM_1_1_VAR0_WIDTH                 48
+#define ANIM_PLATFORM_1_1_VAR0_HEIGHT                24
+#define ANIM_PLATFORM_1_1_VAR1_WIDTH                 48
+#define ANIM_PLATFORM_1_1_VAR1_HEIGHT                48
+
 // 872
 #define ANIM_ZONE_WARP_WIDTH                         48
 #define ANIM_ZONE_WARP_HEIGHT                        32
@@ -122,6 +128,14 @@
 #define ANIM_ACCORDION_SPRING_2_WIDTH                32
 #define ANIM_ACCORDION_SPRING_2_HEIGHT               24
 
+// 887
+#define ANIM_PLATFORM_WIDE_2_1_WIDTH                 80
+#define ANIM_PLATFORM_WIDE_2_1_HEIGHT                32
+
+// 888
+#define ANIM_PLATFORM_TALL_2_1_WIDTH                 32
+#define ANIM_PLATFORM_TALL_2_1_HEIGHT                80
+
 // 889
 #define ANIM_PLATFORM_2_WIDTH                        48
 #define ANIM_PLATFORM_2_HEIGHT                       24
@@ -185,6 +199,10 @@
 // 908 - x-mirrored
 #define ANIM_PROPELLER_BUTTON_PLATFORM_WIDTH         (64 / 2)
 #define ANIM_PROPELLER_BUTTON_PLATFORM_HEIGHT        48
+
+// 909
+#define ANIM_PLATFORM_SQUARE_3_WIDTH                 48
+#define ANIM_PLATFORM_SQUARE_3_HEIGHT                48
 
 // 910
 #define ANIM_WATER_CANNON_WIDTH                      32
@@ -322,6 +340,12 @@
 #define ANIM_CLOSING_WALL_WIDTH                      72
 #define ANIM_CLOSING_WALL_HEIGHT                     24
 
+// 932
+#define ANIM_PLATFORM_CA_VAR0_WIDTH                  48
+#define ANIM_PLATFORM_CA_VAR0_HEIGHT                 24
+#define ANIM_PLATFORM_CA_VAR1_WIDTH                  48
+#define ANIM_PLATFORM_CA_VAR1_HEIGHT                 48
+
 // 933
 #define ANIM_FALL_PLATFORM_CA_WIDTH                  48
 #define ANIM_FALL_PLATFORM_CA_HEIGHT                 16
@@ -337,6 +361,12 @@
 // 936
 #define ANIM_SPRING_6_WIDTH                          24
 #define ANIM_SPRING_6_HEIGHT                         40
+
+// 937
+#define ANIM_PLATFORM_BOSS_6_VAR0_WIDTH              48
+#define ANIM_PLATFORM_BOSS_6_VAR0_HEIGHT             24
+#define ANIM_PLATFORM_BOSS_6_VAR1_WIDTH              48
+#define ANIM_PLATFORM_BOSS_6_VAR1_HEIGHT             48
 
 // 938
 #define ANIM_PLATFORM_CRUMBLING_6_WIDTH              48
@@ -408,6 +438,10 @@
 #define ANIM_SUCTION_STREAM_VERTICAL_WIDTH           56
 #define ANIM_SUCTION_STREAM_VERTICAL_HEIGHT          24
 
+// 964
+#define ANIM_PLATFORM_SQUARE_4_WIDTH                 48
+#define ANIM_PLATFORM_SQUARE_4_HEIGHT                48
+
 // 969
 #define ANIM_WINDUP_BLOCK_7_WIDTH                    24
 #define ANIM_WINDUP_BLOCK_7_HEIGHT                   24
@@ -419,6 +453,10 @@
 #define ANIM_WINDUP_BLOCK_7_VAR2_HEIGHT              24
 #define ANIM_WINDUP_BLOCK_7_VAR3_WIDTH               24
 #define ANIM_WINDUP_BLOCK_7_VAR3_HEIGHT              8
+
+// 974
+#define ANIM_PLATFORM_TS_WIDTH                       48
+#define ANIM_PLATFORM_TS_HEIGHT                      48
 
 // 976
 #define ANIM_TOY_BALLOON_POPPED_WIDTH                32
