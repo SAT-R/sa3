@@ -30,32 +30,10 @@ typedef struct {
     /* 0x55 */ u8 flags_2 : 1;
     /* 0x55 */ u8 flags_3 : 1;
     /* 0x55 */ u8 flags_4 : 1;
-    /* 0x55 */ u8 flags_5 : 1;
+    /* 0x55 */ u8 kindA2MakeWoodPlatform : 1;
 } Platform;
 
 static void InitSprite(u16, u16, Sprite *);
-
-const u16 sPlatformAnimsDefault[8][3] = {
-    { ANIM_PLATFORM_1_1, 1, MAX_TILES_VARIANT(ANIM_PLATFORM_1_1, 1) },
-    { ANIM_PLATFORM_WIDE_2_1, 0, MAX_TILES(ANIM_PLATFORM_WIDE_2_1) },
-    { ANIM_PLATFORM_SQUARE_3, 0, MAX_TILES(ANIM_PLATFORM_SQUARE_3) },
-    { ANIM_PLATFORM_SQUARE_4, 0, MAX_TILES(ANIM_PLATFORM_SQUARE_4) },
-    { ANIM_PLATFORM_TS, 0, MAX_TILES(ANIM_PLATFORM_TS) },
-    { ANIM_PLATFORM_BOSS_6, 1, MAX_TILES_VARIANT(ANIM_PLATFORM_BOSS_6, 1) },
-    { ANIM_PLATFORM_CA, 1, MAX_TILES_VARIANT(ANIM_PLATFORM_CA, 1) },
-    { ANIM_PLATFORM_TALL_2_1, 0, MAX_TILES(ANIM_PLATFORM_TALL_2_1) },
-};
-
-const u16 sPlatformAnimsHubworld[7][3] = {
-    { ANIM_965, ZONE_1, 10 }, { ANIM_965, ZONE_2, 10 }, { ANIM_965, ZONE_3, 10 }, { ANIM_965, ZONE_4, 10 },
-    { ANIM_965, ZONE_5, 10 }, { ANIM_965, ZONE_6, 10 }, { ANIM_965, ZONE_7, 10 },
-};
-
-const u16 gUnknown_080CF4F2[7][3] = {
-    { ANIM_PLATFORM_1_1, 0, 18 }, { ANIM_PLATFORM_2, 0, 18 },   { ANIM_PLATFORM_CRUMBLING_3_IDLE, 0, 18 },
-    { ANIM_PLATFORM_4_1, 0, 18 }, { ANIM_PLATFORM_5_1, 0, 18 }, { ANIM_PLATFORM_BOSS_6, 0, 18 },
-    { ANIM_PLATFORM_CA, 0, 18 },
-};
 
 void CreateEntity_Platform(s16 kindA, s16 sharedKind, MapEntity *me, u16 regionX, u16 regionY, u8 id)
 {
@@ -115,14 +93,14 @@ void CreateEntity_Platform(s16 kindA, s16 sharedKind, MapEntity *me, u16 regionX
 
             platform->flags_2 = 0;
             platform->flags_4 = 0;
-            platform->flags_5 = 0;
+            platform->kindA2MakeWoodPlatform = 0;
         } break;
 
         case 1: {
             platform->flags_3 = 0;
             platform->flags_2 = 1;
             platform->flags_4 = 0;
-            platform->flags_5 = 0;
+            platform->kindA2MakeWoodPlatform = 0;
         } break;
 
         case 2: {
@@ -141,9 +119,9 @@ void CreateEntity_Platform(s16 kindA, s16 sharedKind, MapEntity *me, u16 regionX
             }
 
             if (me->d.uData[4] & 0x20) {
-                platform->flags_5 = 1;
+                platform->kindA2MakeWoodPlatform = 1;
             } else {
-                platform->flags_5 = 0;
+                platform->kindA2MakeWoodPlatform = 0;
             }
 
         } break;
@@ -154,7 +132,7 @@ void CreateEntity_Platform(s16 kindA, s16 sharedKind, MapEntity *me, u16 regionX
 
     SET_MAP_ENTITY_INITIALIZED(me);
 
-    InitSprite(platform->flags_lo, platform->flags_5, s);
+    InitSprite(platform->flags_lo, platform->kindA2MakeWoodPlatform, s);
 }
 
 void Task_Platform()
@@ -685,18 +663,35 @@ NONMATCH("asm/non_matching/game/interactables/platform__Task_802F698.inc", void 
 }
 END_NONMATCH
 
-static void InitSprite(u16 kindA, u16 flag5, Sprite *s)
+static void InitSprite(u16 kindA, u16 kindA2MakeWoodPlatform, Sprite *s)
 {
+    u32 flagEnableMosaic = 0;
+    const u16 animsDefault[8][3] = {
+        { ANIM_PLATFORM_1_1, 1, MAX_TILES_VARIANT(ANIM_PLATFORM_1_1, 1) },
+        { ANIM_PLATFORM_WIDE_2_1, 0, MAX_TILES(ANIM_PLATFORM_WIDE_2_1) },
+        { ANIM_PLATFORM_SQUARE_3, 0, MAX_TILES(ANIM_PLATFORM_SQUARE_3) },
+        { ANIM_PLATFORM_SQUARE_4, 0, MAX_TILES(ANIM_PLATFORM_SQUARE_4) },
+        { ANIM_PLATFORM_TS, 0, MAX_TILES(ANIM_PLATFORM_TS) },
+        { ANIM_PLATFORM_BOSS_6, 1, MAX_TILES_VARIANT(ANIM_PLATFORM_BOSS_6, 1) },
+        { ANIM_PLATFORM_CA, 1, MAX_TILES_VARIANT(ANIM_PLATFORM_CA, 1) },
+        { ANIM_PLATFORM_TALL_2_1, 0, MAX_TILES(ANIM_PLATFORM_TALL_2_1) },
+    };
+    const u16 animsHubworld[NUM_COURSE_ZONES][3] = {
+        { ANIM_965, ZONE_1, 10 }, { ANIM_965, ZONE_2, 10 }, { ANIM_965, ZONE_3, 10 }, { ANIM_965, ZONE_4, 10 },
+        { ANIM_965, ZONE_5, 10 }, { ANIM_965, ZONE_6, 10 }, { ANIM_965, ZONE_7, 10 },
+    };
+    const u16 array2[7][3] = {
+        { ANIM_PLATFORM_1_1, 0, MAX_TILES_VARIANT(ANIM_PLATFORM_1_1, 0) },
+        { ANIM_PLATFORM_2, 0, MAX_TILES_VARIANT(ANIM_PLATFORM_2, 0) },
+        { ANIM_PLATFORM_CRUMBLING_3_IDLE, 0, 18 },
+        { ANIM_PLATFORM_4_1, 0, 18 },
+        { ANIM_PLATFORM_5_1, 0, 18 },
+        { ANIM_PLATFORM_BOSS_6, 0, 18 },
+        { ANIM_PLATFORM_CA, 0, 18 },
+    };
     AnimId anim;
     u16 variant;
     u16 tileCount;
-    s32 sb = 0;
-    u16 array0[8][3];
-    u16 array1[7][3];
-    u16 array2[7][3];
-    memcpy(array0, sPlatformAnimsDefault, sizeof(array0));
-    memcpy(array1, sPlatformAnimsHubworld, sizeof(array1));
-    memcpy(array2, gUnknown_080CF4F2, sizeof(array2));
 
     if (CURRENT_GAME_MODE != GAME_MODE_MP_SINGLE_PACK) {
         if (kindA == 2) {
@@ -704,33 +699,35 @@ static void InitSprite(u16 kindA, u16 flag5, Sprite *s)
                 anim = ANIM_PLATFORM_BONUS;
                 variant = 0;
                 tileCount = MAX_TILES_VARIANT(ANIM_PLATFORM_BONUS, 0);
-            } else if (flag5) {
-                anim = array0[7][0];
-                variant = array0[7][1];
-                tileCount = array0[7][2];
+            } else if (kindA2MakeWoodPlatform) {
+                anim = animsDefault[7][0];
+                variant = animsDefault[7][1];
+                tileCount = animsDefault[7][2];
             } else {
-                anim = array0[gStageData.zone][0];
-                variant = array0[gStageData.zone][1];
-                tileCount = array0[gStageData.zone][2];
+                anim = animsDefault[gStageData.zone][0];
+                variant = animsDefault[gStageData.zone][1];
+                tileCount = animsDefault[gStageData.zone][2];
             }
-        } else if (gStageData.act == ACT_BONUS_ENEMIES) {
-            anim = ANIM_PLATFORM_BONUS;
-            variant = 1;
-            tileCount = MAX_TILES_VARIANT(ANIM_PLATFORM_BONUS, 1);
-        } else if (gStageData.act != ACT_HUB) {
-            anim = array2[gStageData.zone][0];
-            variant = array2[gStageData.zone][1];
-            tileCount = array2[gStageData.zone][2];
         } else {
-            anim = array1[gStageData.zone][0];
-            variant = array1[gStageData.zone][1];
-            tileCount = array1[gStageData.zone][2];
+            if (gStageData.act == ACT_BONUS_ENEMIES) {
+                anim = ANIM_PLATFORM_BONUS;
+                variant = 1;
+                tileCount = MAX_TILES_VARIANT(ANIM_PLATFORM_BONUS, 1);
+            } else if (gStageData.act != ACT_HUB) {
+                anim = array2[gStageData.zone][0];
+                variant = array2[gStageData.zone][1];
+                tileCount = array2[gStageData.zone][2];
+            } else {
+                anim = animsHubworld[gStageData.zone][0];
+                variant = animsHubworld[gStageData.zone][1];
+                tileCount = animsHubworld[gStageData.zone][2];
+            }
         }
     } else {
         anim = ANIM_PLATFORM_2;
         variant = 0;
-        tileCount = MAX_TILES(ANIM_PLATFORM_2);
-        sb = SPRITE_FLAG_MASK_MOSAIC;
+        tileCount = MAX_TILES_VARIANT(ANIM_PLATFORM_2, 0);
+        flagEnableMosaic = SPRITE_FLAG_MASK_MOSAIC;
     }
 
     s->tiles = VramMalloc(tileCount);
@@ -743,7 +740,7 @@ static void InitSprite(u16 kindA, u16 flag5, Sprite *s)
     s->animSpeed = SPRITE_ANIM_SPEED(1.0);
     s->palId = 0;
     s->hitboxes[0].index = -1;
-    s->frameFlags = sb | SPRITE_FLAG(PRIORITY, 1);
+    s->frameFlags = flagEnableMosaic | SPRITE_FLAG(PRIORITY, 1);
 }
 
 void CreateEntity_Platform_0_0(MapEntity *me, u16 regionX, u16 regionY, u8 id) { CreateEntity_Platform(0, 0, me, regionX, regionY, id); }

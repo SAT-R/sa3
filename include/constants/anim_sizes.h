@@ -137,8 +137,10 @@
 #define ANIM_PLATFORM_TALL_2_1_HEIGHT                80
 
 // 889
-#define ANIM_PLATFORM_2_WIDTH                        48
-#define ANIM_PLATFORM_2_HEIGHT                       24
+#define ANIM_PLATFORM_2_VAR0_WIDTH                   48
+#define ANIM_PLATFORM_2_VAR0_HEIGHT                  24
+#define ANIM_PLATFORM_2_VAR1_WIDTH                   32
+#define ANIM_PLATFORM_2_VAR1_HEIGHT                  80
 
 // 886
 #define ANIM_PLATFORM_CRUMBLING_2_WIDTH              48
