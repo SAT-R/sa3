@@ -63,6 +63,60 @@ typedef void (*PlayerCallback)(Player *p);
 #define GET_SP_PLAYER_V0(index) ((index == PLAYER_1) ? &gPlayers[gStageData.playerIndex] : &gPlayers[p->charFlags.partnerIndex])
 #define GET_SP_PLAYER_V1(index) ((index != PLAYER_1) ? &gPlayers[p->charFlags.partnerIndex] : &gPlayers[gStageData.playerIndex])
 
+typedef enum {
+    PAS_RESET = -1,
+    PAS_IDLE,
+    PAS_LOOK_UP,
+    PAS_LOOK_DOWN,
+    PAS_ICE_SLIDE = 136,
+    PAS_SHARED_OMOCHAO_PICK_PICK_UP = 163, // TODO: remove '='
+    PAS_SHARED_OMOCHAO_PICK_SIT_DOWN,
+    PAS_SHARED_COUNT,
+
+    PAS_SONIC_SOMERSAULT = PAS_SHARED_COUNT,
+
+    PAS_SUPER_SONIC_MOVE_0 = 270,
+    PAS_SUPER_SONIC_MOVE_1,
+    PAS_SUPER_SONIC_MOVE_2,
+    PAS_SUPER_SONIC_MOVE_3,
+    PAS_SUPER_SONIC_MOVE_4,
+    PAS_SUPER_SONIC_MOVE_5,
+    PAS_SUPER_SONIC_MOVE_6,
+    PAS_SUPER_SONIC_MOVE_7,
+    PAS_SUPER_SONIC_MOVE_8,
+    PAS_SUPER_SONIC_MOVE_9,
+    PAS_SUPER_SONIC_MOVE_10,
+    PAS_SUPER_SONIC_MOVE_11,
+    PAS_SUPER_SONIC_MOVE_12,
+    PAS_SUPER_SONIC_MOVE_13,
+    PAS_SUPER_SONIC_MOVE_14,
+    PAS_SUPER_SONIC_MOVE_15,
+    PAS_SUPER_SONIC_MOVE_16,
+    PAS_SUPER_SONIC_MOVE_17,
+    PAS_SUPER_SONIC_MOVE_18,
+    PAS_SUPER_SONIC_MOVE_19,
+    PAS_SUPER_SONIC_TAG_ACTION_0,
+    PAS_SUPER_SONIC_TAG_ACTION_1,
+    PAS_SUPER_SONIC_PARALYSED,
+    PAS_SUPER_SONIC_TRANSFORMATION_0,
+    PAS_SUPER_SONIC_TRANSFORMATION_1,
+    PAS_SUPER_SONIC_TRANSFORMATION_2,
+    PAS_SUPER_SONIC_TRANSFORMATION_3,
+    PAS_SUPER_SONIC_TRANSFORMATION_4,
+    PAS_SUPER_SONIC_TRANSFORMATION_5,
+    PAS_SUPER_SONIC_TRANSFORMATION_6,
+    PAS_BEO_EGGMOBILE_A,
+    PAS_BEO_EGGMOBILE_B,
+    PAS_BEO_EGGMOBILE_C,
+    PAS_BEO_EGGMOBILE_D,
+    PAS_BEO_EGGMOBILE_E,
+    PAS_BEO_EGGMOBILE_F,
+    PAS_BEO_EGGMOBILE_G,
+    PAS_BEO_EGGMOBILE_H,
+
+    PAS_COUNT
+} EPlayerAnimStatesSA3;
+
 PACKED_UNION(StateNum, {
     u16 raw;
 
@@ -208,9 +262,9 @@ struct Player {
 
         // NOTE: In rotating_handle.c:Task_80326D8 anim0 is divided by 86
         // TODO: Find meaning of that value!
-        s16 anim0; // 0x30 | Not an anim! Used as index in gUnknown_080CE7E2[charFlags.anim0][]
-        s16 anim1; // 0x32 | Previous value of anim0.
-        AnimId anim2; // 0x34 | Actually an animation index! | TODO: Rename anim2 -> anim
+        /* 0x30 */ EPlayerAnimStatesSA3 anim0; // TODO: Not an anim! Used as index in gUnknown_080CE7E2[charFlags.anim0][]
+        /* 0x32 */ s16 anim1; // Previous value of anim0.
+        /* 0x34 */ AnimId anim2; // 0x34 | Actually an animation index! | TODO: Rename anim2 -> anim
 
         // TODO: Rename state1 -> anim2Pattern
         u16 state1; // 0x36-0x37 | anim2Pattern

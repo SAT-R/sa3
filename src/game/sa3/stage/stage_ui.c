@@ -221,7 +221,7 @@ Task *sub_80215A0(void)
     s->hitboxes[0].index = -1;
     s->frameFlags = 0;
 
-    if (gStageData.zone == ZONE_UNUSED) {
+    if (gStageData.zone == ZONE_EXTRA) {
         s->variant = 5;
     }
     UpdateSpriteAnimation(s);
@@ -240,7 +240,7 @@ Task *sub_80215A0(void)
     s->hitboxes[0].index = -1;
     s->frameFlags = 0;
 
-    if (gStageData.zone == ZONE_UNUSED) {
+    if (gStageData.zone == ZONE_EXTRA) {
         s->variant = 6;
     }
     UpdateSpriteAnimation(s);

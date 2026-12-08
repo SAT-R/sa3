@@ -414,7 +414,7 @@ void sub_80043B8(void)
 
     for (i = 0; i < 4; i++, p++) {
         if ((p->charFlags.someIndex == 1) || (p->charFlags.someIndex == 4)) {
-            p->unkA8 = -1U;
+            p->unkA8 = -1;
             p->unkAC = -1;
             p->unkB0 = -1;
             p->unkB4 = -1;
@@ -2864,7 +2864,7 @@ void Player_8007620(Player *p)
     s16 temp_r1_2;
     u8 *temp_r1;
 
-    if (p->unkB8 != -1U) {
+    if (p->unkB8 != -1) {
         SongStopCheck_inline(p, SE_281);
 
         p->moveState &= ~(MOVESTATE_20000000 | MOVESTATE_2000000 | MOVESTATE_1000000 | MOVESTATE_TAG_ACTION_CHARGED | MOVESTATE_200000
@@ -4508,7 +4508,7 @@ void Player_80098D8(Player *p)
 
 void sub_80099FC(Player *p)
 {
-    s8 var_r1;
+    s8 dir;
 
     if (p->moveState & MOVESTATE_IN_AIR) {
         Player_StopSong(p, SE_GRINDING);
@@ -4521,14 +4521,14 @@ void sub_80099FC(Player *p)
         Player_801479C(p);
         sub_8016D30(p);
         sub_8014FA4(p);
-        var_r1 = +1;
+        dir = +1;
         if (p->qSpeedGround < 0) {
-            var_r1 = -1;
+            dir = -1;
         }
-        if (var_r1 < 0) {
-            p->moveState = p->moveState | 1;
+        if (dir < 0) {
+            p->moveState |= MOVESTATE_FACING_LEFT;
         } else {
-            p->moveState = p->moveState & ~1;
+            p->moveState &= ~MOVESTATE_FACING_LEFT;
         }
 
         if (sub_801480C(p) != 0) {
@@ -5073,20 +5073,20 @@ void Player_800A5B0(Player *p)
 
 void sub_800A62C(Player *p)
 {
-    s32 var_r1;
+    s32 dir;
 
     sub_8016D30(p);
     if (sub_801480C(p)) {
         Player_StopSong(p, SE_290);
 
         if (DPAD_LEFT & p->keyInput) {
-            var_r1 = 0;
+            dir = 0;
         } else {
-            var_r1 = 1;
+            dir = 1;
         }
 
         p->qSpeedAirX = Q(3);
-        if (var_r1 == 0) {
+        if (dir == 0) {
             p->qSpeedAirX = -p->qSpeedAirX;
         }
 
@@ -6304,7 +6304,7 @@ void Player_800BEE8(Player *p)
     p->charFlags.anim0 = 0x7A;
     p->charFlags.unk2C_04 = 1;
     sub_8016F28(p);
-    p->moveState |= 0x20000000;
+    p->moveState |= MOVESTATE_20000000;
     sub_8012FA0(p);
     p->callback = Player_nullsub_800EAA8;
     Player_nullsub_800EAA8(p);
@@ -6312,56 +6312,56 @@ void Player_800BEE8(Player *p)
 
 void sub_800BF78(Player *p)
 {
-    Player *temp_r0;
-    u32 temp_r4;
+    Player *partner;
+    u32 charPartner;
 
-    temp_r0 = &gPlayers[p->charFlags.partnerIndex];
-    temp_r4 = temp_r0->charFlags.character;
-    temp_r0->layer = p->layer;
-    temp_r0->moveState = (temp_r0->moveState & 0xFFFEFFFF) | (p->moveState & MOVESTATE_GRAVITY_SWITCHED);
-    if (p->moveState & 4) {
+    partner = &gPlayers[p->charFlags.partnerIndex];
+    charPartner = partner->charFlags.character;
+    partner->layer = p->layer;
+    partner->moveState = (partner->moveState & ~MOVESTATE_GRAVITY_SWITCHED) | (p->moveState & MOVESTATE_GRAVITY_SWITCHED);
+    if (p->moveState & MOVESTATE_IN_AIR) {
 #ifndef NON_MATCHING
-        register s32 var_r0 asm("r0") = temp_r4;
+        register s32 var_r0 asm("r0") = charPartner;
 #else
-        s32 var_r0 = temp_r4;
+        s32 var_r0 = charPartner;
 #endif
         switch (var_r0) {
-            case 0:
+            case SONIC:
                 sub_800C064(p);
                 break;
-            case 1:
+            case CREAM:
                 sub_800C104(p);
                 break;
-            case 2:
+            case TAILS:
                 sub_800C1FC(p);
                 break;
-            case 3:
+            case KNUCKLES:
                 sub_800C338(p);
                 break;
-            case 4:
+            case AMY:
                 sub_800F004(p);
                 break;
         }
     } else {
 #ifndef NON_MATCHING
-        register s32 var_r0 asm("r0") = temp_r4;
+        register s32 charPartner_r0 asm("r0") = charPartner;
 #else
-        s32 var_r0 = temp_r4;
+        s32 charPartner_r0 = charPartner;
 #endif
-        switch (var_r0) {
-            case 0:
+        switch (charPartner_r0) {
+            case SONIC:
                 sub_800C064(p);
                 break;
-            case 1:
+            case CREAM:
                 sub_800C104(p);
                 break;
-            case 2:
+            case TAILS:
                 sub_800EF50(p);
                 break;
-            case 3:
+            case KNUCKLES:
                 sub_800EFB0(p);
                 break;
-            case 4:
+            case AMY:
                 sub_800F004(p);
                 break;
             default:
@@ -8682,7 +8682,7 @@ void Player_800ED14(Player *p)
 
 void Player_800ED34(Player *p)
 {
-    p->charFlags.anim0 = 164;
+    p->charFlags.anim0 = PAS_SHARED_OMOCHAO_PICK_SIT_DOWN;
     p->callback = Player_800ED4C;
     Player_800ED4C(p);
 }
@@ -8927,10 +8927,10 @@ void sub_800F1C4(Player *p)
     PlayerSpriteInfo *temp_r2;
 
     sub_8012FC0(p);
-    p->moveState &= 0xFDFFFFDF;
-    p->moveState |= 2;
+    p->moveState &= ~(MOVESTATE_2000000 | MOVESTATE_COLLIDING_ENT);
+    p->moveState |= MOVESTATE_2;
     sub_8016F28(p);
-    p->charFlags.anim0 = 0x88;
+    p->charFlags.anim0 = PAS_ICE_SLIDE;
     temp_r2 = p->spriteInfoBody;
     temp_r2->s.frameFlags &= ~0x4000;
     p->charFlags.unk2D_0 = 0;
@@ -8949,7 +8949,7 @@ void Player_800F22C(Player *p)
     unk148 = p->unk148.ptr;
     Player_800D880(p);
     gStageData.rings = 50;
-    p->charFlags.anim0 = 270;
+    p->charFlags.anim0 = PAS_SUPER_SONIC_MOVE_0;
     p->charFlags.character = SONIC;
     p->framesInvincible = 0;
     p->framesInvulnerable = 0;
@@ -8969,11 +8969,11 @@ void sub_800F2B0(Player *p)
 {
     PlayerUnk148 *unk148;
     u8 *temp_r0;
-    u16 var_r0;
+    u16 keyInput;
 
     unk148 = p->unk148.ptr;
     Player_800D880(p);
-    p->charFlags.anim0 = 0x10E;
+    p->charFlags.anim0 = PAS_SUPER_SONIC_MOVE_0;
     p->qSpeedAirX = 0;
     p->qSpeedAirY = 0;
     p->unk26 = 0;
@@ -8987,19 +8987,19 @@ void sub_800F2B0(Player *p)
         BoostEngage_inline(p);
 
         if (p->charFlags.state1 == 0) {
-            p->charFlags.anim0 = 0x111;
-            return;
+            p->charFlags.anim0 = PAS_SUPER_SONIC_MOVE_3;
+        } else {
+            p->charFlags.anim0 = PAS_RESET;
         }
-        p->charFlags.anim0 = -1;
-        return;
+    } else {
+        keyInput = p->keyInput & gStageData.buttonConfig.trick;
+        if (keyInput != 0) {
+            keyInput = A_BUTTON;
+        }
+        unk148->a.unkB = keyInput;
+        SetPlayerCallback(p, Player_801086C);
+        Player_801086C(p);
     }
-    var_r0 = p->keyInput & gStageData.buttonConfig.trick;
-    if (var_r0 != 0) {
-        var_r0 = 1;
-    }
-    unk148->a.unkB = var_r0;
-    SetPlayerCallback(p, Player_801086C);
-    Player_801086C(p);
 }
 
 // TODO: anim0 indices
@@ -10507,9 +10507,9 @@ void sub_8010F38(Player *p)
     }
 
     if (p->charFlags.state1 == 0) {
-        p->charFlags.anim0 = 0x111;
+        p->charFlags.anim0 = PAS_SUPER_SONIC_MOVE_3;
     } else {
-        p->charFlags.anim0 = -1;
+        p->charFlags.anim0 = PAS_RESET;
     }
 }
 
@@ -12556,55 +12556,42 @@ extern const u16 gUnknown_080CE7E2[][2];
 
 void sub_801320C(Player *p, PlayerSpriteInfo *spriteInfoBody)
 {
-    Player *temp_r2_3;
-    Player *temp_r6;
+    Player *partner;
     Sprite2 *s;
-    s16 temp_r0_3;
-    s16 temp_r1;
-    s32 temp_r0;
-    s32 var_r0_2;
     s32 var_r7;
     u16 temp_r1_4;
-    u16 temp_r2;
-    u16 *temp_r0_2;
-    u32 temp_r0_4;
-    u32 temp_r1_3;
-    u32 temp_r1_5;
     u32 var_r0;
 
     s = &spriteInfoBody->s;
     if (p->charFlags.anim0 != -1) {
         if (p->charFlags.anim0 != p->charFlags.anim1) {
-            s16 anim0 = gUnknown_080CE7E2[p->charFlags.anim0][0];
-            s16 anim1 = gUnknown_080CE7E2[p->charFlags.anim0][1];
-            if (anim1 != -1) {
-                p->charFlags.anim2 = anim0;
-                p->charFlags.state1 = anim1;
+            AnimId anim = gUnknown_080CE7E2[p->charFlags.anim0][0];
+            s16 pattern = gUnknown_080CE7E2[p->charFlags.anim0][1];
+            if (pattern != -1) {
+                p->charFlags.anim2 = anim;
+                p->charFlags.state1 = pattern;
             }
             s->animSpeed = 0x10;
         }
-        temp_r0_3 = p->charFlags.anim0;
-        switch (temp_r0_3) {
+
+        switch (p->charFlags.anim0) {
             case 8:
                 p->charFlags.anim2 = gPlayerCharacterIdleAnims[p->charFlags.character] + 8;
-                var_r0 = p->charFlags.state0_subCount;
-                p->charFlags.state1 = (u16)var_r0;
+                p->charFlags.state1 = p->charFlags.state0_subCount;
                 sub_8014230(p, s);
                 break;
             case 250:
-                p->charFlags.anim2 = 0x2BD;
-                var_r0 = MIN(4, p->charFlags.state0_subCount);
-                p->charFlags.state1 = var_r0;
+                p->charFlags.anim2 = ANIM_GROUP__ID(SA3, CHARACTERS, AMY, RUN_2);
+                p->charFlags.state1 = MIN(4, p->charFlags.state0_subCount);
                 sub_8014230(p, s);
                 break;
             case 9:
                 p->charFlags.anim2 = gPlayerCharacterIdleAnims[p->charFlags.character] + 9;
-                var_r0 = MIN(3, p->charFlags.state0_subCount);
-                p->charFlags.state1 = var_r0;
+                p->charFlags.state1 = MIN(3, p->charFlags.state0_subCount);
                 sub_8014230(p, s);
                 break;
             default:
-                if ((p->charFlags.anim0 < 0xA5) && (p->charFlags.anim0 != -1)) {
+                if ((p->charFlags.anim0 < PAS_SHARED_COUNT) && (p->charFlags.anim0 != -1)) {
                     p->charFlags.anim2 = gUnknown_080CE7E2[p->charFlags.anim0][0] + gPlayerCharacterIdleAnims[p->charFlags.character];
                 }
                 break;
@@ -12628,39 +12615,42 @@ void sub_801320C(Player *p, PlayerSpriteInfo *spriteInfoBody)
     }
     sub_801409C(p);
     var_r7 = 0;
-    temp_r6 = &gPlayers[p->charFlags.partnerIndex];
-    if (temp_r6->charFlags.someIndex != 5) {
-        if (((s->anim == gPlayerCharacterIdleAnims[p->charFlags.character] + 0x5C)
-             || (s->anim == gPlayerCharacterIdleAnims[p->charFlags.character] + 0x5D))
-            && ((temp_r1_4 = temp_r6->charFlags.anim2, (temp_r1_4 == 0x15F)) || (temp_r1_4 == 0x19D) || (temp_r1_4 == 0x160))) {
+    partner = &gPlayers[p->charFlags.partnerIndex];
+    if (partner->charFlags.someIndex != 5) {
+        if (((s->anim == gPlayerCharacterIdleAnims[p->charFlags.character] + CHARANIM(SA3, HANGING))
+             || (s->anim == gPlayerCharacterIdleAnims[p->charFlags.character] + CHARANIM(SA3, HANGING_TURN)))
+            && (((partner->charFlags.anim2 == ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, FLY)))
+                || (partner->charFlags.anim2 == ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, FLY_TURN))
+                || (partner->charFlags.anim2 == ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, FLY_EXHAUSTED)))) {
             var_r7 = 1;
         }
-        if ((s->anim == (gPlayerCharacterIdleAnims[p->charFlags.character] + 0x5E)) && (temp_r6->charFlags.anim2 == 0x202)) {
+        if ((s->anim == (gPlayerCharacterIdleAnims[p->charFlags.character] + CHARANIM(SA3, GLIDING_ATOP)))
+            && (partner->charFlags.anim2 == ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, GLIDE))) {
             var_r7 = 1;
         }
-        if ((s->anim == (gPlayerCharacterIdleAnims[p->charFlags.character] + 0x5F)) && (temp_r6->charFlags.anim2 == 0x203)) {
+        if ((s->anim == (gPlayerCharacterIdleAnims[p->charFlags.character] + CHARANIM(SA3, GLIDING_ATOP_TURN)))
+            && (partner->charFlags.anim2 == ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, GLIDE_TURN))) {
             var_r7 = 2;
         }
 
-        if ((0x01000000 & p->moveState) && (gPlayers[p->charFlags.partnerIndex].moveState & MOVESTATE_TAG_ACTION_CHARGED)) {
+        if ((MOVESTATE_1000000 & p->moveState) && (gPlayers[p->charFlags.partnerIndex].moveState & MOVESTATE_TAG_ACTION_CHARGED)) {
             var_r7 = 3;
         }
         if (var_r7 != 0) {
-            temp_r2_3 = &gPlayers[p->charFlags.partnerIndex];
-            p->qWorldX = temp_r2_3->qWorldX;
-            p->qWorldY = temp_r2_3->qWorldY;
-            p->moveState = (-2 & p->moveState) | (temp_r2_3->moveState & 1) | p->moveState;
+            Player *partner = &gPlayers[p->charFlags.partnerIndex];
+            p->qWorldX = partner->qWorldX;
+            p->qWorldY = partner->qWorldY;
+            p->moveState |= (p->moveState & ~MOVESTATE_FACING_LEFT) | (partner->moveState & MOVESTATE_FACING_LEFT);
             if (var_r7 == 2) {
-                p->charFlags.state1 = temp_r2_3->charFlags.state1;
-                s->variant = (u8)temp_r2_3->charFlags.state1;
+                p->charFlags.state1 = partner->charFlags.state1;
+                s->variant = (u8)partner->charFlags.state1;
             }
             if (var_r7 == 3) {
-                if (temp_r2_3->moveState & 1) {
-                    var_r0_2 = p->qWorldX - Q(10);
+                if (partner->moveState & MOVESTATE_FACING_LEFT) {
+                    p->qWorldX -= Q(10);
                 } else {
-                    var_r0_2 = p->qWorldX + Q(10);
+                    p->qWorldX += Q(10);
                 }
-                p->qWorldX = var_r0_2;
             }
         }
     }
@@ -13084,8 +13074,8 @@ void sub_8013F4C(Player *p)
     s32 *var_r1_2;
     void (*callback)(Player *);
 
-    p->qWorldX = gStageData.respawnX << 8;
-    p->qWorldY = gStageData.respawnY << 8;
+    p->qWorldX = Q(gStageData.respawnX);
+    p->qWorldY = Q(gStageData.respawnY);
     if ((CURRENT_GAME_MODE != GAME_MODE_MP_SINGLE_PACK) && (gStageData.zone == 8)) {
         if (p == &gPlayers[PLAYER_1]) {
             callback = Player_800F22C;
@@ -17034,328 +17024,330 @@ const s16 gPlayerCharacterIdleAnims[NUM_CHARACTERS] = {
     [AMY] = ANIM_GROUP__ID(SA3, CHARACTERS, AMY, IDLE),
 };
 const u16 gUnknown_080CE7E2[][2] = {
+    // TODO(Jace): Use ANIM_GROUP__ID_PATTERN() / ANIM__ID_PATTERN() macros for ALL entries in here?
     // Shared anims/states
-    // TODO(Jace): Use ANIM_GROUP__ID_PATTERN() / ANIM__ID_PATTERN() macros for ALL entries in here
-    { CHARANIM(SA3, IDLE), 0 },
-    { CHARANIM(SA3, LOOK_UP), 0 },
-    { CHARANIM(SA3, LOOK_DOWN), 0 },
-    { CHARANIM(SA3, TAG_ACTION_HOLD), 0 },
-    { CHARANIM(SA3, TAG_ACTION_HOLD_LOOK_UP), 0 },
-    { CHARANIM(SA3, TAG_ACTION_HOLD_LOOK_DOWN), 0 },
-    { CHARANIM(SA3, AWAIT_INPUT_A), 0 },
-    { CHARANIM(SA3, AWAIT_INPUT_B), 0 },
-    { CHARANIM(SA3, RUN), 0 },
-    { CHARANIM(SA3, TAG_ACTION_RUN), 0 },
-    { CHARANIM(SA3, SPIN_DASH), 0 },
-    { ANIM_GROUP__ID_PATTERN(SA3, CHARACTERS, SONIC, SPIN_NEUTRAL, BALL) },
-    { CHARANIM(SA3, TURN), 0 },
-    { CHARANIM(SA3, PLY_013), 0 },
-    { CHARANIM(SA3, PLY_014), 0 },
-    { CHARANIM(SA3, PLY_015), 0 },
-    { CHARANIM(SA3, BRAKE), 0 },
-    { CHARANIM(SA3, BRAKE_SLIDING), 0 },
-    { CHARANIM(SA3, BRAKE_TAG_ACTION), 0 },
-    { CHARANIM(SA3, SPIN_JUMP_A), 0 },
-    { CHARANIM(SA3, SPIN_JUMP_B), 0 },
-    { CHARANIM(SA3, JUMP_TAG_ACTION), 0 },
-    { CHARANIM(SA3, LANDING), 0 },
-    { CHARANIM(SA3, LANDING_TAG_ACTION), 0 },
-    { CHARANIM(SA3, FALL), 0 },
-    { CHARANIM(SA3, FLY), 0 },
-    { CHARANIM(SA3, FLY_EXHAUSTED), 0 },
-    { CHARANIM(SA3, FLY_CANCEL), 0 },
-    { CHARANIM(SA3, NULL_28), 0 },
-    { CHARANIM(SA3, UNNAMED_29), 0 },
-    { CHARANIM(SA3, NULL_30), 0 },
-    { CHARANIM(SA3, NULL_31), 0 },
-    { CHARANIM(SA3, NULL_32), 0 },
-    { CHARANIM(SA3, PUSH), 0 },
-    { CHARANIM(SA3, EDGE_FORWARD), 0 },
-    { CHARANIM(SA3, EDGE_BACKWARD), 0 },
-    { CHARANIM(SA3, BREATHE), 0 },
-    { CHARANIM(SA3, ATK_NEUTRAL_A), 0 },
-    { CHARANIM(SA3, ATK_NEUTRAL_B), 0 },
-    { CHARANIM(SA3, NULL_39), 0 },
-    { CHARANIM(SA3, NULL_40), 0 },
-    { CHARANIM(SA3, NULL_41), 0 },
-    { CHARANIM(SA3, ATK_PIKO_PIKO), 0 },
-    { CHARANIM(SA3, ATK_AIR), 0 },
-    { CHARANIM(SA3, ATK_PIKO_PIKO_AIR), 0 },
-    { CHARANIM(SA3, NULL_45), 0 },
-    { CHARANIM(SA3, NULL_46), 0 },
-    { CHARANIM(SA3, ATK_AIR_2), 0 },
-    { CHARANIM(SA3, AWAIT_INPUT_AMY_HEARTS), 0 },
-    { CHARANIM(SA3, RUN_2), 0 },
-    { CHARANIM(SA3, IDLE_2), 0 },
-    { CHARANIM(SA3, NULL_51), 0 },
-    { CHARANIM(SA3, AMY_DASH), 0 },
-    { CHARANIM(SA3, CURL), 0 },
-    { CHARANIM(SA3, WALL_SPIN_DASH), 0 },
-    { CHARANIM(SA3, EDGE_HOLD), 0 },
-    { CHARANIM(SA3, SPIN_ATTACK_2), 0 },
-    { CHARANIM(SA3, SPIN_ATTACK_2), 0 },
-    { CHARANIM(SA3, NULL_58), 0 },
-    { CHARANIM(SA3, NULL_59), 0 },
-    { CHARANIM(SA3, NULL_60), 0 },
-    { CHARANIM(SA3, NULL_61), 0 },
-    { CHARANIM(SA3, NULL_62), 0 },
-    { CHARANIM(SA3, NULL_63), 0 },
-    { CHARANIM(SA3, NULL_64), 0 },
-    { CHARANIM(SA3, NULL_65), 0 },
-    { CHARANIM(SA3, NULL_66), 0 },
-    { CHARANIM(SA3, SWIM), 0 },
-    { CHARANIM(SA3, FLY_CHANGE_DIR), 0 },
-    { CHARANIM(SA3, FLY_EXHAUSTED_2), 0 },
-    { CHARANIM(SA3, SWIM_DASH), 0 },
-    { CHARANIM(SA3, SWIM_TURN), 0 },
-    { CHARANIM(SA3, NULL_72), 0 },
-    { CHARANIM(SA3, TRIP_DASH), 0 },
-    { CHARANIM(SA3, NULL_74), 0 },
-    { CHARANIM(SA3, SWIM_FLOAT), 0 },
-    { CHARANIM(SA3, SWIM_FLOAT_TURN), 0 },
-    { CHARANIM(SA3, SWIM_FLOAT_LOOK_UP), 0 },
-    { CHARANIM(SA3, SWIM_FLOAT_MOVE), 0 },
-    { CHARANIM(SA3, NULL_79), 0 },
-    { CHARANIM(SA3, UPPER_DASH), 0 },
-    { CHARANIM(SA3, BOUNCE_ATTACK), 0 },
-    { CHARANIM(SA3, NULL_82), 0 },
-    { CHARANIM(SA3, NULL_83), 0 },
-    { CHARANIM(SA3, NULL_84), 0 },
-    { CHARANIM(SA3, NULL_85), 0 },
-    { CHARANIM(SA3, NULL_86), 0 },
-    { CHARANIM(SA3, NULL_87), 0 },
-    { CHARANIM(SA3, NULL_88), 0 },
-    { CHARANIM(SA3, AIR_DASH), 0 },
-    { CHARANIM(SA3, NULL_90), 0 },
-    { CHARANIM(SA3, PIGGY_BACK), 0 },
-    { CHARANIM(SA3, HANGING), 0 },
-    { CHARANIM(SA3, HANGING_TURN), 0 },
-    { CHARANIM(SA3, GLIDING_ATOP), 0 },
-    { CHARANIM(SA3, GLIDING_ATOP_TURN), 0 },
-    { CHARANIM(SA3, THROW), 0 },
-    { CHARANIM(SA3, NULL_97), 0 },
-    { CHARANIM(SA3, COMMAND_CHEESE), 0 },
-    { CHARANIM(SA3, COMMAND_CHEESE_AIR), 0 },
-    { CHARANIM(SA3, COMMAND_CHEESE_AIR_2), 0 },
-    { CHARANIM(SA3, UPPER_SPIN), 0 },
-    { CHARANIM(SA3, HIT), 0 },
-    { CHARANIM(SA3, DIED), 0 },
-    { CHARANIM(SA3, TRICK_UP), 0 },
-    { CHARANIM(SA3, TRICK_SIDE), 0 },
-    { CHARANIM(SA3, TRICK_NEUTRAL), 0 },
-    { CHARANIM(SA3, TRICK_DOWN), 0 },
-    { CHARANIM(SA3, JUMP), 0 },
-    { CHARANIM(SA3, CORKSCREW_RUN), 0 },
-    { CHARANIM(SA3, AIR_DASH), 0 },
-    { CHARANIM(SA3, GRINDING_NEUTRAL), 0 },
-    { CHARANIM(SA3, CORKSCREW_RUN), 0 },
-    { CHARANIM(SA3, GRINDING_BAIL_JUMP), 0 },
-    { CHARANIM(SA3, NULL_114), 0 },
-    { CHARANIM(SA3, GRINDING_2), 0 },
-    { CHARANIM(SA3, GRINDING_2_DASH), 0 },
-    { CHARANIM(SA3, GRINDING_2_SPIN), 0 },
-    { CHARANIM(SA3, NULL_118), 0 },
-    { CHARANIM(SA3, AIR_STREAM), 0 },
-    { CHARANIM(SA3, ROTATING_HANDLE_A), 0 },
-    { CHARANIM(SA3, ROTATING_HANDLE_B), 0 },
-    { CHARANIM(SA3, HANDLE_HANGING), 0 },
-    { CHARANIM(SA3, UNUSED_123), 0 },
-    { CHARANIM(SA3, UNUSED_124), 0 },
-    { CHARANIM(SA3, HANDLE_GROUND), 0 },
-    { CHARANIM(SA3, UNUSED_126), 0 },
-    { CHARANIM(SA3, BOUNCE_CAPSULE_TOP), 0 },
-    { CHARANIM(SA3, UNUSED_128), 0 },
-    { CHARANIM(SA3, CORKSCREW_RUN_2), 0 },
-    { CHARANIM(SA3, CORKSCREW_RUN_Y_AXIS), 0 },
-    { CHARANIM(SA3, SPIN_ATTACK_3), 0 },
-    { CHARANIM(SA3, UNUSED_132), 0 },
-    { CHARANIM(SA3, POLE_DANCE), 0 },
-    { CHARANIM(SA3, UNUSED_134), 0 },
-    { CHARANIM(SA3, UNUSED_135), 0 },
-    { CHARANIM(SA3, ICE_SLIDE), 0 },
-    { CHARANIM(SA3, UNKNOWN_137), 0 },
-    { CHARANIM(SA3, FALL_GRIP), 0 },
-    { CHARANIM(SA3, HIT_2), 0 },
-    { CHARANIM(SA3, HANGING_2), 0 },
-    { CHARANIM(SA3, IDLE_3), 0 },
-    { CHARANIM(SA3, BARREL_HANG), 0 },
-    { CHARANIM(SA3, FROZEN), 0 },
-    { CHARANIM(SA3, SP_STAGE_PILOT), 0 },
-    { CHARANIM(SA3, UNKNOWN_145), 0 },
-    { CHARANIM(SA3, SP_STAGE_IDLE), 0 },
-    { CHARANIM(SA3, SP_STAGE_TRIPPING), 0 },
-    { CHARANIM(SA3, SP_STAGE_WALK), 0 },
-    { CHARANIM(SA3, SP_STAGE_JUMP), 0 },
-    { CHARANIM(SA3, SP_STAGE_TRIPPING_2), 0 },
-    { CHARANIM(SA3, SP_STAGE_LAP_1_SUCCESS), 0 },
-    { CHARANIM(SA3, UNKNOWN_152), 0 },
-    { CHARANIM(SA3, SP_STAGE_LAP_2_SUCCESS), 0 },
-    { CHARANIM(SA3, SP_STAGE_CHAOS_EMERALD), 0 },
-    { CHARANIM(SA3, UNKNOWN_155), 0 },
-    { CHARANIM(SA3, SP_STAGE_FAILURE), 0 },
-    { CHARANIM(SA3, STAGE_CLEAR_NEUTRAL), 0 },
-    { CHARANIM(SA3, STAGE_CLEAR_GOLD), 0 },
-    { CHARANIM(SA3, UNKNOWN_159), 0 },
-    { CHARANIM(SA3, UNKNOWN_160), 0 },
-    { CHARANIM(SA3, BOSS_CLEAR), 0 },
-    { CHARANIM(SA3, SNAP), 0 },
-    { CHARANIM(SA3, OMOCHAO_PICK_UP), 0 },
-    { CHARANIM(SA3, OMOCHAO_PICK_UP), 1 },
-    { CHARANIM(SA3, ATK_NEUTRAL_A), 0 },
-    { CHARANIM(SA3, ATK_NEUTRAL_B), 0 },
-    { CHARANIM(SA3, ATK_AIR), 0 },
-    { CHARANIM(SA3, ATK_PIKO_PIKO), 0 },
-    { CHARANIM(SA3, TRICK_SIDE), 0 },
-    { CHARANIM(SA3, TRICK_DOWN), 0 },
-    { CHARANIM(SA3, FLY), 0 },
-    { CHARANIM(SA3, UPPER_DASH), 0 },
-    { CHARANIM(SA3, TRICK_UP), 0 },
-    { CHARANIM(SA3, THROW), 0 },
-    { CHARANIM(SA3, GLIDING_ATOP), 0 },
-    { CHARANIM(SA3, GLIDING_ATOP_TURN), -1 },
-    { CHARANIM(SA3, GRINDING_2), 0 },
-    { CHARANIM(SA3, GRINDING_2), 1 },
-    { CHARANIM(SA3, GRINDING_2_SPIN), 0 },
+    [0] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, IDLE), 0 },
+    [1] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, LOOK_UP), 0 },
+    [2] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, LOOK_DOWN), 0 },
+    [3] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, TAG_ACTION_HOLD), 0 },
+    [4] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, TAG_ACTION_HOLD_LOOK_UP), 0 },
+    [5] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, TAG_ACTION_HOLD_LOOK_DOWN), 0 },
+    [6] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, AWAIT_INPUT_A), 0 },
+    [7] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, AWAIT_INPUT_B), 0 },
+    [8] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, RUN), 0 },
+    [9] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, TAG_ACTION_RUN), 0 },
+    [10] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, SPIN_DASH), 0 },
+    [11] = { ANIM_GROUP__ID_PATTERN(SA3, CHARACTERS, SONIC, SPIN_NEUTRAL, BALL) },
+    [12] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, TURN), 0 },
+    [13] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, PLY_013), 0 },
+    [14] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, PLY_014), 0 },
+    [15] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, PLY_015), 0 },
+    [16] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, BRAKE), 0 },
+    [17] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, BRAKE_SLIDING), 0 },
+    [18] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, BRAKE_TAG_ACTION), 0 },
+    [19] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, SPIN_JUMP_A), 0 },
+    [20] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, SPIN_JUMP_B), 0 },
+    [21] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, JUMP_TAG_ACTION), 0 },
+    [22] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, LANDING), 0 },
+    [23] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, LANDING_TAG_ACTION), 0 },
+    [24] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, FALL), 0 },
+    [25] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, JUMP_DASH), 0 },
+    [26] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, UNUSED__FLY_EXHAUSTED), 0 },
+    [27] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, UNUSED__FLY_CANCEL), 0 },
+    [28] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_28), 0 },
+    [29] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, UNNAMED_29), 0 },
+    [30] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_30), 0 },
+    [31] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_31), 0 },
+    [32] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_32), 0 },
+    [33] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, PUSH), 0 },
+    [34] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, EDGE_FORWARD), 0 },
+    [35] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, EDGE_BACKWARD), 0 },
+    [36] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, BREATHE), 0 },
+    [37] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, ATK_NEUTRAL_A), 0 },
+    [38] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, ATK_NEUTRAL_B), 0 },
+    [39] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_39), 0 },
+    [40] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_40), 0 },
+    [41] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_41), 0 },
+    [42] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, ATK_PIKO_PIKO), 0 },
+    [43] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, ATK_AIR), 0 },
+    [44] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, ATK_PIKO_PIKO_AIR), 0 },
+    [45] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_45), 0 },
+    [46] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_46), 0 },
+    [47] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, ATK_AIR_2), 0 },
+    [48] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, AWAIT_INPUT_AMY_HEARTS), 0 },
+    [49] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, RUN_2), 0 },
+    [50] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, IDLE_2), 0 },
+    [51] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_51), 0 },
+    [52] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, UNUSED__LEAP), 0 },
+    [53] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, CURL), 0 },
+    [54] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, WALL_SPIN_DASH), 0 },
+    [55] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, EDGE_HOLD), 0 },
+    [56] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, SPIN_ATTACK_2), 0 },
+    [57] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, SPIN_ATTACK_2), 0 },
+    [58] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_58), 0 },
+    [59] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_59), 0 },
+    [60] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_60), 0 },
+    [61] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_61), 0 },
+    [62] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_62), 0 },
+    [63] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_63), 0 },
+    [64] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_64), 0 },
+    [65] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_65), 0 },
+    [66] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_66), 0 },
+    [67] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, SWIM), 0 },
+    [68] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, FLY_CHANGE_DIR), 0 },
+    [69] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, FLY_EXHAUSTED_2), 0 },
+    [70] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, SWIM_DASH), 0 },
+    [71] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, SWIM_TURN), 0 },
+    [72] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_72), 0 },
+    [73] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, TRIP_DASH), 0 },
+    [74] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_74), 0 },
+    [75] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, SWIM_FLOAT), 0 },
+    [76] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, SWIM_FLOAT_TURN), 0 },
+    [77] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, SWIM_FLOAT_LOOK_UP), 0 },
+    [78] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, SWIM_FLOAT_MOVE), 0 },
+    [79] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_79), 0 },
+    [80] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, UPPER_DASH), 0 },
+    [81] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, BOUNCE_ATTACK), 0 },
+    [82] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_82), 0 },
+    [83] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_83), 0 },
+    [84] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_84), 0 },
+    [85] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_85), 0 },
+    [86] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_86), 0 },
+    [87] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_87), 0 },
+    [88] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_88), 0 },
+    [89] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, AIR_DASH), 0 },
+    [90] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_90), 0 },
+    [91] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, PIGGY_BACK), 0 },
+    [92] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, HANGING), 0 },
+    [93] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, HANGING_TURN), 0 },
+    [94] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, GLIDING_ATOP), 0 },
+    [95] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, GLIDING_ATOP_TURN), 0 },
+    [96] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, THROW), 0 },
+    [97] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_97), 0 },
+    [98] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, COMMAND_CHEESE), 0 },
+    [99] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, COMMAND_CHEESE_AIR), 0 },
+    [100] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, COMMAND_CHEESE_AIR_2), 0 },
+    [101] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, UPPER_SPIN), 0 },
+    [102] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, HIT), 0 },
+    [103] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, DIED), 0 },
+    [104] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, TRICK_UP), 0 },
+    [105] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, TRICK_SIDE), 0 },
+    [106] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, TRICK_NEUTRAL), 0 },
+    [107] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, TRICK_DOWN), 0 },
+    [108] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, JUMP), 0 },
+    [109] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, CORKSCREW_RUN), 0 },
+    [110] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, AIR_DASH), 0 },
+    [111] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, GRINDING_NEUTRAL), 0 },
+    [112] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, CORKSCREW_RUN), 0 },
+    [113] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, GRINDING_BAIL_JUMP), 0 },
+    [114] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_114), 0 },
+    [115] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, GRINDING_2), 0 },
+    [116] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, GRINDING_2_DASH), 0 },
+    [117] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, GRINDING_2_SPIN), 0 },
+    [118] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_118), 0 },
+    [119] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, AIR_STREAM), 0 },
+    [120] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, ROTATING_HANDLE_A), 0 },
+    [121] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, ROTATING_HANDLE_B), 0 },
+    [122] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, HANDLE_HANGING), 0 },
+    [123] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, UNUSED_123), 0 },
+    [124] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, UNUSED_124), 0 },
+    [125] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, HANDLE_GROUND), 0 },
+    [126] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, UNUSED_126), 0 },
+    [127] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, BOUNCE_CAPSULE_TOP), 0 },
+    [128] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, UNUSED_128), 0 },
+    [129] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, CORKSCREW_RUN_2), 0 },
+    [130] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, CORKSCREW_RUN_Y_AXIS), 0 },
+    [131] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, SPIN_ATTACK_3), 0 },
+    [132] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, UNUSED_132), 0 },
+    [133] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, POLE_DANCE), 0 },
+    [134] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, UNUSED_134), 0 },
+    [135] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, UNUSED_135), 0 },
+    [136] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, ICE_SLIDE), 0 },
+    [137] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, UNKNOWN_137), 0 },
+    [138] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, FALL_GRIP), 0 },
+    [139] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, HIT_2), 0 },
+    [140] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, HANGING_2), 0 },
+    [141] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, IDLE_3), 0 },
+    [142] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, BARREL_HANG), 0 },
+    [143] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, FROZEN), 0 },
+    [144] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, SP_STAGE_PILOT), 0 },
+    [145] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, UNKNOWN_145), 0 },
+    [146] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, SP_STAGE_IDLE), 0 },
+    [147] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, SP_STAGE_TRIPPING), 0 },
+    [148] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, SP_STAGE_WALK), 0 },
+    [149] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, SP_STAGE_JUMP), 0 },
+    [150] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, SP_STAGE_TRIPPING_2), 0 },
+    [151] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, SP_STAGE_LAP_1_SUCCESS), 0 },
+    [152] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, UNKNOWN_152), 0 },
+    [153] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, SP_STAGE_LAP_2_SUCCESS), 0 },
+    [154] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, SP_STAGE_CHAOS_EMERALD), 0 },
+    [155] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, UNKNOWN_155), 0 },
+    [156] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, SP_STAGE_FAILURE), 0 },
+    [157] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, STAGE_CLEAR_NEUTRAL), 0 },
+    [158] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, STAGE_CLEAR_GOLD), 0 },
+    [159] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, UNKNOWN_159), 0 },
+    [160] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, UNKNOWN_160), 0 },
+    [161] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, BOSS_CLEAR), 0 },
+    [162] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, SNAP), 0 },
+    [PAS_SHARED_OMOCHAO_PICK_PICK_UP] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, OMOCHAO_PICK_UP), 0 },
+    [PAS_SHARED_OMOCHAO_PICK_SIT_DOWN] = { CHARANIM(SA3, OMOCHAO_PICK_UP), 1 },
+
+    // SONIC-specific?
+    [PAS_SONIC_SOMERSAULT] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, ATK_NEUTRAL_A), 0 },
+    [166] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, ATK_NEUTRAL_B), 0 },
+    [167] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, ATK_AIR), 0 },
+    [168] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, ATK_PIKO_PIKO), 0 },
+    [169] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, TRICK_SIDE), 0 },
+    [170] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, TRICK_DOWN), 0 },
+    [171] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, JUMP_DASH), 0 },
+    [172] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, UPPER_DASH), 0 },
+    [173] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, TRICK_UP), 0 },
+    [174] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, THROW), 0 },
+    [175] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, GLIDING_ATOP), 0 },
+    [176] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, GLIDING_ATOP_TURN), -1 },
+    [177] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, GRINDING_2), 0 },
+    [178] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, GRINDING_2), 1 },
+    [179] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, GRINDING_2_SPIN), 0 },
 
     // TODO(Jace): I think starting here it's all only character-specific anims/states.
 
     // CREAM
-    { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, ATK_NEUTRAL_A), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, ATK_NEUTRAL_B), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, NULL_40), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, NULL_41), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, ATK_PIKO_PIKO), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, ATK_AIR), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, ATK_AIR_2), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, GROUND_POUND), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, FLY), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, FLY), 1 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, FLY_EXHAUSTED), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, FLY_CANCEL), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, UMBRELLA_GLIDE), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, SWIM_FLOAT), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, SWIM_FLOAT_TURN), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, SWIM_FLOAT_LOOK_UP), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, SWIM_FLOAT_MOVE), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, TRICK_UP), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, TRICK_SIDE), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, THROW), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, GLIDING_ATOP), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, GLIDING_ATOP_TURN), -1 },
+    [180] = { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, ATK_NEUTRAL_A), 0 },
+    [181] = { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, ATK_NEUTRAL_B), 0 },
+    [182] = { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, NULL_40), 0 },
+    [183] = { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, NULL_41), 0 },
+    [184] = { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, ATK_PIKO_PIKO), 0 },
+    [185] = { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, ATK_AIR), 0 },
+    [186] = { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, ATK_AIR_2), 0 },
+    [187] = { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, GROUND_POUND), 0 },
+    [188] = { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, FLY), 0 },
+    [189] = { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, FLY), 1 },
+    [190] = { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, FLY_EXHAUSTED), 0 },
+    [191] = { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, FLY_CANCEL), 0 },
+    [192] = { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, UMBRELLA_GLIDE), 0 },
+    [193] = { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, SWIM_FLOAT), 0 },
+    [194] = { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, SWIM_FLOAT_TURN), 0 },
+    [195] = { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, SWIM_FLOAT_LOOK_UP), 0 },
+    [196] = { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, SWIM_FLOAT_MOVE), 0 },
+    [197] = { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, TRICK_UP), 0 },
+    [198] = { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, TRICK_SIDE), 0 },
+    [199] = { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, THROW), 0 },
+    [200] = { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, GLIDING_ATOP), 0 },
+    [201] = { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, GLIDING_ATOP_TURN), -1 },
 
     // TAILS
-    { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, ATK_NEUTRAL_A), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, ATK_NEUTRAL_B), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, ATK_PIKO_PIKO), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, ATK_AIR), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, FLY), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, NULL_87), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, FLY_EXHAUSTED), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, UNNAMED_29), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, UNNAMED_29), 1 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, NULL_30), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, NULL_31), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, NULL_32), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, SWIM), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, FLY_CHANGE_DIR), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, FLY_EXHAUSTED_2), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, SWIM_DASH), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, SWIM_TURN), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, TRICK_UP), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, TRICK_SIDE), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, TRICK_DOWN), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, NULL_85), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, THROW), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, GLIDING_ATOP), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, GLIDING_ATOP_TURN), -1 },
+    [202] = { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, ATK_NEUTRAL_A), 0 },
+    [203] = { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, ATK_NEUTRAL_B), 0 },
+    [204] = { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, ATK_PIKO_PIKO), 0 },
+    [205] = { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, ATK_AIR), 0 },
+    [206] = { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, FLY), 0 },
+    [207] = { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, FLY_TURN), 0 },
+    [208] = { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, FLY_EXHAUSTED), 0 },
+    [209] = { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, UNNAMED_29), 0 },
+    [210] = { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, UNNAMED_29), 1 },
+    [211] = { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, NULL_30), 0 },
+    [212] = { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, NULL_31), 0 },
+    [213] = { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, NULL_32), 0 },
+    [214] = { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, SWIM), 0 },
+    [215] = { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, FLY_CHANGE_DIR), 0 },
+    [216] = { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, FLY_EXHAUSTED_2), 0 },
+    [217] = { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, SWIM_DASH), 0 },
+    [218] = { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, SWIM_TURN), 0 },
+    [219] = { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, TRICK_UP), 0 },
+    [220] = { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, TRICK_SIDE), 0 },
+    [221] = { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, TRICK_DOWN), 0 },
+    [222] = { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, NULL_85), 0 },
+    [223] = { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, THROW), 0 },
+    [224] = { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, GLIDING_ATOP), 0 },
+    [225] = { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, GLIDING_ATOP_TURN), -1 },
 
     // KNUCKLES
-    { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, ATK_NEUTRAL_A), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, ATK_NEUTRAL_B), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, SPIRAL_UPPER), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, DRILL_CLAW), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, ATK_PIKO_PIKO), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, GLIDE), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, GLIDE_TURN), -1 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, GLIDE_LAND), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, GLIDE_GROUND_SLIDE), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, ATK_AIR_PUNCH), 1 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, ATK_AIR_PUNCH), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, KNUCKLEHEAD), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, WALL_ATTACH), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, WALL_CLIMB), 2 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, SWIM_FLOAT), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, SWIM_FLOAT_TURN), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, SWIM_FLOAT_LOOK_UP), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, SWIM_MOVE), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, WALL_SPIN_DASH), 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, WALL_CLIMB), 3 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, OUTLIER_SPIN), 0 },
+    [226] = { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, ATK_NEUTRAL_A), 0 },
+    [227] = { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, ATK_NEUTRAL_B), 0 },
+    [228] = { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, SPIRAL_UPPER), 0 },
+    [229] = { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, DRILL_CLAW), 0 },
+    [230] = { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, ATK_PIKO_PIKO), 0 },
+    [231] = { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, GLIDE), 0 },
+    [232] = { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, GLIDE_TURN), -1 },
+    [233] = { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, GLIDE_LAND), 0 },
+    [234] = { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, GLIDE_GROUND_SLIDE), 0 },
+    [235] = { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, ATK_AIR_PUNCH), 1 },
+    [236] = { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, ATK_AIR_PUNCH), 0 },
+    [237] = { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, KNUCKLEHEAD), 0 },
+    [238] = { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, WALL_ATTACH), 0 },
+    [239] = { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, WALL_CLIMB), 2 },
+    [240] = { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, SWIM_FLOAT), 0 },
+    [241] = { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, SWIM_FLOAT_TURN), 0 },
+    [242] = { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, SWIM_FLOAT_LOOK_UP), 0 },
+    [243] = { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, SWIM_MOVE), 0 },
+    [244] = { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, WALL_SPIN_DASH), 0 },
+    [245] = { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, WALL_CLIMB), 3 },
+    [246] = { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, OUTLIER_SPIN), 0 },
 
     // AMY
-    { 662, 0 },
-    { 704, 0 },
-    { 700, 0 },
-    { 701, 0 },
-    { 702, 0 },
-    { 760, 0 },
-    { 677, 0 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, ATK_PIKO_PIKO), 0 },
-    { 690, 0 },
-    { 759, 0 },
-    { 725, 0 },
-    { 726, 0 },
-    { 695, 0 },
-    { 696, 0 },
-    { 681, 0 },
-    { 683, 0 },
-    { 756, 0 },
-    { 757, 0 },
-    { 748, 0 },
-    { 746, 0 },
-    { 747, -1 },
-    { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, ATK_PIKO_PIKO), 0 },
-    { 738, 0 },
+    [247] = { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, SPIN_DASH_CHARGE), 0 },
+    [248] = { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, LEAP), 0 },
+    [249] = { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, AWAIT_INPUT_AMY_HEARTS), 0 },
+    [250] = { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, RUN_2), 0 },
+    [251] = { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, IDLE_2), 0 },
+    [252] = { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, JUMP), 0 },
+    [253] = { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, AIR_DASH), 0 },
+    [254] = { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, ATK_PIKO_PIKO), 0 },
+    [255] = { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, BIG_HAMMER_ATTACK), 0 },
+    [256] = { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, TRICK_DOWN), 0 },
+    [257] = { 725, 0 },
+    [258] = { 726, 0 },
+    [259] = { 695, 0 },
+    [260] = { 696, 0 },
+    [261] = { 681, 0 },
+    [262] = { 683, 0 },
+    [263] = { 756, 0 },
+    [264] = { 757, 0 },
+    [265] = { 748, 0 },
+    [266] = { 746, 0 },
+    [267] = { 747, -1 },
+    [268] = { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, ATK_PIKO_PIKO), 0 },
+    [269] = { 738, 0 },
 
     // Super Sonic
-    { ANIM_SUPER_SONIC_MOVES, 2 },
-    { ANIM_SUPER_SONIC_MOVES, 1 },
-    { ANIM_SUPER_SONIC_MOVES, 3 },
-    { ANIM_SUPER_SONIC_MOVES, 0 },
-    { ANIM_SUPER_SONIC_MOVES, 6 },
-    { ANIM_SUPER_SONIC_MOVES, 14 },
-    { ANIM_SUPER_SONIC_MOVES, 18 },
-    { ANIM_SUPER_SONIC_MOVES, 10 },
-    { ANIM_SUPER_SONIC_MOVES, 4 },
-    { ANIM_SUPER_SONIC_MOVES, 8 },
-    { ANIM_SUPER_SONIC_MOVES, 16 },
-    { ANIM_SUPER_SONIC_MOVES, 12 },
-    { ANIM_SUPER_SONIC_MOVES, 7 },
-    { ANIM_SUPER_SONIC_MOVES, 15 },
-    { ANIM_SUPER_SONIC_MOVES, 19 },
-    { ANIM_SUPER_SONIC_MOVES, 11 },
-    { ANIM_SUPER_SONIC_MOVES, 5 },
-    { ANIM_SUPER_SONIC_MOVES, 9 },
-    { ANIM_SUPER_SONIC_MOVES, 17 },
-    { ANIM_SUPER_SONIC_MOVES, 13 },
-    { ANIM_SUPER_SONIC_TAG_ACTION_HOLD, 0 },
-    { ANIM_SUPER_SONIC_TAG_ACTION_HOLD, 1 },
-    { ANIM_SUPER_SONIC_PARALYSED, 0 },
-    { ANIM_SONIC_TO_SUPER_SONIC, 0 },
-    { ANIM_SONIC_TO_SUPER_SONIC, 1 },
-    { ANIM_SONIC_TO_SUPER_SONIC, 2 },
-    { ANIM_SONIC_TO_SUPER_SONIC, 3 },
-    { ANIM_SONIC_TO_SUPER_SONIC, 4 },
-    { ANIM_SONIC_TO_SUPER_SONIC, 5 },
-    { ANIM_SONIC_TO_SUPER_SONIC, 6 },
-    { ANIM_NEO_EGGMOBILE, 0 },
-    { ANIM_NEO_EGGMOBILE, 2 },
-    { ANIM_NEO_EGGMOBILE, 3 },
-    { ANIM_NEO_EGGMOBILE, 1 },
-    { ANIM_NEO_EGGMOBILE, 4 },
-    { ANIM_NEO_EGGMOBILE, 0 },
-    { ANIM_NEO_EGGMOBILE, 5 },
-    { ANIM_NEO_EGGMOBILE, 0 },
+    [PAS_SUPER_SONIC_MOVE_0] = { ANIM_SUPER_SONIC_MOVES, 2 },
+    [PAS_SUPER_SONIC_MOVE_1] = { ANIM_SUPER_SONIC_MOVES, 1 },
+    [PAS_SUPER_SONIC_MOVE_2] = { ANIM_SUPER_SONIC_MOVES, 3 },
+    [PAS_SUPER_SONIC_MOVE_3] = { ANIM_SUPER_SONIC_MOVES, 0 },
+    [PAS_SUPER_SONIC_MOVE_4] = { ANIM_SUPER_SONIC_MOVES, 6 },
+    [PAS_SUPER_SONIC_MOVE_5] = { ANIM_SUPER_SONIC_MOVES, 14 },
+    [PAS_SUPER_SONIC_MOVE_6] = { ANIM_SUPER_SONIC_MOVES, 18 },
+    [PAS_SUPER_SONIC_MOVE_7] = { ANIM_SUPER_SONIC_MOVES, 10 },
+    [PAS_SUPER_SONIC_MOVE_8] = { ANIM_SUPER_SONIC_MOVES, 4 },
+    [PAS_SUPER_SONIC_MOVE_9] = { ANIM_SUPER_SONIC_MOVES, 8 },
+    [PAS_SUPER_SONIC_MOVE_10] = { ANIM_SUPER_SONIC_MOVES, 16 },
+    [PAS_SUPER_SONIC_MOVE_11] = { ANIM_SUPER_SONIC_MOVES, 12 },
+    [PAS_SUPER_SONIC_MOVE_12] = { ANIM_SUPER_SONIC_MOVES, 7 },
+    [PAS_SUPER_SONIC_MOVE_13] = { ANIM_SUPER_SONIC_MOVES, 15 },
+    [PAS_SUPER_SONIC_MOVE_14] = { ANIM_SUPER_SONIC_MOVES, 19 },
+    [PAS_SUPER_SONIC_MOVE_15] = { ANIM_SUPER_SONIC_MOVES, 11 },
+    [PAS_SUPER_SONIC_MOVE_16] = { ANIM_SUPER_SONIC_MOVES, 5 },
+    [PAS_SUPER_SONIC_MOVE_17] = { ANIM_SUPER_SONIC_MOVES, 9 },
+    [PAS_SUPER_SONIC_MOVE_18] = { ANIM_SUPER_SONIC_MOVES, 17 },
+    [PAS_SUPER_SONIC_MOVE_19] = { ANIM_SUPER_SONIC_MOVES, 13 },
+    [PAS_SUPER_SONIC_TAG_ACTION_0] = { ANIM_SUPER_SONIC_TAG_ACTION_HOLD, 0 },
+    [PAS_SUPER_SONIC_TAG_ACTION_1] = { ANIM_SUPER_SONIC_TAG_ACTION_HOLD, 1 },
+    [PAS_SUPER_SONIC_PARALYSED] = { ANIM_SUPER_SONIC_PARALYSED, 0 },
+    [PAS_SUPER_SONIC_TRANSFORMATION_0] = { ANIM_SONIC_TO_SUPER_SONIC, 0 },
+    [PAS_SUPER_SONIC_TRANSFORMATION_1] = { ANIM_SONIC_TO_SUPER_SONIC, 1 },
+    [PAS_SUPER_SONIC_TRANSFORMATION_2] = { ANIM_SONIC_TO_SUPER_SONIC, 2 },
+    [PAS_SUPER_SONIC_TRANSFORMATION_3] = { ANIM_SONIC_TO_SUPER_SONIC, 3 },
+    [PAS_SUPER_SONIC_TRANSFORMATION_4] = { ANIM_SONIC_TO_SUPER_SONIC, 4 },
+    [PAS_SUPER_SONIC_TRANSFORMATION_5] = { ANIM_SONIC_TO_SUPER_SONIC, 5 },
+    [PAS_SUPER_SONIC_TRANSFORMATION_6] = { ANIM_SONIC_TO_SUPER_SONIC, 6 },
+    [PAS_BEO_EGGMOBILE_A] = { ANIM_NEO_EGGMOBILE, 0 },
+    [PAS_BEO_EGGMOBILE_B] = { ANIM_NEO_EGGMOBILE, 2 },
+    [PAS_BEO_EGGMOBILE_C] = { ANIM_NEO_EGGMOBILE, 3 },
+    [PAS_BEO_EGGMOBILE_D] = { ANIM_NEO_EGGMOBILE, 1 },
+    [PAS_BEO_EGGMOBILE_E] = { ANIM_NEO_EGGMOBILE, 4 },
+    [PAS_BEO_EGGMOBILE_F] = { ANIM_NEO_EGGMOBILE, 0 },
+    [PAS_BEO_EGGMOBILE_G] = { ANIM_NEO_EGGMOBILE, 5 },
+    [PAS_BEO_EGGMOBILE_H] = { ANIM_NEO_EGGMOBILE, 0 },
 };
 const s16 gUnknown_080CECB2[RSF_COUNT][2] = {
     { 8, Q(0.25) }, { 12, Q(0.25) }, { 14, Q(0.25) }, { 16, Q(0.25) }, { 18, Q(0.25) },
@@ -17410,7 +17402,7 @@ void Player_InitializeAfterImagesTask(Player *p)
             tf->y = 0;
             strc->unk3C = 2;
 
-            if (gStageData.zone != ZONE_UNUSED) {
+            if (gStageData.zone != ZONE_EXTRA) {
                 RetrieveInitialAnimationPalette((u16)(gUnknown_080CE7E2[135][0] + gPlayerCharacterIdleAnims[p->charFlags.character]), 0x10);
             } else {
                 RetrieveInitialAnimationPalette(ANIM_PALETTE_SUPER_SONIC_AFTER_IMAGE, 0x10);

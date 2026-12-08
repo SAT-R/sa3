@@ -460,7 +460,7 @@ void Task_00_8002988(void)
             } else if (sd->zone == ZONE_FINAL) {
                 sub_806611C(sd->zone);
                 CreateStageIntro();
-            } else if (sd->zone == ZONE_UNUSED) {
+            } else if (sd->zone == ZONE_EXTRA) {
                 sub_806611C(sd->zone);
                 CreateStageIntro();
                 CreateUltimateGemerlBoss();

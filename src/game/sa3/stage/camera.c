@@ -791,7 +791,7 @@ void InitCamera(s32 level, u8 UNUSED entryIndex)
     cam->SA2_LABEL(unk64) = 0xFFFC;
 
     if (CURRENT_GAME_MODE != GAME_MODE_MP_SINGLE_PACK) {
-        if (gStageData.zone == ZONE_UNUSED) {
+        if (gStageData.zone == ZONE_EXTRA) {
             cam->task48 = TaskCreate(Task_80516CC, 0U, 0x1000U, 0U, NULL);
         } else if ((gStageData.act == ACT_BOSS) && (gStageData.zone == ZONE_5 || gStageData.zone == ZONE_6)
                    && (gStageData.zone != ZONE_7)) {
@@ -799,7 +799,7 @@ void InitCamera(s32 level, u8 UNUSED entryIndex)
         } else {
             cam->task48 = TaskCreate(Task_8051688, 0U, 0x1000U, 0U, NULL);
         }
-        if (gStageData.zone == ZONE_UNUSED) {
+        if (gStageData.zone == ZONE_EXTRA) {
             cam->task4C = TaskCreate(Task_80517B8, 0U, 0x1001U, 0U, TaskDestructor_805116C);
         } else if ((gStageData.act == ACT_BOSS) && (gStageData.zone != ZONE_7)) {
             cam->task4C = TaskCreate(Task_8051748, 0U, 0x1001U, 0U, TaskDestructor_805116C);

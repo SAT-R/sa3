@@ -319,7 +319,7 @@ void Task_C8_807990C(void)
             case ZONE_3:
             case ZONE_7:
             case ZONE_FINAL:
-            case ZONE_UNUSED:
+            case ZONE_EXTRA:
             default: {
                 gCurTask->main = Task_C8_8079AB4;
             } break;
