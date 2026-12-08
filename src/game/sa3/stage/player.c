@@ -12591,7 +12591,7 @@ void sub_801320C(Player *p, PlayerSpriteInfo *spriteInfoBody)
                 sub_8014230(p, s);
                 break;
             default:
-                if ((p->charFlags.anim0 < PAS_SHARED_COUNT) && (p->charFlags.anim0 != -1)) {
+                if ((p->charFlags.anim0 < PAS_SHARED_COUNT) && (p->charFlags.anim0 != PAS_RESET)) {
                     p->charFlags.anim2 = gUnknown_080CE7E2[p->charFlags.anim0][0] + gPlayerCharacterIdleAnims[p->charFlags.character];
                 }
                 break;
@@ -17026,9 +17026,9 @@ const s16 gPlayerCharacterIdleAnims[NUM_CHARACTERS] = {
 const u16 gUnknown_080CE7E2[][2] = {
     // TODO(Jace): Use ANIM_GROUP__ID_PATTERN() / ANIM__ID_PATTERN() macros for ALL entries in here?
     // Shared anims/states
-    [0] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, IDLE), 0 },
-    [1] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, LOOK_UP), 0 },
-    [2] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, LOOK_DOWN), 0 },
+    [PAS_IDLE] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, IDLE), 0 },
+    [PAS_LOOK_UP] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, LOOK_UP), 0 },
+    [PAS_LOOK_DOWN] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, LOOK_DOWN), 0 },
     [3] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, TAG_ACTION_HOLD), 0 },
     [4] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, TAG_ACTION_HOLD_LOOK_UP), 0 },
     [5] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, TAG_ACTION_HOLD_LOOK_DOWN), 0 },
@@ -17059,9 +17059,9 @@ const u16 gUnknown_080CE7E2[][2] = {
     [30] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_30), 0 },
     [31] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_31), 0 },
     [32] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_32), 0 },
-    [33] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, PUSH), 0 },
-    [34] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, EDGE_FORWARD), 0 },
-    [35] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, EDGE_BACKWARD), 0 },
+    [PAS_PUSH] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, PUSH), 0 },
+    [PAS_EDGE_FORWARD] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, EDGE_FORWARD), 0 },
+    [PAS_EDGE_BACKWARD] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, EDGE_BACKWARD), 0 },
     [36] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, BREATHE), 0 },
     [37] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, ATK_NEUTRAL_A), 0 },
     [38] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, ATK_NEUTRAL_B), 0 },
@@ -17192,7 +17192,7 @@ const u16 gUnknown_080CE7E2[][2] = {
     [PAS_SHARED_OMOCHAO_PICK_PICK_UP] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, OMOCHAO_PICK_UP), 0 },
     [PAS_SHARED_OMOCHAO_PICK_SIT_DOWN] = { CHARANIM(SA3, OMOCHAO_PICK_UP), 1 },
 
-    // SONIC-specific?
+    // SONIC
     [PAS_SONIC_SOMERSAULT] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, ATK_NEUTRAL_A), 0 },
     [166] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, ATK_NEUTRAL_B), 0 },
     [167] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, ATK_AIR), 0 },
@@ -17208,8 +17208,6 @@ const u16 gUnknown_080CE7E2[][2] = {
     [177] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, GRINDING_2), 0 },
     [178] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, GRINDING_2), 1 },
     [179] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, GRINDING_2_SPIN), 0 },
-
-    // TODO(Jace): I think starting here it's all only character-specific anims/states.
 
     // CREAM
     [180] = { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, ATK_NEUTRAL_A), 0 },
@@ -17340,14 +17338,14 @@ const u16 gUnknown_080CE7E2[][2] = {
     [PAS_SUPER_SONIC_TRANSFORMATION_4] = { ANIM_SONIC_TO_SUPER_SONIC, 4 },
     [PAS_SUPER_SONIC_TRANSFORMATION_5] = { ANIM_SONIC_TO_SUPER_SONIC, 5 },
     [PAS_SUPER_SONIC_TRANSFORMATION_6] = { ANIM_SONIC_TO_SUPER_SONIC, 6 },
-    [PAS_BEO_EGGMOBILE_A] = { ANIM_NEO_EGGMOBILE, 0 },
-    [PAS_BEO_EGGMOBILE_B] = { ANIM_NEO_EGGMOBILE, 2 },
-    [PAS_BEO_EGGMOBILE_C] = { ANIM_NEO_EGGMOBILE, 3 },
-    [PAS_BEO_EGGMOBILE_D] = { ANIM_NEO_EGGMOBILE, 1 },
-    [PAS_BEO_EGGMOBILE_E] = { ANIM_NEO_EGGMOBILE, 4 },
-    [PAS_BEO_EGGMOBILE_F] = { ANIM_NEO_EGGMOBILE, 0 },
-    [PAS_BEO_EGGMOBILE_G] = { ANIM_NEO_EGGMOBILE, 5 },
-    [PAS_BEO_EGGMOBILE_H] = { ANIM_NEO_EGGMOBILE, 0 },
+    [PAS_NEO_EGGMOBILE_A] = { ANIM_NEO_EGGMOBILE, 0 },
+    [PAS_NEO_EGGMOBILE_B] = { ANIM_NEO_EGGMOBILE, 2 },
+    [PAS_NEO_EGGMOBILE_C] = { ANIM_NEO_EGGMOBILE, 3 },
+    [PAS_NEO_EGGMOBILE_D] = { ANIM_NEO_EGGMOBILE, 1 },
+    [PAS_NEO_EGGMOBILE_E] = { ANIM_NEO_EGGMOBILE, 4 },
+    [PAS_NEO_EGGMOBILE_F] = { ANIM_NEO_EGGMOBILE, 0 },
+    [PAS_NEO_EGGMOBILE_G] = { ANIM_NEO_EGGMOBILE, 5 },
+    [PAS_NEO_EGGMOBILE_H] = { ANIM_NEO_EGGMOBILE, 0 },
 };
 const s16 gUnknown_080CECB2[RSF_COUNT][2] = {
     { 8, Q(0.25) }, { 12, Q(0.25) }, { 14, Q(0.25) }, { 16, Q(0.25) }, { 18, Q(0.25) },
@@ -17365,52 +17363,49 @@ void Player_InitializeAfterImagesTask(Player *p)
 
     if (CURRENT_GAME_MODE == GAME_MODE_MP_MULTI_PACK) {
         gStageData.taskAfterImages = NULL;
-        return;
-    }
+    } else if (((gStageData.zone == ZONE_EXTRA) || (&gPlayers[gStageData.playerIndex] == p))) {
+        if ((gStageData.zone != ZONE_EXTRA) || (p == &gPlayers[PLAYER_1])) {
+            if (gStageData.taskAfterImages == 0) {
+                gStageData.taskAfterImages = TaskCreate(Task_AfterImages, sizeof(AfterImages), 0x4000U, 0U, TaskDestructor_AfterImages);
+                strc = TASK_DATA(gStageData.taskAfterImages);
+                s = &strc->s;
+                if ((GAME_MODE_IS_SINGLE_PLAYER_OR_COOP(CURRENT_GAME_MODE))) {
+                    s->tiles = OBJ_VRAM0 + 0x2000;
+                } else if (CURRENT_GAME_MODE == GAME_MODE_MP_MULTI_PACK) {
+                    s->tiles = OBJ_VRAM0 + 0x2000;
+                }
+                s->frameFlags = 0x2000;
+                s->anim = 0;
+                s->x = 0;
+                s->y = 0;
+                s->oamFlags = 0x480;
+                s->qAnimDelay = 0;
+                s->prevAnim = -1;
+                s->variant = 0;
+                s->prevVariant = -1;
+                s->animSpeed = 0x10;
+                s->palId = 2;
+                s->hitboxes[0].index = -1;
+                s->hitboxes[1].index = -1;
+                tf = &strc->tf;
+                tf->rotation = 0;
+                tf->qScaleX = Q(1);
+                tf->qScaleY = Q(1);
+                tf->x = 0;
+                tf->y = 0;
+                strc->unk3C = 2;
 
-    if (((gStageData.zone != 8) && (&gPlayers[gStageData.playerIndex] != p)))
-        return;
+                if (gStageData.zone != ZONE_EXTRA) {
+                    RetrieveInitialAnimationPalette((u16)(gUnknown_080CE7E2[135][0] + gPlayerCharacterIdleAnims[p->charFlags.character]),
+                                                    0x10);
+                } else {
+                    RetrieveInitialAnimationPalette(ANIM_PALETTE_SUPER_SONIC_AFTER_IMAGE, 0x10);
+                }
 
-    if ((gStageData.zone != 8) || (p == &gPlayers[PLAYER_1])) {
-        if (gStageData.taskAfterImages == 0) {
-            gStageData.taskAfterImages = TaskCreate(Task_AfterImages, sizeof(AfterImages), 0x4000U, 0U, TaskDestructor_AfterImages);
-            strc = TASK_DATA(gStageData.taskAfterImages);
-            s = &strc->s;
-            if ((GAME_MODE_IS_SINGLE_PLAYER_OR_COOP(CURRENT_GAME_MODE))) {
-                s->tiles = OBJ_VRAM0 + 0x2000;
-            } else if (CURRENT_GAME_MODE == GAME_MODE_MP_MULTI_PACK) {
-                s->tiles = OBJ_VRAM0 + 0x2000;
+                gUnknown_03001BF0.unkC0 = p;
+                gUnknown_03001BF0.index = 0;
+                sub_8019A7C();
             }
-            s->frameFlags = 0x2000;
-            s->anim = 0;
-            s->x = 0;
-            s->y = 0;
-            s->oamFlags = 0x480;
-            s->qAnimDelay = 0;
-            s->prevAnim = -1;
-            s->variant = 0;
-            s->prevVariant = -1;
-            s->animSpeed = 0x10;
-            s->palId = 2;
-            s->hitboxes[0].index = -1;
-            s->hitboxes[1].index = -1;
-            tf = &strc->tf;
-            tf->rotation = 0;
-            tf->qScaleX = Q(1);
-            tf->qScaleY = Q(1);
-            tf->x = 0;
-            tf->y = 0;
-            strc->unk3C = 2;
-
-            if (gStageData.zone != ZONE_EXTRA) {
-                RetrieveInitialAnimationPalette((u16)(gUnknown_080CE7E2[135][0] + gPlayerCharacterIdleAnims[p->charFlags.character]), 0x10);
-            } else {
-                RetrieveInitialAnimationPalette(ANIM_PALETTE_SUPER_SONIC_AFTER_IMAGE, 0x10);
-            }
-
-            gUnknown_03001BF0.unkC0 = p;
-            gUnknown_03001BF0.index = 0;
-            sub_8019A7C();
         }
     }
 }

@@ -64,10 +64,13 @@ typedef void (*PlayerCallback)(Player *p);
 #define GET_SP_PLAYER_V1(index) ((index != PLAYER_1) ? &gPlayers[p->charFlags.partnerIndex] : &gPlayers[gStageData.playerIndex])
 
 typedef enum {
-    PAS_RESET = -1,
+    PAS_RESET = -1, // TODO: Better name?
     PAS_IDLE,
     PAS_LOOK_UP,
     PAS_LOOK_DOWN,
+    PAS_PUSH = 33, // TODO: remove '='
+    PAS_EDGE_FORWARD,
+    PAS_EDGE_BACKWARD,
     PAS_ICE_SLIDE = 136,
     PAS_SHARED_OMOCHAO_PICK_PICK_UP = 163, // TODO: remove '='
     PAS_SHARED_OMOCHAO_PICK_SIT_DOWN,
@@ -75,7 +78,7 @@ typedef enum {
 
     PAS_SONIC_SOMERSAULT = PAS_SHARED_COUNT,
 
-    PAS_SUPER_SONIC_MOVE_0 = 270,
+    PAS_SUPER_SONIC_MOVE_0 = 270, // TODO: remove '='
     PAS_SUPER_SONIC_MOVE_1,
     PAS_SUPER_SONIC_MOVE_2,
     PAS_SUPER_SONIC_MOVE_3,
@@ -105,14 +108,14 @@ typedef enum {
     PAS_SUPER_SONIC_TRANSFORMATION_4,
     PAS_SUPER_SONIC_TRANSFORMATION_5,
     PAS_SUPER_SONIC_TRANSFORMATION_6,
-    PAS_BEO_EGGMOBILE_A,
-    PAS_BEO_EGGMOBILE_B,
-    PAS_BEO_EGGMOBILE_C,
-    PAS_BEO_EGGMOBILE_D,
-    PAS_BEO_EGGMOBILE_E,
-    PAS_BEO_EGGMOBILE_F,
-    PAS_BEO_EGGMOBILE_G,
-    PAS_BEO_EGGMOBILE_H,
+    PAS_NEO_EGGMOBILE_A,
+    PAS_NEO_EGGMOBILE_B,
+    PAS_NEO_EGGMOBILE_C,
+    PAS_NEO_EGGMOBILE_D,
+    PAS_NEO_EGGMOBILE_E,
+    PAS_NEO_EGGMOBILE_F,
+    PAS_NEO_EGGMOBILE_G,
+    PAS_NEO_EGGMOBILE_H,
 
     PAS_COUNT
 } EPlayerAnimStatesSA3;
@@ -262,7 +265,7 @@ struct Player {
 
         // NOTE: In rotating_handle.c:Task_80326D8 anim0 is divided by 86
         // TODO: Find meaning of that value!
-        /* 0x30 */ EPlayerAnimStatesSA3 anim0; // TODO: Not an anim! Used as index in gUnknown_080CE7E2[charFlags.anim0][]
+        /* 0x30 */ EPlayerAnimStatesSA3 anim0; // Index in gUnknown_080CE7E2[charFlags.anim0][]
         /* 0x32 */ s16 anim1; // Previous value of anim0.
         /* 0x34 */ AnimId anim2; // 0x34 | Actually an animation index! | TODO: Rename anim2 -> anim
 
