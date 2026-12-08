@@ -157,49 +157,49 @@ extern void CreateCredRelatedStrc90(u8);
 extern ColorRaw sub_80C4C0C(ColorRaw color);
 
 typedef enum {
-    INDEX_SONIC = SONIC,
-    INDEX_CREAM = CREAM,
-    INDEX_TAILS = TAILS,
-    INDEX_KNUCKLES = KNUCKLES,
-    INDEX_AMY = AMY,
-    INDEX_CHEESE,
+    CINDEX_SONIC = SONIC,
+    CINDEX_CREAM = CREAM,
+    CINDEX_TAILS = TAILS,
+    CINDEX_KNUCKLES = KNUCKLES,
+    CINDEX_AMY = AMY,
+    CINDEX_CHEESE,
 
-    INDEX_COUNT
-} EAnimIndices;
+    CINDEX_COUNT
+} EAnimCharIndices;
 
 // NOTE: Includes Cheese, that's why it is [INDEX_COUNT]
-const u16 gUnknown_080D1C48[INDEX_COUNT][4][2] = {
-    [INDEX_SONIC] = {
-        { ANIM_SONIC_IDLE + 161, 0 },
-        { ANIM_SONIC_IDLE + 161, 1 },
-        { ANIM_SONIC_IDLE + 161, 2 },
-        { ANIM_SONIC_IDLE + 161, 3 },
+const u16 gUnknown_080D1C48[CINDEX_COUNT][4][2] = {
+    [CINDEX_SONIC] = {
+        { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, BOSS_CLEAR), 0 },
+        { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, BOSS_CLEAR), 1 },
+        { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, BOSS_CLEAR), 2 },
+        { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, BOSS_CLEAR), 3 },
     },
-    [INDEX_CREAM] = {
-        { ANIM_CREAM_IDLE + 161, 0 },
-        { ANIM_CREAM_IDLE + 161, 1 },
-        { ANIM_CREAM_IDLE + 161, 2 },
-        { ANIM_CREAM_IDLE + 161, 3 },
+    [CINDEX_CREAM] = {
+        { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, BOSS_CLEAR), 0 },
+        { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, BOSS_CLEAR), 1 },
+        { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, BOSS_CLEAR), 2 },
+        { ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, BOSS_CLEAR), 3 },
     },
-    [INDEX_TAILS] = {
-        { ANIM_TAILS_IDLE + 161, 0 },
-        { ANIM_TAILS_IDLE + 161, 1 },
-        { ANIM_TAILS_IDLE + 161, 2 },
-        { ANIM_TAILS_IDLE + 161, 3 },
+    [CINDEX_TAILS] = {
+        { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, BOSS_CLEAR), 0 },
+        { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, BOSS_CLEAR), 1 },
+        { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, BOSS_CLEAR), 2 },
+        { ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, BOSS_CLEAR), 3 },
     },
-    [INDEX_KNUCKLES] = {
-        { ANIM_KNUCKLES_IDLE + 161, 0 },
-        { ANIM_KNUCKLES_IDLE + 161, 1 },
-        { ANIM_KNUCKLES_IDLE + 161, 2 },
-        { ANIM_KNUCKLES_IDLE + 161, 3 },
+    [CINDEX_KNUCKLES] = {
+        { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, BOSS_CLEAR), 0 },
+        { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, BOSS_CLEAR), 1 },
+        { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, BOSS_CLEAR), 2 },
+        { ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, BOSS_CLEAR), 3 },
     },
-    [INDEX_AMY] = {
-        { ANIM_AMY_IDLE + 161, 0 },
-        { ANIM_AMY_IDLE + 161, 1 },
-        { ANIM_AMY_IDLE + 161, 2 },
-        { ANIM_AMY_IDLE + 161, 3 },
+    [CINDEX_AMY] = {
+        { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, BOSS_CLEAR), 0 },
+        { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, BOSS_CLEAR), 1 },
+        { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, BOSS_CLEAR), 2 },
+        { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, BOSS_CLEAR), 3 },
     },
-    [INDEX_CHEESE] = {
+    [CINDEX_CHEESE] = {
         { ANIM_CHEESE_BOSS_DEFEAT, 0 },
         { ANIM_CHEESE_BOSS_DEFEAT, 1 },
         { ANIM_CHEESE_BOSS_DEFEAT, 2 },
@@ -460,13 +460,13 @@ void sub_80534DC(Strc_220_sub_8053128 *strc220, s16 character1, s16 character2)
         s->tiles = (u8 *)OBJ_VRAM1;
         s->frameFlags = 0x1000;
         s->frameFlags |= (strc220->cheeseSpriteIndex - 1) | 0x20;
-        s->anim = gUnknown_080D1C48[INDEX_CHEESE][0][0];
+        s->anim = gUnknown_080D1C48[CINDEX_CHEESE][0][0];
         s->x = (strc220->cheeseSpriteIndex != CSI_PLAYER_IS_CREAM) ? 48 : 66;
         s->y = 140;
         s->oamFlags = 0x400;
         s->qAnimDelay = 0;
         s->prevAnim = -1;
-        s->variant = gUnknown_080D1C48[INDEX_CHEESE][0][1];
+        s->variant = gUnknown_080D1C48[CINDEX_CHEESE][0][1];
         s->prevVariant = -1;
         s->animSpeed = 0x10;
         s->palId = 0;
@@ -642,8 +642,8 @@ void Task_220_8053904(void)
 
         if (strc->cheeseSpriteIndex != CSI_NONE) {
             u32 flags;
-            strc->sprCheese.anim = gUnknown_080D1C48[INDEX_CHEESE][0][0];
-            strc->sprCheese.variant = gUnknown_080D1C48[INDEX_CHEESE][0][1];
+            strc->sprCheese.anim = gUnknown_080D1C48[CINDEX_CHEESE][0][0];
+            strc->sprCheese.variant = gUnknown_080D1C48[CINDEX_CHEESE][0][1];
             flags = strc->sprCheese.frameFlags;
             flags |= SPRITE_FLAG_MASK_ROT_SCALE_ENABLE;
             strc->sprCheese.frameFlags = flags | (strc->cheeseSpriteIndex - 1);
@@ -737,8 +737,8 @@ void Task_220_8053C70(void)
         strc->sprite28.y = 150;
 
         if (strc->cheeseSpriteIndex != CSI_NONE) {
-            strc->sprCheese.anim = gUnknown_080D1C48[INDEX_CHEESE][1][0];
-            strc->sprCheese.variant = gUnknown_080D1C48[INDEX_CHEESE][1][1];
+            strc->sprCheese.anim = gUnknown_080D1C48[CINDEX_CHEESE][1][0];
+            strc->sprCheese.variant = gUnknown_080D1C48[CINDEX_CHEESE][1][1];
             strc->sprCheese.frameFlags &= ~((strc->cheeseSpriteIndex - 1) | 0x20);
             strc->sprCheese.frameFlags |= 0x400;
         }
@@ -802,8 +802,8 @@ void Task_220_8053EA4(void)
         strc->sprite28.anim = gUnknown_080D1C48[strc->partnerAnimIndex][2][0];
         strc->sprite28.variant = gUnknown_080D1C48[strc->partnerAnimIndex][2][1];
         if (strc->cheeseSpriteIndex != CSI_NONE) {
-            strc->sprCheese.anim = gUnknown_080D1C48[INDEX_CHEESE][2][0];
-            strc->sprCheese.variant = gUnknown_080D1C48[INDEX_CHEESE][2][1];
+            strc->sprCheese.anim = gUnknown_080D1C48[CINDEX_CHEESE][2][0];
+            strc->sprCheese.variant = gUnknown_080D1C48[CINDEX_CHEESE][2][1];
         }
         strc->unk16C = 0;
         gCurTask->main = Task_220_8053FB8;
@@ -836,9 +836,10 @@ void Task_220_8053FB8(void)
         strc->sprite28.anim = gUnknown_080D1C48[strc->partnerAnimIndex][3][0];
         strc->sprite28.variant = gUnknown_080D1C48[strc->partnerAnimIndex][3][1];
         strc->sprite28.frameFlags |= 0x21;
+
         if (strc->cheeseSpriteIndex != CSI_NONE) {
-            strc->sprCheese.anim = gUnknown_080D1C48[INDEX_CHEESE][3][0];
-            strc->sprCheese.variant = gUnknown_080D1C48[INDEX_CHEESE][3][1];
+            strc->sprCheese.anim = gUnknown_080D1C48[CINDEX_CHEESE][3][0];
+            strc->sprCheese.variant = gUnknown_080D1C48[CINDEX_CHEESE][3][1];
             strc->sprCheese.frameFlags |= 0x20 | (strc->cheeseSpriteIndex - 1);
         }
         gCurTask->main = (void (*)())Task_220_80540EC;

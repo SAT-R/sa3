@@ -208,12 +208,12 @@ struct Player {
 
         // NOTE: In rotating_handle.c:Task_80326D8 anim0 is divided by 86
         // TODO: Find meaning of that value!
-        s16 anim0; // 0x30
-        s16 anim1; // 0x32
-        u16 anim2; // 0x34
+        s16 anim0; // 0x30 | Not an anim! Used as index in gUnknown_080CE7E2[charFlags.anim0][]
+        s16 anim1; // 0x32 | Previous value of anim0.
+        AnimId anim2; // 0x34 | Actually an animation index! | TODO: Rename anim2 -> anim
 
-        // TODO: Anim variant?
-        u16 state1; // 0x36-0x37
+        // TODO: Rename state1 -> anim2Pattern
+        u16 state1; // 0x36-0x37 | anim2Pattern
     } charFlags;
 
     s32 qUnk38;
