@@ -9030,12 +9030,12 @@ const EPlayerAnimStatesSA3 gUnknown_080CE60C[8] = {
 // but it seems like they made diagonal movement lower than it should have been.
 // Whether or not it was an error or on purpose, I don't know.
 
-#if FIX_SUPER_SONIC_DIAGONAL_DASH_SPEED
-#define SUPER_DASH_SPEED_AXIS Q(8.0)
-#define SUPER_DASH_SPEED_DIAG Q(5.65685424)
-#else
+#if !FIX_SUPER_SONIC_DIAGONAL_DASH_SPEED
 #define SUPER_DASH_SPEED_AXIS Q(8.0)
 #define SUPER_DASH_SPEED_DIAG Q(5.59765625)
+#else
+#define SUPER_DASH_SPEED_AXIS Q(8.0)
+#define SUPER_DASH_SPEED_DIAG Q(5.65685424)
 #endif
 
 const s16 sQSuperSonicDashAccels[8][2] = {
