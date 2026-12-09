@@ -16,6 +16,9 @@
 #define ENABLE_VRAM_VIEW !TRUE
 #endif
 
+// TODO: Move this out of here, into a different file, for general config?
+#define FIX_SUPER_SONIC_DIAGONAL_DASH_SPEED !TRUE
+
 // NOTE: Highest bit set
 #define UNDEF_PTR (void *)((uintptr_t)__INTPTR_MAX__ + 1)
 

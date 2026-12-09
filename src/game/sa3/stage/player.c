@@ -9002,39 +9002,60 @@ void sub_800F2B0(Player *p)
     }
 }
 
-// TODO: anim0 indices
-// NOTE: gUnknown_080CE5FC and gUnknown_080CE60C look similar, but making them a 2D array
-//       does not match, unless there are some code changes needed to be made?
-const s16 gUnknown_080CE5FC[8] = {
-    0x112, 0x117, 0x115, 0x119, 0x113, 0x118, 0x114, 0x116,
+const EPlayerAnimStatesSA3 gUnknown_080CE5FC[8] = {
+    PAS_SUPER_SONIC_MOVE_4, PAS_SUPER_SONIC_MOVE_9,  PAS_SUPER_SONIC_MOVE_7, PAS_SUPER_SONIC_MOVE_11,
+    PAS_SUPER_SONIC_MOVE_5, PAS_SUPER_SONIC_MOVE_10, PAS_SUPER_SONIC_MOVE_6, PAS_SUPER_SONIC_MOVE_8,
 };
 
-// TODO: anim0 indices
-// TODO: Maybe gUnknown_080CE5FC and gUnknown_080CE60C are one 2D array?
-const s16 gUnknown_080CE60C[8] = {
-    0x11A, 0x11F, 0x11D, 0x121, 0x11B, 0x120, 0x11C, 0x11E,
+const EPlayerAnimStatesSA3 gUnknown_080CE60C[8] = {
+    PAS_SUPER_SONIC_MOVE_12, PAS_SUPER_SONIC_MOVE_17, PAS_SUPER_SONIC_MOVE_15, PAS_SUPER_SONIC_MOVE_19,
+    PAS_SUPER_SONIC_MOVE_13, PAS_SUPER_SONIC_MOVE_18, PAS_SUPER_SONIC_MOVE_14, PAS_SUPER_SONIC_MOVE_16,
 };
 
-const s16 gUnknown_080CE61C[8][2] = {
-    { 0x0800, 0x0000 }, //
-    { 0x0599, 0x0599 }, //
-    { 0x0000, 0x0800 }, //
-    { 0xFA67, 0x0599 }, //
-    { 0xF800, 0x0000 }, //
-    { 0xFA67, 0xFA67 }, //
-    { 0x0000, 0xF800 }, //
-    { 0x0599, 0xFA67 },
+// NOTE(Jace):
+// It seems like the diagonal values are LOWER than they should be to me.
+// From the axis-aligned values we can infer dash accelerations should be 8.00.
+// That means, in the diagonal it should be ~5.65685 per axis (or: sin(+/- 45°|135°) * 8.0)
+//
+// sin(45°) * 8  = ~5.65685
+// 0.65685 * 256 = ~168.155 (so the fraction should be 168 (0xA8))
+//
+// But the fraction they chose is 153 (0x99).
+// 153 / 256 = ~0.59765625
+// 168 / 256 =  0.65625
+//
+// A delta of ~9%!
+//
+// I might be missing something here,
+// but it seems like they made diagonal movement lower than it should have been.
+// Whether or not it was an error or on purpose, I don't know.
+
+#if FIX_SUPER_SONIC_DIAGONAL_DASH_SPEED
+#define SUPER_DASH_SPEED_AXIS Q(8.0)
+#define SUPER_DASH_SPEED_DIAG Q(5.65685424)
+#else
+#define SUPER_DASH_SPEED_AXIS Q(8.0)
+#define SUPER_DASH_SPEED_DIAG Q(5.59765625)
+#endif
+
+const s16 sQSuperSonicDashAccels[8][2] = {
+    { +SUPER_DASH_SPEED_AXIS, +0 }, //
+    { +SUPER_DASH_SPEED_DIAG, +SUPER_DASH_SPEED_DIAG }, //
+    { +0, +SUPER_DASH_SPEED_AXIS }, //
+    { -SUPER_DASH_SPEED_DIAG, +SUPER_DASH_SPEED_DIAG }, //
+    { -SUPER_DASH_SPEED_AXIS, +0 }, //
+    { -SUPER_DASH_SPEED_DIAG, -SUPER_DASH_SPEED_DIAG }, //
+    { +0, -SUPER_DASH_SPEED_AXIS }, //
+    { +SUPER_DASH_SPEED_DIAG, -SUPER_DASH_SPEED_DIAG }, //
 };
 
 void sub_800F378(Player *p)
 {
-    PlayerUnk148 *temp_r2;
-    u8 *temp_r2_2;
+    PlayerUnk148 *temp_r2 = p->unk148.ptr;
 
-    temp_r2 = p->unk148.ptr;
     p->charFlags.anim0 = gUnknown_080CE5FC[temp_r2->a.unk4];
-    p->qSpeedAirX = gUnknown_080CE61C[temp_r2->a.unk4][0];
-    p->qSpeedAirY = gUnknown_080CE61C[temp_r2->a.unk4][1];
+    p->qSpeedAirX = sQSuperSonicDashAccels[temp_r2->a.unk4][0];
+    p->qSpeedAirY = sQSuperSonicDashAccels[temp_r2->a.unk4][1];
     temp_r2->a.unk6 = 0;
     p->unk14C.arr_u8[0] |= 1;
     Player_BoostModeDisengage(p);
@@ -9227,37 +9248,26 @@ void sub_800F634(Player *p)
 
 void sub_800F6C8(Player *p)
 {
-    PlayerUnk148 *temp_r2;
-    u8 *temp_r2_2;
+    PlayerUnk148 *temp_r2 = p->unk148.ptr;
 
-    temp_r2 = p->unk148.ptr;
     if (p->qSpeedAirX != 0) {
-        s32 qSpeedAirY = -gUnknown_080CE61C[temp_r2->a.unk4][0];
+        s32 qSpeedAirY = -sQSuperSonicDashAccels[temp_r2->a.unk4][0];
         p->qSpeedAirX = qSpeedAirY;
     }
     if (p->qSpeedAirY != 0) {
-        s32 qSpeedAirY = gUnknown_080CE61C[temp_r2->a.unk4][1];
+        s32 qSpeedAirY = sQSuperSonicDashAccels[temp_r2->a.unk4][1];
         p->qSpeedAirY = -qSpeedAirY;
     }
 
-    p->unk14C.arr_u8[0] &= 0xFE;
+    p->unk14C.arr_u8[0] &= ~1;
     SetPlayerCallback(p, sub_800F734);
     sub_800F734(p);
 }
 
 void sub_800F734(Player *p)
 {
-    PlayerUnk148 *temp_r5;
-    s16 temp_r0_2;
-    s16 temp_r0_3;
-    s16 temp_r0_5;
-    s16 temp_r0_6;
-    s16 temp_r1;
-    s16 temp_r1_2;
-    u16 temp_r0;
-    u16 temp_r0_4;
+    PlayerUnk148 *temp_r5 = p->unk148.ptr;
 
-    temp_r5 = p->unk148.ptr;
     sub_8010E04(p);
 
     if (p->qSpeedAirX != 0) {
@@ -9292,6 +9302,7 @@ void sub_800F734(Player *p)
         temp_r5->a.unkC = 8;
         SetPlayerCallback(p, sub_800F2B0);
     }
+
     sub_8010E94(p);
     sub_800FABC(p);
 }
@@ -16932,7 +16943,7 @@ void Task_801952C_2C(void)
     Strc_PlayerStrc2C *strc = TASK_DATA(gCurTask);
     Sprite *s = &strc->s;
 
-    if (s->frameFlags & 0x4000) {
+    if (SPRITE_FLAG_GET(s, ANIM_OVER)) {
         TaskDestroy(gCurTask);
         return;
     }
@@ -16947,7 +16958,7 @@ void sub_801957C(void)
     Strc_PlayerStrc2C *strc = TASK_DATA(gCurTask);
     Sprite *s = &strc->s;
 
-    if (s->frameFlags & 0x4000) {
+    if (SPRITE_FLAG_GET(s, ANIM_OVER)) {
         TaskDestroy(gCurTask);
         return;
     }
@@ -16963,7 +16974,7 @@ void Task_80195CC(void)
     Sprite *s = &strc->s;
     Player *p = strc->p;
 
-    if ((s->frameFlags & 0x4000) || (p->charFlags.anim0 != 167)) {
+    if (SPRITE_FLAG_GET(s, ANIM_OVER) || (p->charFlags.anim0 != 167)) {
         TaskDestroy(gCurTask);
         return;
     }
@@ -17000,11 +17011,11 @@ void Task_8019698(void)
 
     temp_r4 = strc->p;
     if (temp_r4->callback != Player_800BD88) {
-        Player_StopSong(temp_r4, 0x11A);
+        Player_StopSong(temp_r4, SE_282);
         TaskDestroy(gCurTask);
         return;
     }
-    Player_PlayOrContinueSong(temp_r4, 0x11A);
+    Player_PlayOrContinueSong(temp_r4, SE_282);
     s->x = ((s32)temp_r4->qWorldX >> 8) - gCamera.x;
     s->y = ((s32)temp_r4->qWorldY >> 8) - gCamera.y;
     UpdateSpriteAnimation(s);
