@@ -198,8 +198,8 @@ void sub_804ED44(ItemBoxMP *itembox)
 {
     Sprite *s = &itembox->sprBox;
 
-    s->tiles = ALLOC_TILES(ANIM_ITEM_BOX);
-    s->anim = ANIM_ITEM_BOX;
+    s->tiles = ALLOC_TILES(ANIM_ITEM_BOX); // TODO: Use ANIM__SIZE() macro
+    s->anim = ANIM__ID(SA3, ITEM_BOX);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;
@@ -212,8 +212,8 @@ void sub_804ED44(ItemBoxMP *itembox)
     UpdateSpriteAnimation(s);
 
     s = &itembox->sprItem;
-    s->tiles = ALLOC_TILES(ANIM_ITEM_BOX_TYPE);
-    s->anim = ANIM_ITEM_BOX_TYPE;
+    s->tiles = ALLOC_TILES(ANIM_ITEM_BOX_TYPE); // TODO: Use ANIM__SIZE() macro
+    s->anim = ANIM__ID(SA3, ITEM_BOX_TYPE);
     s->variant = 15 + (gUnknown_03001060.unk55 & 0x1);
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;

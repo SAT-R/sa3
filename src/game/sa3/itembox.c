@@ -43,16 +43,18 @@ void sub_80277F0(u16, u16); /* extern */
 void sub_8027834(); /* extern */
 void sub_805CEBC(s32, s32, s32, s32, s32, s32); /* extern */
 void TaskDestructor_ItemBox(Task *); /* static */
-const u16 gUnknown_080CF3B8[2][2] = { { ANIM_ITEM_BOX, 0 }, { ANIM_ITEM_BOX, 1 } };
+const u16 gUnknown_080CF3B8[2][2] = { { ANIM__ID(SA3, ITEM_BOX), 0 }, { ANIM__ID(SA3, ITEM_BOX), 1 } };
 const u16 gUnknown_080CF3C0[16][3] = {
-    { ANIM_ITEM_BOX_TYPE, 0, 4 },  { ANIM_ITEM_BOX_TYPE, 10, 4 }, { ANIM_ITEM_BOX_TYPE, 11, 4 }, { ANIM_ITEM_BOX_TYPE, 9, 4 },
-    { ANIM_ITEM_BOX_TYPE, 8, 4 },  { ANIM_ITEM_BOX_TYPE, 7, 4 },  { ANIM_ITEM_BOX_TYPE, 5, 4 },  { ANIM_ITEM_BOX_TYPE, 6, 4 },
-    { ANIM_ITEM_BOX_TYPE, 17, 4 }, { ANIM_ITEM_BOX_TYPE, 18, 4 }, { ANIM_ITEM_BOX_TYPE, 21, 4 }, { ANIM_ITEM_BOX_TYPE, 12, 4 },
-    { ANIM_ITEM_BOX_TYPE, 19, 4 }, { ANIM_ITEM_BOX_TYPE, 13, 4 }, { ANIM_ITEM_BOX_TYPE, 20, 4 }, { ANIM_ITEM_BOX_TYPE, 14, 4 },
+    { ANIM__ID(SA3, ITEM_BOX_TYPE), 0, 4 },  { ANIM__ID(SA3, ITEM_BOX_TYPE), 10, 4 }, { ANIM__ID(SA3, ITEM_BOX_TYPE), 11, 4 },
+    { ANIM__ID(SA3, ITEM_BOX_TYPE), 9, 4 },  { ANIM__ID(SA3, ITEM_BOX_TYPE), 8, 4 },  { ANIM__ID(SA3, ITEM_BOX_TYPE), 7, 4 },
+    { ANIM__ID(SA3, ITEM_BOX_TYPE), 5, 4 },  { ANIM__ID(SA3, ITEM_BOX_TYPE), 6, 4 },  { ANIM__ID(SA3, ITEM_BOX_TYPE), 17, 4 },
+    { ANIM__ID(SA3, ITEM_BOX_TYPE), 18, 4 }, { ANIM__ID(SA3, ITEM_BOX_TYPE), 21, 4 }, { ANIM__ID(SA3, ITEM_BOX_TYPE), 12, 4 },
+    { ANIM__ID(SA3, ITEM_BOX_TYPE), 19, 4 }, { ANIM__ID(SA3, ITEM_BOX_TYPE), 13, 4 }, { ANIM__ID(SA3, ITEM_BOX_TYPE), 20, 4 },
+    { ANIM__ID(SA3, ITEM_BOX_TYPE), 14, 4 },
 };
 const u16 gUnknown_080CF420[5][3] = {
-    { ANIM_ITEM_BOX_TYPE, 0, 4 }, { ANIM_ITEM_BOX_TYPE, 1, 4 }, { ANIM_ITEM_BOX_TYPE, 3, 4 },
-    { ANIM_ITEM_BOX_TYPE, 2, 4 }, { ANIM_ITEM_BOX_TYPE, 4, 4 },
+    { ANIM__ID(SA3, ITEM_BOX_TYPE), 0, 4 }, { ANIM__ID(SA3, ITEM_BOX_TYPE), 1, 4 }, { ANIM__ID(SA3, ITEM_BOX_TYPE), 3, 4 },
+    { ANIM__ID(SA3, ITEM_BOX_TYPE), 2, 4 }, { ANIM__ID(SA3, ITEM_BOX_TYPE), 4, 4 },
 };
 const u8 ItemBox_ringAmountTable[16] = { 1, 5, 10, 30, 50, //
                                          1, 5, 10, 30, 50, //
@@ -107,7 +109,7 @@ void CreateEntity_ItemBox(MapEntity *me, u16 regionX, u16 regionY, u8 id)
 
     s = &itembox->s;
     s->tiles = VramMalloc(0x10);
-    s->anim = ANIM_ITEM_BOX;
+    s->anim = ANIM__ID(SA3, ITEM_BOX);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;

@@ -8949,7 +8949,7 @@ void Player_800F22C(Player *p)
     unk148 = p->unk148.ptr;
     Player_800D880(p);
     gStageData.rings = 50;
-    p->charFlags.anim0 = PAS_SUPER_SONIC_MOVE_0;
+    p->charFlags.anim0 = PAS__SUPER_SONIC__MOVE_0;
     p->charFlags.character = SONIC;
     p->framesInvincible = 0;
     p->framesInvulnerable = 0;
@@ -8973,7 +8973,7 @@ void sub_800F2B0(Player *p)
 
     unk148 = p->unk148.ptr;
     Player_800D880(p);
-    p->charFlags.anim0 = PAS_SUPER_SONIC_MOVE_0;
+    p->charFlags.anim0 = PAS__SUPER_SONIC__MOVE_0;
     p->qSpeedAirX = 0;
     p->qSpeedAirY = 0;
     p->unk26 = 0;
@@ -8987,7 +8987,7 @@ void sub_800F2B0(Player *p)
         BoostEngage_inline(p);
 
         if (p->charFlags.state1 == 0) {
-            p->charFlags.anim0 = PAS_SUPER_SONIC_MOVE_3;
+            p->charFlags.anim0 = PAS__SUPER_SONIC__MOVE_3;
         } else {
             p->charFlags.anim0 = PAS_RESET;
         }
@@ -9003,13 +9003,13 @@ void sub_800F2B0(Player *p)
 }
 
 const EPlayerAnimStatesSA3 gUnknown_080CE5FC[8] = {
-    PAS_SUPER_SONIC_MOVE_4, PAS_SUPER_SONIC_MOVE_9,  PAS_SUPER_SONIC_MOVE_7, PAS_SUPER_SONIC_MOVE_11,
-    PAS_SUPER_SONIC_MOVE_5, PAS_SUPER_SONIC_MOVE_10, PAS_SUPER_SONIC_MOVE_6, PAS_SUPER_SONIC_MOVE_8,
+    PAS__SUPER_SONIC__MOVE_4, PAS__SUPER_SONIC__MOVE_9,  PAS__SUPER_SONIC__MOVE_7, PAS__SUPER_SONIC__MOVE_11,
+    PAS__SUPER_SONIC__MOVE_5, PAS__SUPER_SONIC__MOVE_10, PAS__SUPER_SONIC__MOVE_6, PAS__SUPER_SONIC__MOVE_8,
 };
 
 const EPlayerAnimStatesSA3 gUnknown_080CE60C[8] = {
-    PAS_SUPER_SONIC_MOVE_12, PAS_SUPER_SONIC_MOVE_17, PAS_SUPER_SONIC_MOVE_15, PAS_SUPER_SONIC_MOVE_19,
-    PAS_SUPER_SONIC_MOVE_13, PAS_SUPER_SONIC_MOVE_18, PAS_SUPER_SONIC_MOVE_14, PAS_SUPER_SONIC_MOVE_16,
+    PAS__SUPER_SONIC__MOVE_12, PAS__SUPER_SONIC__MOVE_17, PAS__SUPER_SONIC__MOVE_15, PAS__SUPER_SONIC__MOVE_19,
+    PAS__SUPER_SONIC__MOVE_13, PAS__SUPER_SONIC__MOVE_18, PAS__SUPER_SONIC__MOVE_14, PAS__SUPER_SONIC__MOVE_16,
 };
 
 // NOTE(Jace):
@@ -9742,7 +9742,7 @@ void sub_800FF68(Player *p)
 
     s = &strc->s;
     s->tiles = temp_r6->c.tiles;
-    s->anim = ANIM_SUPER_TAG_ACTION_CHARGING;
+    s->anim = ANIM__ID(SA3, SUPER_TAG_ACTION_CHARGING);
     s->variant = 0;
     s->oamFlags = 0x2C0;
     s->animCursor = 0;
@@ -9771,42 +9771,42 @@ NONMATCH("asm/non_matching/game/stage/player__Task_SuperSonic_TagActionAnimUpdat
     switch (strc->unkA) {
         case 0x0:
             if (unk148->a.unk0 >= 70) {
-                s->anim = ANIM_SUPER_TAG_ACTION_CHARGING;
+                s->anim = ANIM__ID(SA3, SUPER_TAG_ACTION_CHARGING);
                 s->variant = 1;
                 strc->unkA = 10;
             }
             break;
         case 10:
             if (unk148->a.unk0 >= 120) {
-                s->anim = ANIM_SUPER_TAG_ACTION_CHARGED;
+                s->anim = ANIM__ID(SA3, SUPER_TAG_ACTION_CHARGED);
                 s->variant = 0;
                 strc->unkA = 11;
             }
             break;
         case 11:
             if (unk148->a.unk0 >= 180) {
-                s->anim = ANIM_SUPER_TAG_ACTION_CHARGED;
+                s->anim = ANIM__ID(SA3, SUPER_TAG_ACTION_CHARGED);
                 s->variant = 1;
                 strc->unkA = 20;
             }
             break;
         case 20:
             if (unk148->a.unk0 >= 240) {
-                s->anim = ANIM_SUPER_TAG_ACTION_CHARGED;
+                s->anim = ANIM__ID(SA3, SUPER_TAG_ACTION_CHARGED);
                 s->variant = 2;
                 strc->unkA = 21;
             }
             break;
         case 21:
             if (unk148->a.unk0 >= 300) {
-                s->anim = ANIM_SUPER_TAG_ACTION_CHARGED;
+                s->anim = ANIM__ID(SA3, SUPER_TAG_ACTION_CHARGED);
                 s->variant = 3;
                 strc->unkA = 100;
             }
             break;
         case 100:
             if (unk148->a.unk0 >= 360) {
-                s->anim = ANIM_SUPER_TAG_ACTION_CHARGED;
+                s->anim = ANIM__ID(SA3, SUPER_TAG_ACTION_CHARGED);
                 s->variant = 4;
                 strc->unkA = 200;
             }
@@ -10518,7 +10518,7 @@ void sub_8010F38(Player *p)
     }
 
     if (p->charFlags.state1 == 0) {
-        p->charFlags.anim0 = PAS_SUPER_SONIC_MOVE_3;
+        p->charFlags.anim0 = PAS__SUPER_SONIC__MOVE_3;
     } else {
         p->charFlags.anim0 = PAS_RESET;
     }
@@ -12624,22 +12624,24 @@ void sub_801320C(Player *p, PlayerSpriteInfo *spriteInfoBody)
         s->hitboxes[0].index = -1;
         s->hitboxes[1].index = -1;
     }
+
     sub_801409C(p);
+
     var_r7 = 0;
     partner = &gPlayers[p->charFlags.partnerIndex];
     if (partner->charFlags.someIndex != 5) {
-        if (((s->anim == gPlayerCharacterIdleAnims[p->charFlags.character] + CHARANIM(SA3, HANGING))
-             || (s->anim == gPlayerCharacterIdleAnims[p->charFlags.character] + CHARANIM(SA3, HANGING_TURN)))
+        if (((s->anim == gPlayerCharacterIdleAnims[p->charFlags.character] + CHAR_ANIM(SA3, HANGING))
+             || (s->anim == gPlayerCharacterIdleAnims[p->charFlags.character] + CHAR_ANIM(SA3, HANGING_TURN)))
             && (((partner->charFlags.anim2 == ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, FLY)))
                 || (partner->charFlags.anim2 == ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, FLY_TURN))
                 || (partner->charFlags.anim2 == ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, FLY_EXHAUSTED)))) {
             var_r7 = 1;
         }
-        if ((s->anim == (gPlayerCharacterIdleAnims[p->charFlags.character] + CHARANIM(SA3, GLIDING_ATOP)))
+        if ((s->anim == (gPlayerCharacterIdleAnims[p->charFlags.character] + CHAR_ANIM(SA3, GLIDING_ATOP)))
             && (partner->charFlags.anim2 == ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, GLIDE))) {
             var_r7 = 1;
         }
-        if ((s->anim == (gPlayerCharacterIdleAnims[p->charFlags.character] + CHARANIM(SA3, GLIDING_ATOP_TURN)))
+        if ((s->anim == (gPlayerCharacterIdleAnims[p->charFlags.character] + CHAR_ANIM(SA3, GLIDING_ATOP_TURN)))
             && (partner->charFlags.anim2 == ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, GLIDE_TURN))) {
             var_r7 = 2;
         }
@@ -14907,7 +14909,7 @@ bool32 sub_80167A4(Player *p)
                 return 1;
             }
 
-            switch (p->unkC & 0x180) { /* switch 3; irregular */
+            switch (p->unkC & 0x180) {
                 case 0x80:
                     SetPlayerCallback(p, sub_801D8A8);
                     return 1;
@@ -14923,15 +14925,15 @@ bool32 sub_80167A4(Player *p)
         case AMY: {
             sub_8015568__shared_inline(p);
 
-            switch (p->unkC & 0x180) { /* switch 4; irregular */
+            switch (p->unkC & 0x180) {
                 case 0x80:
-                    SetPlayerCallback(p, sub_801E828);
+                    SetPlayerCallback(p, Player_Amy_801E828);
                     return 1;
                 case 0x100:
-                    SetPlayerCallback(p, sub_801E038);
+                    SetPlayerCallback(p, Player_Amy_801E038);
                     return 1;
                 case 0x180:
-                    SetPlayerCallback(p, sub_801E8E0);
+                    SetPlayerCallback(p, Player_Amy_FloatingFallInit);
                     return 1;
             }
         } break;
@@ -15121,7 +15123,7 @@ bool32 sub_8017058(Player *p)
 {
     s32 moveState;
 
-    if ((CURRENT_GAME_MODE == GAME_MODE_MP_SINGLE_PACK) || (moveState = p->moveState, (p->moveState & 0x8000))
+    if ((CURRENT_GAME_MODE == GAME_MODE_MP_SINGLE_PACK) || (moveState = p->moveState, (p->moveState & MOVESTATE_8000))
         || (p->moveState & MOVESTATE_TAG_ACTION_CHARGED) || (!sub_8015E0C(p) && !sub_80167A4(p))) {
         return 0;
     }
@@ -15795,7 +15797,7 @@ void Player_8017D18(Player *p)
         s = &strc->sprites[i].s;
         s->tiles = tiles;
         s->frameFlags = 0x1000;
-        s->anim = ANIM_HEART;
+        s->anim = ANIM__ID(SA3, HEART);
         s->x = 0;
         s->y = 0;
         s->oamFlags = 0x500;
@@ -15830,7 +15832,7 @@ void sub_8017DB4(Player *p)
         s = &strc->sprites[i].s;
         s->tiles = tiles;
         s->frameFlags = 0x1000;
-        s->anim = ANIM_HEART;
+        s->anim = ANIM__ID(SA3, HEART);
         s->x = 0;
         s->y = 0;
         s->oamFlags = 0x500;
@@ -15866,7 +15868,7 @@ void Player_8017E50(Player *p)
         s = &strc->sprites[i].s;
         s->tiles = tiles;
         s->frameFlags = 0x1000;
-        s->anim = ANIM_HEART;
+        s->anim = ANIM__ID(SA3, HEART);
         s->x = 0;
         s->y = 0;
         s->oamFlags = 0x500;
@@ -15902,7 +15904,7 @@ void sub_8017EF4(Player *p)
         s = &strc->sprites[i].s;
         s->tiles = tiles;
         s->frameFlags = 0x1000;
-        s->anim = ANIM_HEART;
+        s->anim = ANIM__ID(SA3, HEART);
         s->x = 0;
         s->y = 0;
         s->oamFlags = 0x500;
@@ -15937,7 +15939,7 @@ void sub_8017F98(Player *p)
         s = &strc->sprites[i].s;
         s->tiles = tiles;
         s->frameFlags = 0x1000;
-        s->anim = ANIM_HEART;
+        s->anim = ANIM__ID(SA3, HEART);
         s->x = 0;
         s->y = 0;
         s->oamFlags = 0x500;
@@ -15973,7 +15975,7 @@ void sub_8018034(Player *p)
         s = &strc->sprites[i].s;
         s->tiles = tiles;
         s->frameFlags = 0x1000;
-        s->anim = ANIM_HEART;
+        s->anim = ANIM__ID(SA3, HEART);
         s->x = 0;
         s->y = 0;
         s->oamFlags = 0x500;
@@ -17110,7 +17112,7 @@ const u16 gUnknown_080CE7E2[][2] = {
     [70] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, SWIM_DASH), 0 },
     [71] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, SWIM_TURN), 0 },
     [72] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_72), 0 },
-    [73] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, TRIP_DASH), 0 },
+    [73] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, HEAD_SLIDE), 0 },
     [74] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, NULL_74), 0 },
     [75] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, SWIM_FLOAT), 0 },
     [76] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, SWIM_FLOAT_TURN), 0 },
@@ -17201,10 +17203,10 @@ const u16 gUnknown_080CE7E2[][2] = {
     [161] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, BOSS_CLEAR), 0 },
     [162] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, SNAP), 0 },
     [PAS_SHARED_OMOCHAO_PICK_PICK_UP] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, OMOCHAO_PICK_UP), 0 },
-    [PAS_SHARED_OMOCHAO_PICK_SIT_DOWN] = { CHARANIM(SA3, OMOCHAO_PICK_UP), 1 },
+    [PAS_SHARED_OMOCHAO_PICK_SIT_DOWN] = { CHAR_ANIM(SA3, OMOCHAO_PICK_UP), 1 },
 
     // SONIC
-    [PAS_SONIC_SOMERSAULT] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, ATK_NEUTRAL_A), 0 },
+    [PAS__SONIC__SOMERSAULT] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, ATK_NEUTRAL_A), 0 },
     [166] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, ATK_NEUTRAL_B), 0 },
     [167] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, ATK_AIR), 0 },
     [168] = { ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, ATK_PIKO_PIKO), 0 },
@@ -17304,59 +17306,59 @@ const u16 gUnknown_080CE7E2[][2] = {
     [254] = { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, ATK_PIKO_PIKO), 0 },
     [255] = { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, BIG_HAMMER_ATTACK), 0 },
     [256] = { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, TRICK_DOWN), 0 },
-    [257] = { 725, 0 },
-    [258] = { 726, 0 },
-    [259] = { 695, 0 },
-    [260] = { 696, 0 },
-    [261] = { 681, 0 },
-    [262] = { 683, 0 },
-    [263] = { 756, 0 },
-    [264] = { 757, 0 },
-    [265] = { 748, 0 },
-    [266] = { 746, 0 },
-    [267] = { 747, -1 },
-    [268] = { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, ATK_PIKO_PIKO), 0 },
-    [269] = { 738, 0 },
+    [257] = { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, HEAD_SLIDE), 0 },
+    [258] = { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, FRONT_FLIP), 0 },
+    [259] = { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, MIDAIR_HAMMER_JUMP), 0 },
+    [260] = { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, HAMMER_JUMP), 0 },
+    [261] = { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, UNUSED__681), 0 },
+    [PAS__AMY__FLOATING_FALL] = { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, FLOATING_FALL), 0 },
+    [PAS__AMY__TRICK_UP] = { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, TRICK_UP), 0 },
+    [PAS__AMY__TRICK_SIDE] = { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, TRICK_SIDE), 0 },
+    [PAS__AMY__THROW] = { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, THROW), 0 },
+    [PAS__AMY__GLIDE] = { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, GLIDE), 0 },
+    [PAS__AMY__GLIDE_TURN] = { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, GLIDE_TURN), -1 },
+    [PAS__AMY__ATK_PIKO_PIKO] = { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, ATK_PIKO_PIKO), 0 },
+    [PAS__AMY__HAMMER_SPRING] = { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, HAMMER_SPRING), 0 },
 
     // Super Sonic
-    [PAS_SUPER_SONIC_MOVE_0] = { ANIM_SUPER_SONIC_MOVES, 2 },
-    [PAS_SUPER_SONIC_MOVE_1] = { ANIM_SUPER_SONIC_MOVES, 1 },
-    [PAS_SUPER_SONIC_MOVE_2] = { ANIM_SUPER_SONIC_MOVES, 3 },
-    [PAS_SUPER_SONIC_MOVE_3] = { ANIM_SUPER_SONIC_MOVES, 0 },
-    [PAS_SUPER_SONIC_MOVE_4] = { ANIM_SUPER_SONIC_MOVES, 6 },
-    [PAS_SUPER_SONIC_MOVE_5] = { ANIM_SUPER_SONIC_MOVES, 14 },
-    [PAS_SUPER_SONIC_MOVE_6] = { ANIM_SUPER_SONIC_MOVES, 18 },
-    [PAS_SUPER_SONIC_MOVE_7] = { ANIM_SUPER_SONIC_MOVES, 10 },
-    [PAS_SUPER_SONIC_MOVE_8] = { ANIM_SUPER_SONIC_MOVES, 4 },
-    [PAS_SUPER_SONIC_MOVE_9] = { ANIM_SUPER_SONIC_MOVES, 8 },
-    [PAS_SUPER_SONIC_MOVE_10] = { ANIM_SUPER_SONIC_MOVES, 16 },
-    [PAS_SUPER_SONIC_MOVE_11] = { ANIM_SUPER_SONIC_MOVES, 12 },
-    [PAS_SUPER_SONIC_MOVE_12] = { ANIM_SUPER_SONIC_MOVES, 7 },
-    [PAS_SUPER_SONIC_MOVE_13] = { ANIM_SUPER_SONIC_MOVES, 15 },
-    [PAS_SUPER_SONIC_MOVE_14] = { ANIM_SUPER_SONIC_MOVES, 19 },
-    [PAS_SUPER_SONIC_MOVE_15] = { ANIM_SUPER_SONIC_MOVES, 11 },
-    [PAS_SUPER_SONIC_MOVE_16] = { ANIM_SUPER_SONIC_MOVES, 5 },
-    [PAS_SUPER_SONIC_MOVE_17] = { ANIM_SUPER_SONIC_MOVES, 9 },
-    [PAS_SUPER_SONIC_MOVE_18] = { ANIM_SUPER_SONIC_MOVES, 17 },
-    [PAS_SUPER_SONIC_MOVE_19] = { ANIM_SUPER_SONIC_MOVES, 13 },
-    [PAS_SUPER_SONIC_TAG_ACTION_0] = { ANIM_SUPER_SONIC_TAG_ACTION_HOLD, 0 },
-    [PAS_SUPER_SONIC_TAG_ACTION_1] = { ANIM_SUPER_SONIC_TAG_ACTION_HOLD, 1 },
-    [PAS_SUPER_SONIC_PARALYSED] = { ANIM_SUPER_SONIC_PARALYSED, 0 },
-    [PAS_SUPER_SONIC_TRANSFORMATION_0] = { ANIM_SONIC_TO_SUPER_SONIC, 0 },
-    [PAS_SUPER_SONIC_TRANSFORMATION_1] = { ANIM_SONIC_TO_SUPER_SONIC, 1 },
-    [PAS_SUPER_SONIC_TRANSFORMATION_2] = { ANIM_SONIC_TO_SUPER_SONIC, 2 },
-    [PAS_SUPER_SONIC_TRANSFORMATION_3] = { ANIM_SONIC_TO_SUPER_SONIC, 3 },
-    [PAS_SUPER_SONIC_TRANSFORMATION_4] = { ANIM_SONIC_TO_SUPER_SONIC, 4 },
-    [PAS_SUPER_SONIC_TRANSFORMATION_5] = { ANIM_SONIC_TO_SUPER_SONIC, 5 },
-    [PAS_SUPER_SONIC_TRANSFORMATION_6] = { ANIM_SONIC_TO_SUPER_SONIC, 6 },
-    [PAS_NEO_EGGMOBILE_A] = { ANIM_NEO_EGGMOBILE, 0 },
-    [PAS_NEO_EGGMOBILE_B] = { ANIM_NEO_EGGMOBILE, 2 },
-    [PAS_NEO_EGGMOBILE_C] = { ANIM_NEO_EGGMOBILE, 3 },
-    [PAS_NEO_EGGMOBILE_D] = { ANIM_NEO_EGGMOBILE, 1 },
-    [PAS_NEO_EGGMOBILE_E] = { ANIM_NEO_EGGMOBILE, 4 },
-    [PAS_NEO_EGGMOBILE_F] = { ANIM_NEO_EGGMOBILE, 0 },
-    [PAS_NEO_EGGMOBILE_G] = { ANIM_NEO_EGGMOBILE, 5 },
-    [PAS_NEO_EGGMOBILE_H] = { ANIM_NEO_EGGMOBILE, 0 },
+    [PAS__SUPER_SONIC__MOVE_0] = { ANIM__ID(SA3, SUPER_SONIC_MOVES), 2 },
+    [PAS__SUPER_SONIC__MOVE_1] = { ANIM__ID(SA3, SUPER_SONIC_MOVES), 1 },
+    [PAS__SUPER_SONIC__MOVE_2] = { ANIM__ID(SA3, SUPER_SONIC_MOVES), 3 },
+    [PAS__SUPER_SONIC__MOVE_3] = { ANIM__ID(SA3, SUPER_SONIC_MOVES), 0 },
+    [PAS__SUPER_SONIC__MOVE_4] = { ANIM__ID(SA3, SUPER_SONIC_MOVES), 6 },
+    [PAS__SUPER_SONIC__MOVE_5] = { ANIM__ID(SA3, SUPER_SONIC_MOVES), 14 },
+    [PAS__SUPER_SONIC__MOVE_6] = { ANIM__ID(SA3, SUPER_SONIC_MOVES), 18 },
+    [PAS__SUPER_SONIC__MOVE_7] = { ANIM__ID(SA3, SUPER_SONIC_MOVES), 10 },
+    [PAS__SUPER_SONIC__MOVE_8] = { ANIM__ID(SA3, SUPER_SONIC_MOVES), 4 },
+    [PAS__SUPER_SONIC__MOVE_9] = { ANIM__ID(SA3, SUPER_SONIC_MOVES), 8 },
+    [PAS__SUPER_SONIC__MOVE_10] = { ANIM__ID(SA3, SUPER_SONIC_MOVES), 16 },
+    [PAS__SUPER_SONIC__MOVE_11] = { ANIM__ID(SA3, SUPER_SONIC_MOVES), 12 },
+    [PAS__SUPER_SONIC__MOVE_12] = { ANIM__ID(SA3, SUPER_SONIC_MOVES), 7 },
+    [PAS__SUPER_SONIC__MOVE_13] = { ANIM__ID(SA3, SUPER_SONIC_MOVES), 15 },
+    [PAS__SUPER_SONIC__MOVE_14] = { ANIM__ID(SA3, SUPER_SONIC_MOVES), 19 },
+    [PAS__SUPER_SONIC__MOVE_15] = { ANIM__ID(SA3, SUPER_SONIC_MOVES), 11 },
+    [PAS__SUPER_SONIC__MOVE_16] = { ANIM__ID(SA3, SUPER_SONIC_MOVES), 5 },
+    [PAS__SUPER_SONIC__MOVE_17] = { ANIM__ID(SA3, SUPER_SONIC_MOVES), 9 },
+    [PAS__SUPER_SONIC__MOVE_18] = { ANIM__ID(SA3, SUPER_SONIC_MOVES), 17 },
+    [PAS__SUPER_SONIC__MOVE_19] = { ANIM__ID(SA3, SUPER_SONIC_MOVES), 13 },
+    [PAS__SUPER_SONIC__TAG_ACTION_0] = { ANIM__ID(SA3, SUPER_SONIC_TAG_ACTION_HOLD), 0 },
+    [PAS__SUPER_SONIC__TAG_ACTION_1] = { ANIM__ID(SA3, SUPER_SONIC_TAG_ACTION_HOLD), 1 },
+    [PAS__SUPER_SONIC__PARALYSED] = { ANIM__ID(SA3, SUPER_SONIC_PARALYSED), 0 },
+    [PAS__SUPER_SONIC__TRANSFORMATION_0] = { ANIM__ID(SA3, SONIC_TO_SUPER_SONIC), 0 },
+    [PAS__SUPER_SONIC__TRANSFORMATION_1] = { ANIM__ID(SA3, SONIC_TO_SUPER_SONIC), 1 },
+    [PAS__SUPER_SONIC__TRANSFORMATION_2] = { ANIM__ID(SA3, SONIC_TO_SUPER_SONIC), 2 },
+    [PAS__SUPER_SONIC__TRANSFORMATION_3] = { ANIM__ID(SA3, SONIC_TO_SUPER_SONIC), 3 },
+    [PAS__SUPER_SONIC__TRANSFORMATION_4] = { ANIM__ID(SA3, SONIC_TO_SUPER_SONIC), 4 },
+    [PAS__SUPER_SONIC__TRANSFORMATION_5] = { ANIM__ID(SA3, SONIC_TO_SUPER_SONIC), 5 },
+    [PAS__SUPER_SONIC__TRANSFORMATION_6] = { ANIM__ID(SA3, SONIC_TO_SUPER_SONIC), 6 },
+    [PAS__NEO_EGGMOBILE__A] = { ANIM_NEO_EGGMOBILE, 0 },
+    [PAS__NEO_EGGMOBILE__B] = { ANIM_NEO_EGGMOBILE, 2 },
+    [PAS__NEO_EGGMOBILE__C] = { ANIM_NEO_EGGMOBILE, 3 },
+    [PAS__NEO_EGGMOBILE__D] = { ANIM_NEO_EGGMOBILE, 1 },
+    [PAS__NEO_EGGMOBILE__E] = { ANIM_NEO_EGGMOBILE, 4 },
+    [PAS__NEO_EGGMOBILE__F] = { ANIM_NEO_EGGMOBILE, 0 },
+    [PAS__NEO_EGGMOBILE__G] = { ANIM_NEO_EGGMOBILE, 5 },
+    [PAS__NEO_EGGMOBILE__H] = { ANIM_NEO_EGGMOBILE, 0 },
 };
 const s16 gUnknown_080CECB2[RSF_COUNT][2] = {
     { 8, Q(0.25) }, { 12, Q(0.25) }, { 14, Q(0.25) }, { 16, Q(0.25) }, { 18, Q(0.25) },
@@ -17407,10 +17409,9 @@ void Player_InitializeAfterImagesTask(Player *p)
                 strc->unk3C = 2;
 
                 if (gStageData.zone != ZONE_EXTRA) {
-                    RetrieveInitialAnimationPalette((u16)(gUnknown_080CE7E2[135][0] + gPlayerCharacterIdleAnims[p->charFlags.character]),
-                                                    0x10);
+                    RetrieveInitialAnimationPalette((gUnknown_080CE7E2[135][0] + gPlayerCharacterIdleAnims[p->charFlags.character]), 0x10);
                 } else {
-                    RetrieveInitialAnimationPalette(ANIM_PALETTE_SUPER_SONIC_AFTER_IMAGE, 0x10);
+                    RetrieveInitialAnimationPalette(ANIM__ID(SA3, PALETTE_SUPER_SONIC_AFTER_IMAGE), 0x10);
                 }
 
                 gUnknown_03001BF0.unkC0 = p;
@@ -17423,16 +17424,12 @@ void Player_InitializeAfterImagesTask(Player *p)
 
 void Player_8019858(Player *p)
 {
-    PlayerSpriteInfo *psiBody;
-    SpriteTransform *tf;
-    SomeSubStruct_3001BF0 *temp_r3;
-    Sprite2 *s;
+    SomeSubStruct_3001BF0 *temp_r3 = &gUnknown_03001BF0.unk0[gUnknown_03001BF0.index];
+    PlayerSpriteInfo *psiBody = p->spriteInfoBody;
+    SpriteTransform *tf = &psiBody->tf;
+    Sprite2 *s = &psiBody->s;
 
-    temp_r3 = &gUnknown_03001BF0.unk0[gUnknown_03001BF0.index];
-    psiBody = p->spriteInfoBody;
-    tf = &psiBody->tf;
-    s = &psiBody->s;
-    gUnknown_03001BF0.index = (u8)((gUnknown_03001BF0.index + 1) & 7);
+    gUnknown_03001BF0.index = (gUnknown_03001BF0.index + 1) % ARRAY_COUNT(gUnknown_03001BF0.unk0);
     temp_r3->qWorldX = p->qWorldX;
     temp_r3->qWorldY = p->qWorldY;
     temp_r3->frameFlags = s->frameFlags;
@@ -17447,8 +17444,8 @@ void Task_AfterImages(void)
 {
     SomeSubStruct_3001BF0 *subStrc;
     AfterImages *afterImgs = TASK_DATA(gCurTask);
-    Sprite2 *s;
-    u32 unkVal;
+    Sprite *s;
+    bool32 drawSprite;
 
     if (!gUnknown_03001BF0.unkC0->charFlags.boostIsActive) {
         return;
@@ -17460,24 +17457,24 @@ void Task_AfterImages(void)
         return;
     }
 
-    subStrc = &gUnknown_03001BF0.unk0[((gUnknown_03001BF0.index + 8 - afterImgs->unk3C) % 8u & 6)];
+    subStrc = &gUnknown_03001BF0.unk0[(gUnknown_03001BF0.index + 8 - afterImgs->unk3C) % ARRAY_COUNT(gUnknown_03001BF0.unk0) & 6];
     if (afterImgs->unk3C == 6) {
         afterImgs->unk3C = 2;
     } else {
         afterImgs->unk3C += 2;
     }
 
-    s = &afterImgs->s;
+    s = (Sprite *)&afterImgs->s;
     s->anim = subStrc->anim2;
     s->variant = subStrc->state1;
     s->animSpeed = subStrc->animSpeed;
     s->frameFlags = subStrc->frameFlags | 0x40000;
     s->x = I(subStrc->qWorldX) - gCamera.x;
     s->y = I(subStrc->qWorldY) - gCamera.y;
-    afterImgs->tf.rotation = (u16)subStrc->rotation;
+    afterImgs->tf.rotation = subStrc->rotation;
     afterImgs->tf.x = s->x;
     afterImgs->tf.y = s->y;
-    UpdateSpriteAnimation((Sprite *)s);
+    UpdateSpriteAnimation(s);
 
     if (0x20 & s->frameFlags) {
         s->frameFlags = s->frameFlags & ~0x1F;
@@ -17491,7 +17488,7 @@ void Task_AfterImages(void)
         if (subStrc->moveState & MOVESTATE_GRAVITY_SWITCHED) {
             afterImgs->tf.qScaleX = -afterImgs->tf.qScaleX;
         }
-        TransformSprite((Sprite *)s, &afterImgs->tf);
+        TransformSprite(s, &afterImgs->tf);
     } else {
         s->frameFlags &= ~0x3F;
         if (subStrc->moveState & MOVESTATE_GRAVITY_SWITCHED) {
@@ -17500,21 +17497,24 @@ void Task_AfterImages(void)
             SPRITE_FLAG_CLEAR(s, Y_FLIP);
         }
     }
+
     if (gStageData.unk4 == 1) {
         if (gStageData.unkBC & 1) {
             s->frameFlags |= 0x80;
         } else {
             s->frameFlags &= ~0x80;
         }
-        if (2 & gStageData.unkBC) {
-            unkVal = 0;
+
+        if (gStageData.unkBC & 2) {
+            drawSprite = 0;
         }
     } else {
         s->frameFlags &= ~0x80;
-        unkVal = 1;
+        drawSprite = 1;
     }
-    if (unkVal != 0) {
-        DisplaySprite((Sprite *)s);
+
+    if (drawSprite) {
+        DisplaySprite(s);
     }
 }
 
@@ -17618,22 +17618,25 @@ void sub_8019B4C(Player *p)
     p->charFlags.state1 = 0;
     p->unk26 = 0;
 
-    if (p->moveState & 1) {
+    if (p->moveState & MOVESTATE_FACING_LEFT) {
         if (p->qSpeedAirX > -Q(4)) {
             p->qSpeedAirX -= Q(4);
+
             if (p->qSpeedAirX < -Q(6)) {
                 p->qSpeedAirX = -Q(6);
             } else if (p->qSpeedAirX > -Q(4)) {
                 p->qSpeedAirX = -Q(4);
             }
         }
-    } else if (p->qSpeedAirX < +Q(4)) {
-        p->qSpeedAirX += Q(4);
+    } else {
+        if (p->qSpeedAirX < +Q(4)) {
+            p->qSpeedAirX += Q(4);
 
-        if (p->qSpeedAirX > +Q(6)) {
-            p->qSpeedAirX = +Q(6);
-        } else if (p->qSpeedAirX < +Q(4)) {
-            p->qSpeedAirX = +Q(4);
+            if (p->qSpeedAirX > +Q(6)) {
+                p->qSpeedAirX = +Q(6);
+            } else if (p->qSpeedAirX < +Q(4)) {
+                p->qSpeedAirX = +Q(4);
+            }
         }
     }
     p->qSpeedAirY = -Q(1.5);
@@ -20934,7 +20937,7 @@ void Player_801DF18(Player *p)
 {
     u32 temp_r2;
 
-    if ((sub_8015064(p) << 0x10) == 0) {
+    if (!sub_8015064(p)) {
         sub_8016E50(p);
         sub_8016D30(p);
         sub_8016EB0(p);
@@ -20969,7 +20972,7 @@ void sub_801DFC4(Player *p)
     sub_8012FA0(p);
     p->charFlags.anim0 = 0xF8;
 
-    if (p->moveState & 1) {
+    if (p->moveState & MOVESTATE_FACING_LEFT) {
         p->qSpeedAirX = -Q(4);
     } else {
         p->qSpeedAirX = +Q(4);
@@ -20982,12 +20985,12 @@ void sub_801DFC4(Player *p)
     sub_801E92C(p);
 }
 
-void sub_801E038(Player *p)
+void Player_Amy_801E038(Player *p)
 {
     Player_800D880(p);
     p->moveState |= 4;
     sub_8012FA0(p);
-    p->charFlags.anim0 = 0xFD;
+    p->charFlags.anim0 = 253;
     p->spriteInfoBody->s.frameFlags &= ~0x4000;
 
     if (p->moveState & 1) {
@@ -21239,16 +21242,13 @@ void sub_801E4C0(Player *p)
             p->qSpeedAirY = 0;
             p->qSpeedAirX = 0;
             p->qSpeedGround = 0;
-            temp_r2_2 = p->spriteInfoBody;
-            temp_r2_2->s.frameFlags &= ~0x4000;
+            p->spriteInfoBody->s.frameFlags &= ~0x4000;
             p->charFlags.state1 = 2;
-            var_r1 = sub_801EB94;
-            goto block_16;
+            SetPlayerCallback(p, sub_801EB94);
+            return;
         }
-        goto block_13;
     }
     if (p->moveState & 4) {
-    block_13:
         if (!sub_8015064(p)) {
             sub_8016E50(p);
             sub_8016D30(p);
@@ -21257,10 +21257,9 @@ void sub_801E4C0(Player *p)
             sub_8017004(p);
             if (!(p->moveState & 4)) {
                 Player_8012FF0(p);
-                p->charFlags.anim0 = 0x101;
-                var_r1 = sub_801E4C0;
-            block_16:
-                SetPlayerCallback(p, var_r1);
+                p->charFlags.anim0 = 257;
+                SetPlayerCallback(p, sub_801E4C0);
+                return;
             }
         }
     } else if (!sub_8015064(p)) {
@@ -21276,7 +21275,7 @@ void sub_801E4C0(Player *p)
     }
 }
 
-void sub_801E5E0(Player *p)
+void Player_Amy_FloatingFall(Player *p)
 {
     if (!(p->keyInput & gStageData.buttonConfig.jump)) {
         p->charFlags.state1 = 1;
@@ -21286,7 +21285,7 @@ void sub_801E5E0(Player *p)
     }
     sub_8014940(p);
     p->qSpeedAirX = (s16)((s32)(p->qSpeedAirX * 0xF) >> 4);
-    if ((s32)p->qSpeedAirY <= 0x7F) {
+    if (p->qSpeedAirY < Q(0.5)) {
         p->qSpeedAirY = (u16)p->qSpeedAirY + 0x10;
     }
     if (!sub_8015064(p)) {
@@ -21299,7 +21298,7 @@ void sub_801E5E0(Player *p)
 void sub_801E65C(Player *p)
 {
     sub_8012FC0(p);
-    p->charFlags.anim0 = 0xF7;
+    p->charFlags.anim0 = 247;
     sub_8016F28(p);
     sub_80170A0(p);
     Player_PlaySong(p, SE_529);
@@ -21320,7 +21319,7 @@ void sub_801E69C(Player *p)
     p->qSpeedAirY = 0;
     p->unk5B = 0x1E;
     p->moveState |= 0x8000;
-    p->charFlags.anim0 = 0xFF;
+    p->charFlags.anim0 = 255;
     SetPlayerCallback(p, sub_801E980);
     sub_801E980(p);
 }
@@ -21334,7 +21333,7 @@ void sub_801E6F4(Player *p)
     temp_r2->s.frameFlags &= ~0x4000;
     sub_8012FA0(p);
     p->moveState |= 0x8004;
-    p->charFlags.anim0 = 0x103;
+    p->charFlags.anim0 = 259;
     p->unk148.arr_s16[0] = 0x10;
     p->unk5B = 0xA;
     Player_8017E50(p);
@@ -21351,7 +21350,7 @@ void sub_801E758(Player *p)
     temp_r2->s.frameFlags &= ~0x4000;
     sub_8012FA0(p);
     p->moveState |= 0x8004;
-    p->charFlags.anim0 = 0x104;
+    p->charFlags.anim0 = 260;
     p->unk148.arr_s16[0] = 0x10;
     p->unk5B = 0xA;
     sub_8017EF4(p);
@@ -21372,24 +21371,24 @@ void sub_801E7BC(Player *arg0)
     arg0->qSpeedAirY = 0x100;
     arg0->unk148.arr_s16[0] = 0xA;
     arg0->moveState |= 0x8000;
-    arg0->charFlags.anim0 = 0x100;
+    arg0->charFlags.anim0 = 256;
     sub_8018034(arg0);
     SetPlayerCallback(arg0, sub_801E9E0);
     sub_801E9E0(arg0);
 }
 
-void sub_801E828(Player *p)
+void Player_Amy_801E828(Player *p)
 {
     Player_800D880(p);
     sub_8012FA0(p);
     p->qSpeedAirY = 0;
     p->qSpeedAirX = 0;
     p->unk26 = 0;
-    p->charFlags.anim0 = 0x105;
+    p->charFlags.anim0 = 261;
     p->charFlags.SA2_LABEL(unk61) = 1;
     Player_BoostModeDisengage(p);
     p->unk148.arr_s16[0] = 0x14;
-    p->moveState |= 4;
+    p->moveState |= MOVESTATE_IN_AIR;
     SetPlayerCallback(p, sub_801E3D8);
     sub_801E3D8(p);
 }
@@ -21397,10 +21396,10 @@ void sub_801E828(Player *p)
 void sub_801E888(Player *p)
 {
     Player_800D880(p);
-    p->moveState |= 4;
+    p->moveState |= MOVESTATE_IN_AIR;
     sub_8012FA0(p);
     p->qSpeedAirY = 0;
-    p->charFlags.anim0 = 0x102;
+    p->charFlags.anim0 = 258;
     p->charFlags.SA2_LABEL(unk61) = 1;
     Player_BoostModeDisengage(p);
     p->unk148.arr_s16[0] = 4;
@@ -21409,17 +21408,17 @@ void sub_801E888(Player *p)
     sub_801E44C(p);
 }
 
-void sub_801E8E0(Player *p)
+void Player_Amy_FloatingFallInit(Player *p)
 {
     Player_800D880(p);
     sub_8012FA0(p);
     p->qSpeedAirY = 0;
-    p->charFlags.anim0 = 0x106;
+    p->charFlags.anim0 = PAS__AMY__FLOATING_FALL;
     p->charFlags.SA2_LABEL(unk61) = 1;
     Player_BoostModeDisengage(p);
-    p->moveState |= 0x40004;
-    SetPlayerCallback(p, sub_801E5E0);
-    sub_801E5E0(p);
+    p->moveState |= MOVESTATE_40000 | MOVESTATE_IN_AIR;
+    SetPlayerCallback(p, Player_Amy_FloatingFall);
+    Player_Amy_FloatingFall(p);
 }
 
 void sub_801E92C(Player *arg0)
@@ -21428,6 +21427,7 @@ void sub_801E92C(Player *arg0)
         SetPlayerCallback(arg0, sub_801E0AC);
         return;
     }
+
     if (!sub_8015064(arg0)) {
         sub_8016E50(arg0);
         sub_8016D30(arg0);

@@ -24,7 +24,7 @@
 #define ANIM_SPRING_WIDTH                            32
 #define ANIM_SPRING_HEIGHT                           40
 
-// 866
+// 867
 #define ANIM_DASH_RING_WIDTH                         48
 #define ANIM_DASH_RING_HEIGHT                        48
 #define ANIM_DASH_RING_VAR0_WIDTH                    16
