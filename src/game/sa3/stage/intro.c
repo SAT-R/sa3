@@ -96,8 +96,13 @@ const s16 gUnknown_080D1D58[] = {
     180, 180, 180, 180, 180, 180, 180, 180, 180, 180, 180, 180, 180, 180, 180, 180, 180, 180,
 };
 
+// See @PATTERN_NOTE below to see why this is so weird.
+// TODO: We can probably clean this up a bit...
+#define DR_EGGMAN_TEMP NUM_CHARACTERS
 const s8 gUnknown_080D1D7C[][2] = {
-    { 0x12, 0x12 }, { 0x12, 0x11 }, { 0x19, 0x19 }, { 0x14, 0x13 }, { 0x0E, 0x0E }, { 0x1A, 0x1A },
+    [ANIM__PATTERN(SA3, CHARACTER_NAMES, SONIC)] = { 18, 18 },    [ANIM__PATTERN(SA3, CHARACTER_NAMES, TAILS)] = { 18, 17 },
+    [ANIM__PATTERN(SA3, CHARACTER_NAMES, KNUCKLES)] = { 25, 25 }, [ANIM__PATTERN(SA3, CHARACTER_NAMES, CREAM)] = { 20, 19 },
+    [ANIM__PATTERN(SA3, CHARACTER_NAMES, AMY)] = { 14, 14 },      [DR_EGGMAN_TEMP] = { 26, 26 },
 };
 
 static const TileInfo2 sTileInfoActNames[] = {
@@ -147,7 +152,6 @@ void sub_8056AFC(u8 param0)
 
 void CreateStageIntro(void)
 {
-#define DR_EGGMAN_TEMP NUM_CHARACTERS
     const u8 mapPatternFromCharIndex[NUM_CHARACTERS + 1]
         = { [SONIC] = ANIM__PATTERN(SA3, CHARACTER_NAMES, SONIC), [CREAM] = ANIM__PATTERN(SA3, CHARACTER_NAMES, CREAM),
             [TAILS] = ANIM__PATTERN(SA3, CHARACTER_NAMES, TAILS), [KNUCKLES] = ANIM__PATTERN(SA3, CHARACTER_NAMES, KNUCKLES),
@@ -400,6 +404,16 @@ void CreateStageIntro(void)
     temp_r1_5->rotation = 0;
 
     if (gStageData.zone == ZONE_EXTRA) {
+        // @PATTERN_NOTE:
+        // Patterns are:
+        // 0-4 : Character names
+        //   5 : &
+        //   6 : Dr. Eggman
+        //
+        // So in the Extra Zone, starting from here,
+        // strc->pattPartner does not *actually* store the pattern index of Eggman's name.
+        //
+        // Why they chose not to put the '&' at the very end or very beginning, only Dimps knows. (probably crunch)
         strc->pattPartner = DR_EGGMAN_TEMP;
     }
 #undef DR_EGGMAN_TEMP
