@@ -336,8 +336,8 @@ u32 sub_80B7AEC(Struc_3001150_1C *strc, Player *partner, Player *p)
                 } else {
                     var_r3 = 0x100;
                 }
-            } else if (partner->charFlags.anim0 == 122) {
-                if (p->charFlags.anim0 != 122) {
+            } else if (partner->charFlags.stateId == PAS__HANDLE_HANGING) {
+                if (p->charFlags.stateId != PAS__HANDLE_HANGING) {
                     if (strc->unk18 < -Q(8)) {
                         var_r3 = Q(3);
                     } else {
@@ -351,8 +351,8 @@ u32 sub_80B7AEC(Struc_3001150_1C *strc, Player *partner, Player *p)
                 ret0:
                     return 0U;
                 }
-                if (partner->charFlags.anim0 == 0x21) {
-                    if (p->charFlags.anim0 != 0x21) {
+                if (partner->charFlags.stateId == PAS__PUSH) {
+                    if (p->charFlags.stateId != PAS__PUSH) {
                         var_r3 = 0x1000;
                     } else {
                         var_r1_2 = strc->unk14;
@@ -949,7 +949,7 @@ u16 sub_80B8620(Struc_3001150_1C *strc, Player *partner, Player *p)
 
     resultKeys = strc->inputBuffer[strc->inputBufferIndex];
     if (!(partner->moveState & MOVESTATE_IN_AIR)) {
-        if ((u32)(u16)((u16)partner->charFlags.anim0 - 0xEE) <= 1U) {
+        if (partner->charFlags.stateId == PAS__KNUCKLES__WALL_ATTACH || partner->charFlags.stateId == PAS__KNUCKLES__WALL_CLIMB) {
             strc->func = sub_80B86E4;
             resultKeys &= ~gStageData.buttonConfig.jump;
         } else {
@@ -988,7 +988,7 @@ u16 sub_80B86E4(Struc_3001150_1C *strc, Player *partner, Player *p)
     block_2:
         strc->func = gUnknown_080E3254->funcA;
         strc->unk2 = (((u32)PseudoRandom32() >> 8) & 0x1F) + 60;
-    } else if (partner->charFlags.anim0 != 238 && partner->charFlags.anim0 != 239) {
+    } else if (partner->charFlags.stateId != PAS__KNUCKLES__WALL_ATTACH && partner->charFlags.stateId != PAS__KNUCKLES__WALL_CLIMB) {
         resultKeys = resultKeys & 0xFF3F;
         strc->unk0 = 0;
         goto block_2;
@@ -1345,21 +1345,21 @@ void sub_80B8E90(Struc_3001150_1C *strc, u16 input)
 // TODO: Match this mess without gotos!
 u32 sub_80B8EC4(Struc_3001150_1C *strc, Player *partner, Player *p)
 {
-    s32 temp_r0;
+    s16 state;
     s32 rand;
     u32 var_r1;
     u32 var_r3;
 
-    temp_r0 = p->charFlags.anim0;
-    if (temp_r0 == 1) {
+    state = p->charFlags.stateId;
+    if (state == PAS__LOOK_UP) {
         goto set100;
     }
 
-    if (temp_r0 == 0) {
+    if (state == PAS__IDLE) {
         goto setF00;
     }
 
-    if (temp_r0 != 2) {
+    if (state != PAS__LOOK_DOWN) {
         goto set20;
     }
 
@@ -1371,7 +1371,7 @@ set20:
     asm("");
     var_r3 = 0x20;
 
-    if (temp_r0 != 6) {
+    if (state != PAS__AWAIT_INPUT_A) {
         goto skip;
     }
 
@@ -1402,7 +1402,7 @@ u32 sub_80B8F14(Struc_3001150_1C *strc, Player *partner, Player *p)
     u32 var_r1;
     u32 var_r3;
 
-    if ((strc->unk0 == 3) || (partner->moveState & 4)) {
+    if ((strc->unk0 == 3) || (partner->moveState & MOVESTATE_IN_AIR)) {
         return 0U;
     }
     var_r1_2 = strc->unk14;
@@ -1414,8 +1414,7 @@ u32 sub_80B8F14(Struc_3001150_1C *strc, Player *partner, Player *p)
     } else {
         var_r3 = 0x100;
     }
-    temp_r0 = (gPseudoRandom * 0x196225) + 0x3C6EF35F;
-    gPseudoRandom = temp_r0;
+    temp_r0 = PseudoRandom32();
     var_r1 = 0;
     if (var_r3 > (u32)((u32)(temp_r0 << 8) >> 0x10)) {
         var_r1 = 1;
@@ -1426,14 +1425,14 @@ u32 sub_80B8F14(Struc_3001150_1C *strc, Player *partner, Player *p)
 // TODO: Match this mess without gotos!
 u32 sub_80B8F70(Struc_3001150_1C *strc, Player *partner, Player *p)
 {
-    s16 temp_r0;
+    EPlayerAnimStatesSA3 state;
     s32 temp_r0_2;
     u32 var_r1;
     u32 var_r3;
 
 #ifndef NON_MATCHING
-    temp_r0 = p->charFlags.anim0;
-    if (temp_r0 != 1) {
+    state = p->charFlags.stateId;
+    if (state != 1) {
         asm("");
         goto check_6;
     } else {
@@ -1441,7 +1440,7 @@ u32 sub_80B8F70(Struc_3001150_1C *strc, Player *partner, Player *p)
         goto skip;
     }
 check_6:
-    if (temp_r0 == 6) {
+    if (state == 6) {
         var_r3 = 0x10;
         asm("");
         goto skip;
@@ -1450,8 +1449,8 @@ check_6:
     }
 skip:
 #else
-    temp_r0 = p->charFlags.anim0;
-    switch (temp_r0) {
+    state = p->charFlags.stateId;
+    switch (state) {
         case 1: {
             var_r3 = 0x1000;
         } break;
@@ -1481,7 +1480,7 @@ NONMATCH("asm/non_matching/game/cx__sub_80B8FB8.inc", bool32 sub_80B8FB8(Struc_3
     s32 temp_r0_2;
     u32 var_r1;
     u32 var_r3;
-    s32 anim0 = p->charFlags.anim0;
+    s32 anim0 = p->charFlags.stateId;
 
     switch (anim0) {
         case 0: {

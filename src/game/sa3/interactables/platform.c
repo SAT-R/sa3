@@ -262,7 +262,7 @@ void Task_Platform()
                             } else if (!(p->moveState & MOVESTATE_IN_AIR)) {
                                 Player_8012FE0(p);
 
-                                p->charFlags.anim0 = 24;
+                                p->charFlags.stateId = PAS__FALL;
                                 Player_800DAF4(p);
                             }
                         }
@@ -288,7 +288,7 @@ void Task_Platform()
                                 }
                             }
                         } else {
-                            if ((p->charFlags.character != CHARACTER_KNUCKLES) || (p->charFlags.anim0 != 231)) {
+                            if ((p->charFlags.character != CHARACTER_KNUCKLES) || (p->charFlags.stateId != PAS__KNUCKLES__GLIDE)) {
                                 if ((res & MOVESTATE_40000) && (p->keyInput & DPAD_LEFT)) {
                                     if (qWorldX != Q(0)) {
                                         p->qWorldX -= Q(2);
@@ -314,8 +314,9 @@ void Task_Platform()
                         }
                     }
 
-                    if ((p->charFlags.anim0 == 238) || (p->charFlags.anim0 == 239) || (p->charFlags.anim0 == 244)
-                        || (p->charFlags.anim0 == 245)) {
+                    if ((p->charFlags.stateId == PAS__KNUCKLES__WALL_ATTACH) || (p->charFlags.stateId == PAS__KNUCKLES__WALL_CLIMB)
+                        || (p->charFlags.stateId == PAS__KNUCKLES__WALL_SPIN_DASH)
+                        || (p->charFlags.stateId == PAS__KNUCKLES__WALL_CLIMB_2)) {
                         Player_HitWithoutRingsUpdate(p);
                     }
 
@@ -468,11 +469,12 @@ NONMATCH("asm/non_matching/game/interactables/platform__Task_802F368.inc", void 
                         if (!sub_802C080(p)) {
                             Player_HitWithoutRingsUpdate(p);
                         }
-                    } else if ((p->charFlags.anim0 == 238) || (p->charFlags.anim0 == 239) || (p->charFlags.anim0 == 244)
-                               || (p->charFlags.anim0 == 245)) {
+                    } else if ((p->charFlags.stateId == PAS__KNUCKLES__WALL_ATTACH) || (p->charFlags.stateId == PAS__KNUCKLES__WALL_CLIMB)
+                               || (p->charFlags.stateId == PAS__KNUCKLES__WALL_SPIN_DASH)
+                               || (p->charFlags.stateId == PAS__KNUCKLES__WALL_CLIMB_2)) {
                         Player_8012FE0(p);
 
-                        p->charFlags.anim0 = 24;
+                        p->charFlags.stateId = PAS__FALL;
                         Player_800DAF4(p);
                     }
                 }
@@ -487,8 +489,8 @@ NONMATCH("asm/non_matching/game/interactables/platform__Task_802F368.inc", void 
                     p->qSpeedGround = 0;
                 }
 
-                if ((p->charFlags.anim0 == 238) || (p->charFlags.anim0 == 239) || (p->charFlags.anim0 == 244)
-                    || (p->charFlags.anim0 == 245)) {
+                if ((p->charFlags.stateId == PAS__KNUCKLES__WALL_ATTACH) || (p->charFlags.stateId == PAS__KNUCKLES__WALL_CLIMB)
+                    || (p->charFlags.stateId == PAS__KNUCKLES__WALL_SPIN_DASH) || (p->charFlags.stateId == PAS__KNUCKLES__WALL_CLIMB_2)) {
                     if (!sub_802C080(p)) {
                         Player_HitWithoutRingsUpdate(p);
                     }
@@ -597,11 +599,12 @@ NONMATCH("asm/non_matching/game/interactables/platform__Task_802F698.inc", void 
                         if (!sub_802C080(p)) {
                             Player_HitWithoutRingsUpdate(p);
                         }
-                    } else if ((p->charFlags.anim0 == 238) || (p->charFlags.anim0 == 239) || (p->charFlags.anim0 == 244)
-                               || (p->charFlags.anim0 == 245)) {
+                    } else if ((p->charFlags.stateId == PAS__KNUCKLES__WALL_ATTACH) || (p->charFlags.stateId == PAS__KNUCKLES__WALL_CLIMB)
+                               || (p->charFlags.stateId == PAS__KNUCKLES__WALL_SPIN_DASH)
+                               || (p->charFlags.stateId == PAS__KNUCKLES__WALL_CLIMB_2)) {
                         Player_8012FE0(p);
 
-                        p->charFlags.anim0 = 24;
+                        p->charFlags.stateId = 24;
                         Player_800DAF4(p);
                     }
                 }
@@ -616,8 +619,8 @@ NONMATCH("asm/non_matching/game/interactables/platform__Task_802F698.inc", void 
                     p->qSpeedGround = 0;
                 }
 
-                if ((p->charFlags.anim0 == 238) || (p->charFlags.anim0 == 239) || (p->charFlags.anim0 == 244)
-                    || (p->charFlags.anim0 == 245)) {
+                if ((p->charFlags.stateId == PAS__KNUCKLES__WALL_ATTACH) || (p->charFlags.stateId == PAS__KNUCKLES__WALL_CLIMB)
+                    || (p->charFlags.stateId == PAS__KNUCKLES__WALL_SPIN_DASH) || (p->charFlags.stateId == PAS__KNUCKLES__WALL_CLIMB_2)) {
                     if (!sub_802C080(p)) {
                         Player_HitWithoutRingsUpdate(p);
                     }

@@ -109,10 +109,13 @@ void Task_SpringPlatform(void)
 
         r5 = FALSE;
 
-        if ((p->charFlags.anim0 == 168) || (p->charFlags.anim0 == 184) || (p->charFlags.anim0 == 204)
-            || ((p->charFlags.anim0 == 213) && (p->charFlags.state1 == 1)) || (p->charFlags.anim0 == 230) || (p->charFlags.anim0 == 254)
-            || (p->charFlags.anim0 == 255) || (p->charFlags.anim0 == 258) || (p->charFlags.anim0 == 259) || (p->charFlags.anim0 == 260)
-            || (p->charFlags.anim0 == 256)) {
+        if ((p->charFlags.stateId == PAS__SONIC__ATK_PIKO_PIKO) || (p->charFlags.stateId == PAS__CREAM__ATK_PIKO_PIKO)
+            || (p->charFlags.stateId == PAS__TAILS__ATK_PIKO_PIKO)
+            || ((p->charFlags.stateId == PAS__TAILS__ATK_PIKO_PIKO_AIR) && (p->charFlags.state1 == 1))
+            || (p->charFlags.stateId == PAS__KNUCKLES__ATK_PIKO_PIKO) || (p->charFlags.stateId == PAS__AMY__ATK_PIKO_PIKO)
+            || (p->charFlags.stateId == PAS__AMY__BIG_HAMMER_ATTACK) || (p->charFlags.stateId == PAS__AMY__FRONT_FLIP)
+            || (p->charFlags.stateId == PAS__AMY__MIDAIR_HAMMER_JUMP) || (p->charFlags.stateId == PAS__AMY__HAMMER_JUMP)
+            || (p->charFlags.stateId == PAS__AMY__TRICK_DOWN)) {
             if (sub_8020700(s, I(spring->shared.qWorldX), I(spring->shared.qWorldY), 1, p, 1)) {
                 r5 = TRUE;
             }
@@ -144,10 +147,10 @@ void Task_SpringPlatform(void)
                 }
                 p->qSpeedAirY = 0;
 
-                if ((p->charFlags.anim0 == 238) || (p->charFlags.anim0 == 239) || (p->charFlags.anim0 == 244)
-                    || (p->charFlags.anim0 == 245)) {
+                if ((p->charFlags.stateId == PAS__KNUCKLES__WALL_ATTACH) || (p->charFlags.stateId == PAS__KNUCKLES__WALL_CLIMB)
+                    || (p->charFlags.stateId == PAS__KNUCKLES__WALL_SPIN_DASH) || (p->charFlags.stateId == PAS__KNUCKLES__WALL_CLIMB_2)) {
                     Player_8012FE0(p);
-                    p->charFlags.anim0 = 24;
+                    p->charFlags.stateId = PAS__FALL;
                     Player_800DAF4(p);
                 }
             }

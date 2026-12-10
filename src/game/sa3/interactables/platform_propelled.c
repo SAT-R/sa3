@@ -111,9 +111,11 @@ void Task_PlatformPropelled(void)
                     }
                 }
 
-                if ((p->charFlags.anim0 == 168) || (p->charFlags.anim0 == 184) || (p->charFlags.anim0 == 204)
-                    || ((p->charFlags.anim0 == 213) && p->charFlags.state1 == 1) || (p->charFlags.anim0 == 230)
-                    || (p->charFlags.anim0 == 254) || (p->charFlags.anim0 == 255)) {
+                if ((p->charFlags.stateId == PAS__SONIC__ATK_PIKO_PIKO) || (p->charFlags.stateId == PAS__CREAM__ATK_PIKO_PIKO)
+                    || (p->charFlags.stateId == PAS__TAILS__ATK_PIKO_PIKO)
+                    || ((p->charFlags.stateId == PAS__TAILS__ATK_PIKO_PIKO_AIR) && p->charFlags.state1 == 1)
+                    || (p->charFlags.stateId == PAS__KNUCKLES__ATK_PIKO_PIKO) || (p->charFlags.stateId == PAS__AMY__ATK_PIKO_PIKO)
+                    || (p->charFlags.stateId == PAS__AMY__BIG_HAMMER_ATTACK)) {
                     if (sub_8020874(s, I(platform->qWorldX), I(platform->qWorldY), 1, p, 1, 1)) {
                         sub_8003DF0(SE_PROPELLER_BUTTON);
                         platform->unk4A = 60;
@@ -134,10 +136,11 @@ void Task_PlatformPropelled(void)
                         Player_HitWithoutRingsUpdate(p);
                     }
                 } else {
-                    if ((p->charFlags.anim0 == 238) || (p->charFlags.anim0 == 239) || (p->charFlags.anim0 == 244)
-                        || (p->charFlags.anim0 == 245)) {
+                    if ((p->charFlags.stateId == PAS__KNUCKLES__WALL_ATTACH) || (p->charFlags.stateId == PAS__KNUCKLES__WALL_CLIMB)
+                        || (p->charFlags.stateId == PAS__KNUCKLES__WALL_SPIN_DASH)
+                        || (p->charFlags.stateId == PAS__KNUCKLES__WALL_CLIMB_2)) {
                         Player_8012FE0(p);
-                        p->charFlags.anim0 = 24;
+                        p->charFlags.stateId = PAS__FALL;
                         Player_800DAF4(p);
                     }
                 }
