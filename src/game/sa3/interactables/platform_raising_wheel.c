@@ -99,7 +99,7 @@ void Task_PlatformRaisingWheel(void)
         }
 
         if (sub_8020700(s, worldX, worldY, 1, p, 0)) {
-            if ((p->charFlags.anim0 == 10) || (p->charFlags.anim0 == 247)) {
+            if ((p->charFlags.stateId == PAS__SPIN_DASH) || (p->charFlags.stateId == PAS__AMY__SPIN_DASH_CHARGE)) {
                 if ((p->keyInput2 & gStageData.buttonConfig.jump) || (wheel->unk45 == 0)) {
                     wheel->unk42 = wheel->unk40;
                     wheel->unk45 = 1;

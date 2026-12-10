@@ -195,7 +195,7 @@ static bool32 SetPlayerAcceleration(Player *p, u8 i)
 
         switch ((ring->unk71 & 0xF) - 1) {
             case 0: {
-                p->charFlags.anim1 = -1;
+                p->charFlags.prevStateId = PAS__RESET;
                 SetPlayerCallback(p, Player_80071A8);
                 p->qSpeedAirY = -(ring->unk72 << speedExp);
                 p->qSpeedAirX = 0;

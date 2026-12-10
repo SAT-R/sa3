@@ -2621,12 +2621,12 @@ void Task_38_80566A8(void)
     Player *p = &gPlayers[PLAYER_1];
     Player *partner = GET_SP_PLAYER_V1(PLAYER_2);
 
-    p->charFlags.anim0 = 0;
+    p->charFlags.stateId = PAS__IDLE;
     p->qWorldX = Q(7296);
     p->qWorldY = Q(1714);
     p->moveState &= ~(MOVESTATE_10000000 | MOVESTATE_GRAVITY_SWITCHED | MOVESTATE_FACING_LEFT);
 
-    partner->charFlags.anim0 = 0;
+    partner->charFlags.stateId = PAS__IDLE;
     partner->qWorldX = Q(7296) - Q(32);
     partner->qWorldY = Q(1714);
     partner->moveState &= ~(MOVESTATE_10000000 | MOVESTATE_GRAVITY_SWITCHED | MOVESTATE_FACING_LEFT);
@@ -2688,12 +2688,12 @@ void sub_8056818(void)
     Player *p = &gPlayers[PLAYER_1];
     Player *partner = GET_SP_PLAYER_V1(PLAYER_2);
 
-    p->charFlags.anim0 = 0;
+    p->charFlags.stateId = PAS__IDLE;
     p->qWorldX = Q(7968);
     p->qWorldY = Q(754);
     p->moveState &= ~(MOVESTATE_10000000 | MOVESTATE_GRAVITY_SWITCHED | MOVESTATE_FACING_LEFT);
 
-    partner->charFlags.anim0 = 0;
+    partner->charFlags.stateId = PAS__IDLE;
     partner->qWorldX = Q(7968) - Q(32);
     partner->qWorldY = Q(754);
     partner->moveState &= ~(MOVESTATE_10000000 | MOVESTATE_GRAVITY_SWITCHED | MOVESTATE_FACING_LEFT);
@@ -2725,12 +2725,12 @@ void sub_80568CC(void)
     Player *p = &gPlayers[PLAYER_1];
     Player *partner = GET_SP_PLAYER_V1(PLAYER_2);
 
-    p->charFlags.anim0 = 0;
+    p->charFlags.stateId = PAS__IDLE;
     p->qWorldX = Q(12768);
     p->qWorldY = Q(274);
     p->moveState &= ~(MOVESTATE_10000000 | MOVESTATE_GRAVITY_SWITCHED | MOVESTATE_FACING_LEFT);
 
-    partner->charFlags.anim0 = 0;
+    partner->charFlags.stateId = PAS__IDLE;
     partner->qWorldX = Q(12768) - Q(32);
     partner->qWorldY = Q(274);
     partner->moveState &= ~(MOVESTATE_10000000 | MOVESTATE_GRAVITY_SWITCHED | MOVESTATE_FACING_LEFT);

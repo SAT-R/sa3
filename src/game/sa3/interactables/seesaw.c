@@ -463,7 +463,7 @@ u32 sub_8036E34(Player *p)
     temp_r5 = worldY + r1;
     var_r3 = I(p->qWorldY) + p->spriteOffsetY;
 
-    if (p->charFlags.anim0 == 92 || p->charFlags.anim0 == 93) {
+    if (p->charFlags.stateId == PAS__HANGING || p->charFlags.stateId == PAS__HANGING_TURN) {
         if (p->moveState & MOVESTATE_GRAVITY_SWITCHED) {
             var_r3 -= 32;
         } else {

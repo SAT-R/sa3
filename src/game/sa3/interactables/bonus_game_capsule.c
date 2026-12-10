@@ -1083,11 +1083,12 @@ NONMATCH("asm/non_matching/game/interactables/bonus_capsule__sub_803AD38.inc",
             bool32 r5 = FALSE;
             bool32 r6 = FALSE;
 
-            if ((p->charFlags.anim0 == 170) || (p->charFlags.anim0 == 256) || (p->charFlags.anim0 == 187) || (p->charFlags.anim0 == 229)) {
+            if ((p->charFlags.stateId == PAS__SONIC__TRICK_DOWN) || (p->charFlags.stateId == PAS__AMY__TRICK_DOWN)
+                || (p->charFlags.stateId == PAS__CREAM__GROUND_POUND) || (p->charFlags.stateId == PAS__KNUCKLES__DRILL_CLAW)) {
                 r5 = TRUE;
             }
 
-            if (p->charFlags.anim0 == 255) {
+            if (p->charFlags.stateId == PAS__AMY__BIG_HAMMER_ATTACK) {
                 r6 = TRUE;
             }
             // _0803AEA8

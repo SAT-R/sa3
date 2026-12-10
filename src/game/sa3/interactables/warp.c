@@ -56,7 +56,7 @@ void Task_WarpMain(void)
                     sub_8016F28(p);
 
                     p->moveState |= (MOVESTATE_10000000 | MOVESTATE_2);
-                    p->charFlags.anim0 = 11;
+                    p->charFlags.stateId = PAS__SPIN_NEUTRAL;
 
                     p->qSpeedGround = Q(0);
                     p->qSpeedAirX = Q(0);

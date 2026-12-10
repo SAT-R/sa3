@@ -120,11 +120,11 @@ void Task_BonusUfoMain(void)
     if (((ufo->unkB1 == 7) && ((LOADED_SAVE->unlockedStages[zone] & 0x7) == 7)) || ((ufo->unkB1 == 8) && !(gStageData.unkBE[zone] & 0x1))
         || ((ufo->unkB1 == 9) && !(gStageData.unkBE[zone] & 0x2))) {
         if (!(p->moveState & (MOVESTATE_1000000 | MOVESTATE_200 | MOVESTATE_DEAD | MOVESTATE_IN_AIR))) {
-            s16 anim0 = p->charFlags.anim0;
-            if ((p->charFlags.anim0 != 238) // NOTE: Direct var load for matching
-                && (anim0 != 239) //
-                && (anim0 != 244) //
-                && (anim0 != 245) //
+            s16 state = p->charFlags.stateId;
+            if ((p->charFlags.stateId != PAS__KNUCKLES__WALL_ATTACH) // NOTE: Direct var load for matching
+                && (state != PAS__KNUCKLES__WALL_CLIMB) //
+                && (state != PAS__KNUCKLES__WALL_SPIN_DASH) //
+                && (state != PAS__KNUCKLES__WALL_CLIMB_2) //
                 && (gStageData.playerIndex == 0) //
                 && (ABS(p->qSpeedGround) < Q(0.5)) //
                 && (p->qWorldX > qLeft) //
@@ -136,7 +136,7 @@ void Task_BonusUfoMain(void)
                 sub_8016F28(p);
                 sub_8003DF0(SE_BONUS_UFO);
 
-                p->charFlags.anim0 = 1;
+                p->charFlags.stateId = PAS__LOOK_UP;
                 SetPlayerCallback(p, Player_800EB4C);
 
                 ufo->unkB3 = 1;

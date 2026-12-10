@@ -76,7 +76,7 @@ void Task_SpringMain(void)
     for (i = 0; i < NUM_SINGLE_PLAYER_CHARS; i++) {
         u8 someIndex;
         u32 sb;
-        s16 anim;
+        EPlayerAnimStatesSA3 state;
 
         if ((CURRENT_GAME_MODE == GAME_MODE_MP_SINGLE_PACK) && (i != 0)) {
             continue;
@@ -93,9 +93,9 @@ void Task_SpringMain(void)
 
         sb = 0;
 
-        anim = p->charFlags.anim0;
-        if ((anim == 168) || (anim == 184) || (anim == 204) || ((anim == 213) && (p->charFlags.state1 == 1)) || (anim == 230)
-            || (anim == 254) || (anim == 255) || (anim == 258) || (anim == 259) || (anim == 260) || (anim == 256)) {
+        state = p->charFlags.stateId;
+        if ((state == 168) || (state == 184) || (state == 204) || ((state == 213) && (p->charFlags.state1 == 1)) || (state == 230)
+            || (state == 254) || (state == 255) || (state == 258) || (state == 259) || (state == 260) || (state == 256)) {
 
             if (sub_8020700(s, worldX, worldY, 0, p, 1)) {
                 sb = 1;
@@ -133,7 +133,7 @@ void Task_SpringMain(void)
             }
 
             if (p->moveState & MOVESTATE_GRAVITY_SWITCHED) {
-                shouldSwapVerticalAcceleration = (shouldSwapVerticalAcceleration == FALSE) ? TRUE : FALSE;
+                shouldSwapVerticalAcceleration = !shouldSwapVerticalAcceleration;
             }
 
             if (sb != 0) {

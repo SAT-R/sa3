@@ -170,7 +170,7 @@ void sub_8033374(void)
 
                 switch (spring->direction) {
                     case 0: {
-                        p->charFlags.anim1 = -1;
+                        p->charFlags.prevStateId = PAS__RESET;
                         goto lbl;
                     } break;
 

@@ -278,13 +278,17 @@ void sub_802C618(ItemBox *itembox)
     if (boxPlayer != NULL) {
         if ((itembox->unk8 != 1) || (boxPlayer->moveState & 4)) {
             PlayerSpriteInfo *spi = boxPlayer->spriteInfoBody;
-            if (((spi->s.anim != 570 || spi->s.variant != 1) && (spi->s.anim != 363 || spi->s.variant != 0)
-                 && (spi->s.anim != 38 || spi->s.variant != 0) && (spi->s.anim != 37 || spi->s.variant != 0) && (itembox->unk8 != 2)
-                 && (spi->s.anim != 42 || spi->s.variant != 0) && (spi->s.anim != 531 || spi->s.variant != 0)
-                 && (spi->s.anim != 689 || spi->s.variant != 0) && (boxPlayer->charFlags.anim0 != 257)
-                 && (boxPlayer->charFlags.anim0 != 0xE3) && (boxPlayer->charFlags.anim0 != 0xD5))) {
+            if (((spi->s.anim != ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, DRILL_CLAW) || spi->s.variant != 1)
+                 && (spi->s.anim != ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, ATK_NEUTRAL_A) || spi->s.variant != 0)
+                 && (spi->s.anim != ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, ATK_NEUTRAL_B) || spi->s.variant != 0)
+                 && (spi->s.anim != ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, ATK_NEUTRAL_A) || spi->s.variant != 0) && (itembox->unk8 != 2)
+                 && (spi->s.anim != ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, ATK_PIKO_PIKO) || spi->s.variant != 0)
+                 && (spi->s.anim != ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, ATK_PIKO_PIKO) || spi->s.variant != 0)
+                 && (spi->s.anim != ANIM_GROUP__ID(SA3, CHARACTERS, AMY, ATK_PIKO_PIKO) || spi->s.variant != 0)
+                 && (boxPlayer->charFlags.stateId != PAS__AMY__HEAD_SLIDE) && (boxPlayer->charFlags.stateId != PAS__KNUCKLES__ATK_NEUTRAL_B)
+                 && (boxPlayer->charFlags.stateId != PAS__TAILS__ATK_PIKO_PIKO_AIR))) {
                 boxPlayer->qSpeedAirY = -Q(3);
-                boxPlayer->charFlags.anim1 = -1;
+                boxPlayer->charFlags.prevStateId = PAS__RESET;
             }
         } else {
             Player_BoostModeDisengage(boxPlayer);
@@ -540,15 +544,16 @@ bool32 sub_802CE4C(ItemBox *itembox)
         }
         if (!((p->charFlags.someIndex != 1) && (p->charFlags.character != KNUCKLES))) {
             if (((p->charFlags.someIndex == 2) && p->charFlags.character == KNUCKLES)
-                && (p->charFlags.anim0 == 0xE7 || p->charFlags.anim0 == 0xE8 || p->charFlags.anim0 == 0xE9)
-                && ((gPlayers[p->charFlags.partnerIndex].charFlags.anim0 == 0xAF)
-                    || (gPlayers[p->charFlags.partnerIndex].charFlags.anim0 == 0xB0)
-                    || (gPlayers[p->charFlags.partnerIndex].charFlags.anim0 == 0xE0)
-                    || (gPlayers[p->charFlags.partnerIndex].charFlags.anim0 == 0xE1)
-                    || (gPlayers[p->charFlags.partnerIndex].charFlags.anim0 == 0xC8)
-                    || (gPlayers[p->charFlags.partnerIndex].charFlags.anim0 == 0xC9)
-                    || (gPlayers[p->charFlags.partnerIndex].charFlags.anim0 == 0x10A)
-                    || (gPlayers[p->charFlags.partnerIndex].charFlags.anim0 == 0x10B))) {
+                && (p->charFlags.stateId == PAS__KNUCKLES__GLIDE || p->charFlags.stateId == PAS__KNUCKLES__GLIDE_TURN
+                    || p->charFlags.stateId == PAS__KNUCKLES__GLIDE_LAND)
+                && ((gPlayers[p->charFlags.partnerIndex].charFlags.stateId == PAS__SONIC__GLIDE)
+                    || (gPlayers[p->charFlags.partnerIndex].charFlags.stateId == PAS__SONIC__GLIDE_TURN)
+                    || (gPlayers[p->charFlags.partnerIndex].charFlags.stateId == PAS__TAILS__GLIDE)
+                    || (gPlayers[p->charFlags.partnerIndex].charFlags.stateId == PAS__TAILS__GLIDE_TURN)
+                    || (gPlayers[p->charFlags.partnerIndex].charFlags.stateId == PAS__CREAM__GLIDE)
+                    || (gPlayers[p->charFlags.partnerIndex].charFlags.stateId == PAS__CREAM__GLIDE_TURN)
+                    || (gPlayers[p->charFlags.partnerIndex].charFlags.stateId == PAS__AMY__GLIDE)
+                    || (gPlayers[p->charFlags.partnerIndex].charFlags.stateId == PAS__AMY__GLIDE_TURN))) {
                 if (Itembox_CollisionPlayer(&itembox->s, itembox->world, 0, p, 1) != 0) {
                     itembox->p = &gPlayers[p->charFlags.partnerIndex];
                     itembox->unk8 = 1;
@@ -568,24 +573,26 @@ bool32 sub_802CE4C(ItemBox *itembox)
             if (Itembox_CollisionPlayer(&itembox->s, itembox->world, 0, p, 1) != 0) {
                 coll = sub_8020950(sprItembox, itembox->world.x, itembox->world.y, p, 0);
                 if ((0x10000 & coll)
-                    && (p->charFlags.anim0 == 0xE2 || p->charFlags.anim0 == 0xE3 || p->charFlags.anim0 == 0xF7 || p->charFlags.anim0 == 10
-                        || p->charFlags.anim0 == 11)) {
+                    && (p->charFlags.stateId == PAS__KNUCKLES__ATK_NEUTRAL_A || p->charFlags.stateId == PAS__KNUCKLES__ATK_NEUTRAL_B
+                        || p->charFlags.stateId == PAS__AMY__SPIN_DASH_CHARGE || p->charFlags.stateId == PAS__SPIN_DASH
+                        || p->charFlags.stateId == PAS__SPIN_NEUTRAL)) {
                     continue;
                 } else {
-                    if ((p->moveState & 6) != 6) {
+                    if ((p->moveState & MOVESTATE_JUMPING) != MOVESTATE_JUMPING) {
                         itembox->unk8 = 1;
                         ;
                         p->moveState |= 0x4000;
                         colliding = 1;
-                        if ((p->charFlags.anim0 == 0xAA) || (p->charFlags.anim0 == 0xBB) || (p->charFlags.anim0 == 0x100)) {
-                            p->moveState |= 4;
+                        if ((p->charFlags.stateId == PAS__SONIC__TRICK_DOWN) || (p->charFlags.stateId == PAS__CREAM__GROUND_POUND)
+                            || (p->charFlags.stateId == PAS__AMY__TRICK_DOWN)) {
+                            p->moveState |= MOVESTATE_IN_AIR;
                             SetPlayerCallback(p, Player_80069E4);
                         }
-                        if (p->charFlags.character == 3) {
-                            if ((gPlayers[p->charFlags.partnerIndex].charFlags.anim2 == 0x60)
-                                || (gPlayers[p->charFlags.partnerIndex].charFlags.anim2 == 0x1A6)
-                                || (gPlayers[p->charFlags.partnerIndex].charFlags.anim2 == 0x103)
-                                || (gPlayers[p->charFlags.partnerIndex].charFlags.anim2 == 0x2EC)) {
+                        if (p->charFlags.character == KNUCKLES) {
+                            if ((gPlayers[p->charFlags.partnerIndex].charFlags.anim2 == ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, THROW))
+                                || (gPlayers[p->charFlags.partnerIndex].charFlags.anim2 == ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, THROW))
+                                || (gPlayers[p->charFlags.partnerIndex].charFlags.anim2 == ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, THROW))
+                                || (gPlayers[p->charFlags.partnerIndex].charFlags.anim2 == ANIM_GROUP__ID(SA3, CHARACTERS, AMY, THROW))) {
                                 itembox->p = &gPlayers[p->charFlags.partnerIndex];
                             } else {
                                 itembox->p = p;
@@ -609,11 +616,11 @@ bool32 sub_802CE4C(ItemBox *itembox)
                             }
                             return colliding;
                         } else {
-                            if (p->charFlags.anim2 == 0x208) {
+                            if (p->charFlags.anim2 == ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, KNUCKLEHEAD)) {
                                 if (p->charFlags.someIndex == 1) {
                                     itembox->unk8 = 1;
-                                    p->moveState |= 0x4000;
-                                    p->moveState |= 4;
+                                    p->moveState |= MOVESTATE_4000;
+                                    p->moveState |= MOVESTATE_IN_AIR;
                                     SetPlayerCallback(p, Player_80069E4);
                                     itembox->p = p;
                                     return 1;

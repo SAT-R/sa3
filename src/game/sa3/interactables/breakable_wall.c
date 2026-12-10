@@ -178,43 +178,43 @@ void Task_BreakableWall(void)
 NONMATCH("asm/non_matching/game/interactables/breakable_wall__sub_8034A20.inc", s16 sub_8034A20(Player *p))
 {
     if (p->charFlags.someIndex != 3) {
-        switch (p->charFlags.anim0) {
-            case 166:
-            case 168:
-            case 184:
-            case 204:
-            case 230:
-            case 254:
-            case 259: {
+        switch (p->charFlags.stateId) {
+            case PAS__SONIC__ATK_NEUTRAL_B:
+            case PAS__SONIC__ATK_PIKO_PIKO:
+            case PAS__CREAM__ATK_PIKO_PIKO:
+            case PAS__TAILS__ATK_PIKO_PIKO:
+            case PAS__KNUCKLES__ATK_PIKO_PIKO:
+            case PAS__AMY__ATK_PIKO_PIKO:
+            case PAS__AMY__MIDAIR_HAMMER_JUMP: {
                 return 2;
             } break;
 
-            case 226:
-            case 227:
-            case 229:
-            case 255: {
+            case PAS__KNUCKLES__ATK_NEUTRAL_A:
+            case PAS__KNUCKLES__ATK_NEUTRAL_B:
+            case PAS__KNUCKLES__DRILL_CLAW:
+            case PAS__AMY__BIG_HAMMER_ATTACK: {
                 return 3;
             } break;
         }
     } else {
         switch (p->charFlags.anim2) {
-            case 526:
-            case 527:
-            case 570:
-            case 690: {
+            case ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, ATK_NEUTRAL_A):
+            case ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, ATK_NEUTRAL_B):
+            case ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, DRILL_CLAW):
+            case ANIM_GROUP__ID(SA3, CHARACTERS, AMY, BIG_HAMMER_ATTACK): {
                 return 3;
             } break;
 
-            case 42:
-            case 205:
-            case 368:
-            case 531:
-            case 689:
-            case 695: {
+            case ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, ATK_PIKO_PIKO):
+            case ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, ATK_PIKO_PIKO):
+            case ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, ATK_PIKO_PIKO):
+            case ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, ATK_PIKO_PIKO):
+            case ANIM_GROUP__ID(SA3, CHARACTERS, AMY, ATK_PIKO_PIKO):
+            case ANIM_GROUP__ID(SA3, CHARACTERS, AMY, MIDAIR_HAMMER_JUMP): {
                 return 2;
             } break;
 
-            case 38: {
+            case ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, ATK_NEUTRAL_B): {
                 if (p->charFlags.state1 != 2) {
                     return 2;
                 }
@@ -222,7 +222,8 @@ NONMATCH("asm/non_matching/game/interactables/breakable_wall__sub_8034A20.inc", 
         }
     }
 
-    if ((p->charFlags.anim0 == 213) && (p->charFlags.state1 == 1)) {
+    if ((p->charFlags.stateId == PAS__TAILS__ATK_PIKO_PIKO_AIR)
+        && (p->charFlags.state1 == ANIM_GROUP__PATTERN(SA3, CHARACTERS, TAILS, ATK_PIKO_PIKO_AIR, HIT))) {
         return 2;
     }
 

@@ -82,7 +82,7 @@ void Task_Interactable095(void)
                         p->qSpeedAirY = (p->qSpeedAirY * 15) >> 4;
 
                         if ((p->moveState & MOVESTATE_IN_AIR) && (p->callback != Player_800EB5C)) {
-                            p->charFlags.anim0 = 11;
+                            p->charFlags.stateId = PAS__SPIN_NEUTRAL;
                             SetPlayerCallback(p, Player_800EB5C);
                         }
 

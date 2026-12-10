@@ -327,7 +327,7 @@ NONMATCH("asm/non_matching/game/shared/rm__Task_RingsMgrStage.inc", void Task_Ri
         for (i = 0; i < NUM_SINGLE_PLAYER_CHARS; i++) {
             p = GET_SP_PLAYER_V0(i);
 
-            if (!(p->moveState & MOVESTATE_DEAD) && (p->charFlags.anim0 != 0x66) && (p->unk48 == 0)) {
+            if (!(p->moveState & MOVESTATE_DEAD) && (p->charFlags.stateId != PAS__HIT) && (p->unk48 == 0)) {
                 if ((p->charFlags.someIndex != 2) || !(gPlayers[p->charFlags.partnerIndex].moveState & MOVESTATE_DEAD)) {
                     rect[0] = -p->spriteOffsetX;
                     rect[1] = -p->spriteOffsetY;
@@ -451,7 +451,7 @@ NONMATCH("asm/non_matching/game/shared/rm__Task_RingsMgrStage.inc", void Task_Ri
                 if (p == GET_SP_PLAYER_V0(PLAYER_1) || p == GET_SP_PLAYER_V0(PLAYER_2)) {
                     sp28 = 1;
                 }
-                if (!(p->moveState & MOVESTATE_DEAD) && (p->charFlags.anim0 != 0x66) && (p->unk48 == 0)) {
+                if (!(p->moveState & MOVESTATE_DEAD) && (p->charFlags.stateId != PAS__HIT) && (p->unk48 == 0)) {
                     rect[0] = -p->spriteOffsetX;
                     rect[1] = -p->spriteOffsetY;
                     rect[2] = +p->spriteOffsetX;
@@ -620,7 +620,7 @@ void Task_RingsMgrExtraZone(void)
 #endif
 
 #if (GAME == GAME_SA3)
-        if ((p->charFlags.anim0 != 0x66) && (p->unk48 == 0))
+        if ((p->charFlags.stateId != PAS__HIT) && (p->unk48 == 0))
 #endif // (GAME == GAME_SA3)
         {
             // Handle collisions

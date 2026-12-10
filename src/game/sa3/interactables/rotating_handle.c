@@ -120,11 +120,11 @@ void Task_RotatingHandleInit(void)
 
                 if (I(p->qWorldY) > worldY) {
                     SPRITE_FLAG_SET(s, X_FLIP);
-                    p->charFlags.anim0 = 120;
+                    p->charFlags.stateId = PAS__ROTATING_HANDLE_A;
                     handle->unk3C = 0;
                 } else {
                     SPRITE_FLAG_CLEAR(s, X_FLIP);
-                    p->charFlags.anim0 = 121;
+                    p->charFlags.stateId = PAS__ROTATING_HANDLE_B;
                     handle->unk3C = sp08;
                 }
             } else {
@@ -132,11 +132,11 @@ void Task_RotatingHandleInit(void)
 
                 if (I(p->qWorldY) > worldY) {
                     SPRITE_FLAG_CLEAR(s, X_FLIP);
-                    p->charFlags.anim0 = 120;
+                    p->charFlags.stateId = PAS__ROTATING_HANDLE_A;
                     handle->unk3C = 2;
                 } else {
                     SPRITE_FLAG_SET(s, X_FLIP);
-                    p->charFlags.anim0 = 121;
+                    p->charFlags.stateId = PAS__ROTATING_HANDLE_B;
                     handle->unk3C = 3;
                 }
             }
@@ -216,7 +216,7 @@ NONMATCH("asm/non_matching/game/interactables/rotating_handle__Task_80326D8.inc"
                 return;
             }
         } else {
-            if (p->charFlags.anim0 == 0x66) {
+            if (p->charFlags.stateId == PAS__HIT) {
                 temp_r2_2 = handle->player;
                 temp_r2_2->keyInput2 |= gStageData.buttonConfig.jump;
                 p->qSpeedAirX >>= 1;
@@ -224,7 +224,7 @@ NONMATCH("asm/non_matching/game/interactables/rotating_handle__Task_80326D8.inc"
                 gCurTask->main = Task_8032A8C;
                 return;
             }
-            if ((u32)(u16)((u16)p->charFlags.anim0 - 120) > 1U) {
+            if ((u32)(u16)((u16)p->charFlags.stateId - PAS__ROTATING_HANDLE_A) > 1U) {
                 gCurTask->main = Task_8032A8C;
                 return;
             }
@@ -274,7 +274,7 @@ NONMATCH("asm/non_matching/game/interactables/rotating_handle__Task_80326D8.inc"
                 p->charFlags.someFlag1 = 1;
             } else {
 #ifndef NON_MATCHING
-                s32 matchingVal = p->charFlags.anim0;
+                s32 matchingVal = p->charFlags.stateId;
                 asm("" ::"r"(matchingVal));
 #endif
                 pattern = (u8)Div(temp_r6, 86);

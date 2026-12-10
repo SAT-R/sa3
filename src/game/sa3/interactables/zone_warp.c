@@ -88,7 +88,7 @@ void Task_ZoneWarpInit(void)
 
             p->moveState |= (MOVESTATE_20000000 | MOVESTATE_10000000 | MOVESTATE_2);
 
-            p->charFlags.anim0 = 11;
+            p->charFlags.stateId = PAS__SPIN_NEUTRAL;
             p->qSpeedGround = 0;
             p->qSpeedAirX = 0;
             p->qSpeedAirY = 0;

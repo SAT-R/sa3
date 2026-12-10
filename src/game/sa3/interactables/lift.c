@@ -148,7 +148,7 @@ void Task_LiftLiftPlayerUp(void)
             }
 
             if (lift->playerHoldsHandle[i] != FALSE) {
-                p->charFlags.anim0 = 122;
+                p->charFlags.stateId = PAS__HANDLE_HANGING;
 
                 p->qSpeedAirX = Q(0);
                 p->qSpeedAirY = Q(0);

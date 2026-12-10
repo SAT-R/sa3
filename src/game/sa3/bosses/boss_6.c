@@ -846,7 +846,7 @@ NONMATCH("asm/non_matching/game/sa3/bosses/boss_6__sub_807467C.inc", void sub_80
     if (inPlayer->moveState & MOVESTATE_10) {
         goto block_22;
     }
-    if (inPlayer->charFlags.stateId == PAS__AMY__SPRING_DASH_CHARGE) {
+    if (inPlayer->charFlags.stateId == PAS__AMY__SPIN_DASH_CHARGE) {
         goto block_22;
     }
     ball->unk1B = 0xA;

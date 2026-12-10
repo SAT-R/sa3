@@ -2467,7 +2467,7 @@ block_20:
             var_r0_3 = gStageData.rings;
         }
     } else {
-        var_r0_3 = (u16) p->charFlags.anim0;
+        var_r0_3 = (u16) p->charFlags.stateId;
     }
     gMultiSioSend.unkE = (u16) ((0xFFFFFC00 & gMultiSioSend.unkE) | (0x3FF & var_r0_3));
     gMultiSioSend.pat0.unkF = (((-0x7D & gMultiSioSend.pat0.unkF) | (((u8) p->unk13C >> 4) * 4)) & 0x7F) | ((p->layer & 1) << 7);
@@ -2760,7 +2760,7 @@ u16 sub_80268B8(u16 arg0) {
         }
         temp_r4->qWorldX = temp_r7->pat1.unk4 << 8;
         temp_r4->qWorldY = temp_r7->pat1.unk6 << 8;
-        temp_r4->charFlags.anim0 = -1;
+        temp_r4->charFlags.stateId = PAS__RESET;
         temp_r4->charFlags.anim2 = (u16) ((u32) (temp_r7->pat0.unk8[2] << 0x15) >> 0x15);
         temp_r4->charFlags.state1 = (u16) ((u8) temp_r7->pat4.unkD >> 3);
         temp_r4->unk26 = temp_r7->pat4.unk11;
@@ -2798,7 +2798,7 @@ u16 sub_80268B8(u16 arg0) {
                 }
             }
         } else {
-            temp_r4->charFlags.anim0 = (s16) ((u32) (temp_r7->unkE << 0x16) >> 0x16);
+            temp_r4->charFlags.stateId = (s16) ((u32) (temp_r7->unkE << 0x16) >> 0x16);
             var_r5 = temp_r1 << 0x10;
         }
         sub_8026B10(var_r5 >> 0x10);

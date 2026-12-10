@@ -323,7 +323,7 @@ typedef enum {
     /* 246 */ PAS__KNUCKLES__OUTLIER_SPIN,
 
     // Amy
-    /* 247 */ PAS__AMY__SPRING_DASH_CHARGE,
+    /* 247 */ PAS__AMY__SPIN_DASH_CHARGE,
     /* 248 */ PAS__AMY__LEAP,
     /* 249 */ PAS__AMY__AWAIT_INPUT_AMY_HEARTS,
     /* 240 */ PAS__AMY__RUN_2,
@@ -537,10 +537,10 @@ struct Player {
         u8 state0_subHighBit : 1;
         u8 SA2_LABEL(unk61) : 8;
 
-        // NOTE: In rotating_handle.c:Task_80326D8 anim0 is divided by 86
+        // NOTE: In rotating_handle.c:Task_80326D8 stateId is divided by 86
         // TODO: Find meaning of that value!
         /* 0x30 */ EPlayerAnimStatesSA3 stateId; // Index in gUnknown_080CE7E2[charFlags.stateId][]
-        /* 0x32 */ s16 anim1; // Previous value of anim0.
+        /* 0x32 */ EPlayerAnimStatesSA3 prevStateId; // Previous value of stateId.
         /* 0x34 */ AnimId anim2; // 0x34 | Actually an animation index! | TODO: Rename anim2 -> anim
 
         // TODO: Rename state1 -> anim2Pattern

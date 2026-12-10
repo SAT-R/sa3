@@ -264,7 +264,7 @@ NONMATCH("asm/non_matching/game/interactables/omochao__OmochaoPickUp.inc", bool3
         p = GET_SP_PLAYER_V1(i);
 
         if ((p->charFlags.someIndex != 2) && (p->charFlags.someIndex != 5) && !(p->moveState & MOVESTATE_IN_AIR)
-            && (p->charFlags.anim0 == 0) && !(p->moveState & MOVESTATE_COLLIDING_ENT) && !sub_802C080(p)
+            && (p->charFlags.stateId == PAS__IDLE) && !(p->moveState & MOVESTATE_COLLIDING_ENT) && !sub_802C080(p)
             && sub_8020700(s, worldX, worldY, 0, p, 0) && (p->keyInput2 & DPAD_UP)) {
             SetSoleBit(sb, i);
         }

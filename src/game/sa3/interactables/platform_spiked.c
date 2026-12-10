@@ -159,7 +159,7 @@ void Task_80452AC(void)
             if (res & 0x10000) {
                 p->qWorldY += Q_8_8(res);
 
-                if (p->charFlags.anim0 == 92 || p->charFlags.anim0 == 93) {
+                if (p->charFlags.stateId == PAS__HANGING || p->charFlags.stateId == PAS__HANGING_TURN) {
                     if (p->moveState & MOVESTATE_GRAVITY_SWITCHED) {
                         p->qWorldY -= Q(32);
                     } else {
