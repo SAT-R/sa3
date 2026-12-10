@@ -15413,7 +15413,7 @@ void sub_8017618(Player *p)
     if (gStageData.unk4 == 5 || gStageData.unk4 == 6) {
         return;
     }
-    if (gStageData.unk85 != 0) {
+    if (gStageData.unk85) {
         p->unk13D = 0;
         return;
     }
@@ -17376,7 +17376,7 @@ void Player_InitializeAfterImagesTask(Player *p)
         gStageData.taskAfterImages = NULL;
     } else if (((gStageData.zone == ZONE_EXTRA) || (&gPlayers[gStageData.playerIndex] == p))) {
         if ((gStageData.zone != ZONE_EXTRA) || (p == &gPlayers[PLAYER_1])) {
-            if (gStageData.taskAfterImages == 0) {
+            if (gStageData.taskAfterImages == NULL) {
                 gStageData.taskAfterImages = TaskCreate(Task_AfterImages, sizeof(AfterImages), 0x4000U, 0U, TaskDestructor_AfterImages);
                 strc = TASK_DATA(gStageData.taskAfterImages);
                 s = &strc->s;
@@ -17386,7 +17386,7 @@ void Player_InitializeAfterImagesTask(Player *p)
                     s->tiles = OBJ_VRAM0 + 0x2000;
                 }
                 s->frameFlags = 0x2000;
-                s->anim = 0;
+                s->anim = ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, IDLE); // probably gets overwritten
                 s->x = 0;
                 s->y = 0;
                 s->oamFlags = 0x480;
@@ -17453,10 +17453,10 @@ void Task_AfterImages(void)
     if (!gUnknown_03001BF0.unkC0->charFlags.boostIsActive) {
         return;
     }
-    if (gStageData.unk85 != 0) {
+    if (gStageData.unk85) {
         return;
     }
-    if ((gStageData.zone == 8) && (gPlayers->moveState & 0x100)) {
+    if ((gStageData.zone == ZONE_EXTRA) && (gPlayers[PLAYER_1].moveState & MOVESTATE_DEAD)) {
         return;
     }
 
@@ -17495,9 +17495,9 @@ void Task_AfterImages(void)
     } else {
         s->frameFlags &= ~0x3F;
         if (subStrc->moveState & MOVESTATE_GRAVITY_SWITCHED) {
-            s->frameFlags |= 0x800;
+            SPRITE_FLAG_SET(s, Y_FLIP);
         } else {
-            s->frameFlags &= ~0x800;
+            SPRITE_FLAG_CLEAR(s, Y_FLIP);
         }
     }
     if (gStageData.unk4 == 1) {
@@ -22616,8 +22616,7 @@ void sub_8020130(s16 param0)
     qWorldX2 = cheese->qWorldX2;
     qWorldY2 = cheese->qWorldY2;
     rotation = 0;
-    if ((gStageData.unk85 != 0) && (gStageData.act != ACT_BONUS_CAPSULE) && (gStageData.act != ACT_BONUS_ENEMIES)
-        && (gStageData.unk4 != 9)) {
+    if ((gStageData.unk85) && (gStageData.act != ACT_BONUS_CAPSULE) && (gStageData.act != ACT_BONUS_ENEMIES) && (gStageData.unk4 != 9)) {
         return;
     }
 

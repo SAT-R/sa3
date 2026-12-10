@@ -14,6 +14,9 @@
 #include "constants/animations.h"
 #include "constants/move_states.h"
 
+#define ACT_EMBLEM_INIT_X (DISPLAY_WIDTH - 40)
+#define ACT_EMBLEM_INIT_Y (DISPLAY_HEIGHT - 10)
+
 extern ColorRaw Palette_unknown_354[]; // Pal of Tilemap 354
 
 typedef struct {
@@ -46,8 +49,8 @@ typedef struct {
     /* 0x000 */ u8 unk0;
     /* 0x001 */ u8 unk1;
     /* 0x002 */ u8 unk2;
-    /* 0x003 */ u8 unk3;
-    /* 0x004 */ int_vcount unk4;
+    /* 0x003 */ EAnimPatternSA3 pattPlayer;
+    /* 0x004 */ EAnimPatternSA3 pattPartner;
     /* 0x005 */ int_vcount unk5;
     /* 0x006 */ u8 unk6;
     /* 0x007 */ u8 unk7[3];
@@ -59,8 +62,8 @@ typedef struct {
     /* 0x01C */ s32 unk1C;
     /* 0x020 */ Sprite sprites20[3];
     /* 0x098 */ Sprite sprite98;
-    /* 0x0C0 */ Sprite spritesC0[3];
-    /* 0x138 */ Sprite sprite138;
+    /* 0x0C0 */ Sprite sprMedals[3];
+    /* 0x138 */ Sprite sprActEmblem;
     /* 0x160 */ SpriteTransform tf;
     /* 0x16C */ NotificationText *notifText;
 } StageIntro_170;
@@ -106,8 +109,6 @@ static const TileInfo2 sTileInfoActNames[] = {
     { ANIM_ACT_NAMES_ENG, 6, 28 }, { ANIM_ACT_NAMES_ENG, 7, 28 }, { ANIM_ACT_NAMES_ENG, 8, 28 },
 };
 
-const u8 gUnknown_080D1E18[6] = { 0, 3, 1, 2, 4, 6 };
-
 void CreateStageIntroScreenFade(void)
 {
     ScreenFade *fade = TASK_DATA(TaskCreate(Task_StageIntroScreenFade, sizeof(ScreenFade), 0x2100U, 0U, NULL));
@@ -146,7 +147,12 @@ void sub_8056AFC(u8 param0)
 
 void CreateStageIntro(void)
 {
-    u8 sp4[6];
+#define DR_EGGMAN_TEMP NUM_CHARACTERS
+    const u8 mapPatternFromCharIndex[NUM_CHARACTERS + 1]
+        = { [SONIC] = ANIM__PATTERN(SA3, CHARACTER_NAMES, SONIC), [CREAM] = ANIM__PATTERN(SA3, CHARACTER_NAMES, CREAM),
+            [TAILS] = ANIM__PATTERN(SA3, CHARACTER_NAMES, TAILS), [KNUCKLES] = ANIM__PATTERN(SA3, CHARACTER_NAMES, KNUCKLES),
+            [AMY] = ANIM__PATTERN(SA3, CHARACTER_NAMES, AMY),     [DR_EGGMAN_TEMP] = ANIM__PATTERN(SA3, CHARACTER_NAMES, DR_EGGMAN) };
+
     u8 *sp1C;
     Player *temp_r1;
     Sprite *s;
@@ -163,105 +169,106 @@ void CreateStageIntro(void)
     u8 temp_r0;
     u8 temp_r1_4;
     u8 var_r0_3;
-    u8 var_r4;
+    EAnimPatternSA3 pattPlayer;
+    EAnimPatternSA3 pattPartner;
     u8 var_r4_2;
     u8 var_r4_3;
-    u8 var_r5;
-    u8 var_r6;
+    u8 act;
     u8 zone;
     SpriteTransform *temp_r1_5;
-    u8 gameMode;
     u8 playerIndex;
+    u8 medalId;
 
-    memcpy(&sp4, &gUnknown_080D1E18, sizeof(sp4));
     playerIndex = gStageData.playerIndex;
-    if (gStageData.zone == 7) {
-        gameMode = CURRENT_GAME_MODE;
-        if (gameMode != 0) {
-            if (gameMode == 5) {
-                var_r5 = sp4[gPlayers[PLAYER_1].charFlags.character];
-                var_r4 = sp4[gPlayers[PLAYER_2].charFlags.character];
+    if (gStageData.zone == ZONE_FINAL) {
+        u8 gameMode = CURRENT_GAME_MODE;
+        if (gameMode != GAME_MODE_SINGLE_PLAYER) {
+            if (gameMode == GAME_MODE_MP_STORY_COOP) {
+                pattPlayer = mapPatternFromCharIndex[gPlayers[PLAYER_1].charFlags.character];
+                pattPartner = mapPatternFromCharIndex[gPlayers[PLAYER_2].charFlags.character];
             } else {
-                var_r5 = sp4[gPlayers[playerIndex].charFlags.character];
-                var_r4 = sp4[gPlayers[gPlayers[playerIndex].charFlags.partnerIndex].charFlags.character];
+                pattPlayer = mapPatternFromCharIndex[gPlayers[playerIndex].charFlags.character];
+                pattPartner = mapPatternFromCharIndex[gPlayers[gPlayers[playerIndex].charFlags.partnerIndex].charFlags.character];
             }
         } else {
-            var_r5 = sp4[gPlayers[playerIndex].charFlags.character];
-            var_r4 = sp4[gPlayers[gPlayers[playerIndex].charFlags.partnerIndex].charFlags.character];
+            pattPlayer = mapPatternFromCharIndex[gPlayers[playerIndex].charFlags.character];
+            pattPartner = mapPatternFromCharIndex[gPlayers[gPlayers[playerIndex].charFlags.partnerIndex].charFlags.character];
         }
-        zone = 7;
-        var_r6 = 7;
-    } else if (gStageData.zone == 8) {
-        var_r5 = 0;
-        var_r4 = 6;
-        zone = 8;
-        var_r6 = 7;
+        zone = ZONE_FINAL;
+        act = ACT_BOSS; // NOTE: We're only *pretending* to be a "Boss" Act! Actual stage ID is not! (71)
+    } else if (gStageData.zone == ZONE_EXTRA) {
+        pattPlayer = ANIM__PATTERN(SA3, CHARACTER_NAMES, SONIC);
+        pattPartner = ANIM__PATTERN(SA3, CHARACTER_NAMES, DR_EGGMAN);
+        zone = ZONE_EXTRA;
+        act = ACT_BOSS; // NOTE: We're only *pretending* to be a "Boss" Act! Actual stage ID is not! (72)
+
         if (gStageData.unkBA == 0) {
-            gCamera.sa2__unk50 |= 1;
+            gCamera.SA2_LABEL(unk50) |= 1;
         }
     } else {
         if (gStageData.act == 0 || gStageData.act == 1 || gStageData.act == 2 || gStageData.act >= 8) {
             return;
         }
         if (CURRENT_GAME_MODE == GAME_MODE_SINGLE_PLAYER) {
-            var_r5 = sp4[gPlayers[playerIndex].charFlags.character];
-            var_r4 = sp4[gPlayers[gPlayers[gStageData.playerIndex].charFlags.partnerIndex].charFlags.character];
+            pattPlayer = mapPatternFromCharIndex[gPlayers[playerIndex].charFlags.character];
+            pattPartner = mapPatternFromCharIndex[gPlayers[gPlayers[gStageData.playerIndex].charFlags.partnerIndex].charFlags.character];
         } else if (CURRENT_GAME_MODE == GAME_MODE_MP_STORY_COOP) {
-            var_r5 = sp4[gPlayers[PLAYER_1].charFlags.character];
-            var_r4 = sp4[gPlayers[PLAYER_2].charFlags.character];
+            pattPlayer = mapPatternFromCharIndex[gPlayers[PLAYER_1].charFlags.character];
+            pattPartner = mapPatternFromCharIndex[gPlayers[PLAYER_2].charFlags.character];
         } else if (CURRENT_GAME_MODE == GAME_MODE_MP_MULTI_PACK) {
-            if ((playerIndex == 0) || (playerIndex == 2)) {
-                var_r5 = sp4[gUnknown_03001060.unk4C[0]];
-                var_r4 = sp4[gUnknown_03001060.unk4C[2]];
+            if ((playerIndex == PLAYER_1) || (playerIndex == PLAYER_3)) {
+                pattPlayer = mapPatternFromCharIndex[gUnknown_03001060.unk4C[0]];
+                pattPartner = mapPatternFromCharIndex[gUnknown_03001060.unk4C[2]];
             } else {
-                var_r5 = sp4[gUnknown_03001060.unk4C[1]];
-                var_r4 = sp4[gUnknown_03001060.unk4C[3]];
+                pattPlayer = mapPatternFromCharIndex[gUnknown_03001060.unk4C[1]];
+                pattPartner = mapPatternFromCharIndex[gUnknown_03001060.unk4C[3]];
             }
         } else {
-            var_r5 = sp4[gPlayers[gStageData.playerIndex].charFlags.character];
-            var_r4 = sp4[gPlayers[gPlayers[gStageData.playerIndex].charFlags.partnerIndex].charFlags.character];
+            pattPlayer = mapPatternFromCharIndex[gPlayers[gStageData.playerIndex].charFlags.character];
+            pattPartner = mapPatternFromCharIndex[gPlayers[gPlayers[gStageData.playerIndex].charFlags.partnerIndex].charFlags.character];
         }
         zone = gStageData.zone;
-        var_r6 = gStageData.act;
+        act = gStageData.act;
     }
 
     strc = TASK_DATA(TaskCreate(Task_170_8057FE8, sizeof(StageIntro_170), 0x2100U, 0U, TaskDestructor_StageIntro));
     strc->unk0 = 0;
     strc->unk1 = zone;
-    strc->unk2 = (u8)(var_r6 - 3);
+    strc->unk2 = (u8)(act - 3);
     strc->unk5 = 80;
     strc->unk6 = 80;
     strc->unkA = 0;
     strc->unkC = 0x100;
-    strc->unk10 = 0x15400;
-    strc->unk14 = 0x6400;
+    strc->unk10 = Q(340);
+    strc->unk14 = Q(100);
     strc->unk18 = -Q(3);
     strc->unk1C = -Q(2);
-    strc->unk3 = var_r5;
-    strc->unk4 = var_r4;
+    strc->pattPlayer = pattPlayer;
+    strc->pattPartner = pattPartner;
     strc->notifText = 0;
 
     sub_80578EC(1, 1);
-    switch (var_r6) {
-        case 3:
-        case 4:
-        case 5:
-            var_r6 = gStageData.act - 3;
+
+    switch (act) {
+        case ACT_1:
+        case ACT_2:
+        case ACT_3:
+            act = gStageData.act - 3;
             break;
-        case 7:
-            var_r6 = 3;
+        case ACT_BOSS:
+            act = ACT_1;
             break;
         default:
-            var_r6 = 0;
+            act = 0;
             break;
     }
 
     var_ip = &gStageData;
 
     {
-        u8 medals = LOADED_SAVE->collectedMedals[zone][var_r6];
-        for (var_r4 = 0; var_r4 < 3; var_r4++) {
-            strc->unk7[var_r4] = GetBit(medals, 2 - var_r4);
+        u8 medals = LOADED_SAVE->collectedMedals[zone][act];
+        for (medalId = 0; medalId < ARRAY_COUNT(strc->unk7); medalId++) {
+            strc->unk7[medalId] = GetBit(medals, 2 - medalId);
         }
     }
 
@@ -305,14 +312,14 @@ void CreateStageIntro(void)
     s->frameFlags = 0x3000;
     sp1C = var_r2;
     UpdateSpriteAnimation(s);
-    var_r2 += 0x380;
+    var_r2 += 28 * TILE_SIZE_4BPP;
 
-    for (var_r4 = 0; var_r4 < 3; var_r4++) {
-        s = &strc->spritesC0[var_r4];
+    for (medalId = 0; medalId < ARRAY_COUNT(strc->sprMedals); medalId++) {
+        s = &strc->sprMedals[medalId];
         s->tiles = var_r2;
         s->oamFlags = 0;
         s->anim = ANIM_ACT_MEDALS;
-        s->variant = var_r4;
+        s->variant = medalId;
         s->qAnimDelay = 0;
         s->prevVariant = -1;
         s->animSpeed = 0x10;
@@ -321,15 +328,15 @@ void CreateStageIntro(void)
         s->y = 0;
         s->frameFlags = 0x3000;
         UpdateSpriteAnimation(s);
-        var_r2 += 0x200;
+        var_r2 += 16 * TILE_SIZE_4BPP;
     }
-    var_r2 += 0x200;
+    var_r2 += 16 * TILE_SIZE_4BPP;
 
     s = &strc->sprites20[1];
     strc->sprites20[1].tiles = var_r2;
     s->oamFlags = 0;
     s->anim = ANIM_CHARACTER_NAMES;
-    s->variant = strc->unk3;
+    s->variant = ANIM__PATTERN(SA3, CHARACTER_NAMES, SONIC) + strc->pattPlayer;
     s->qAnimDelay = 0;
     s->prevVariant = -1;
     s->animSpeed = 0x10;
@@ -345,7 +352,7 @@ void CreateStageIntro(void)
     strc->sprites20[2].tiles = var_r2;
     s->oamFlags = 0;
     s->anim = ANIM_CHARACTER_NAMES;
-    s->variant = strc->unk4;
+    s->variant = ANIM__PATTERN(SA3, CHARACTER_NAMES, SONIC) + strc->pattPartner;
     s->qAnimDelay = 0;
     s->prevVariant |= ~0;
     s->animSpeed = 0x10;
@@ -361,7 +368,7 @@ void CreateStageIntro(void)
     s->tiles = var_r2;
     s->oamFlags = 0;
     s->anim = ANIM_CHARACTER_NAMES;
-    s->variant = 5;
+    s->variant = ANIM__PATTERN(SA3, CHARACTER_NAMES, AND);
     s->qAnimDelay = 0;
     s->prevVariant |= ~0;
     s->animSpeed = 0x10;
@@ -373,7 +380,7 @@ void CreateStageIntro(void)
     UpdateSpriteAnimation(s);
     var_r2 += 0x40;
 
-    s = &strc->sprite138;
+    s = &strc->sprActEmblem;
     s->tiles = var_r2;
     s->oamFlags = 0;
     s->anim = ANIM_ACT_EMBLEM;
@@ -382,8 +389,8 @@ void CreateStageIntro(void)
     s->prevVariant |= ~0;
     s->animSpeed = 0x10;
     s->palId = 0;
-    s->x = 200;
-    s->y = 150;
+    s->x = ACT_EMBLEM_INIT_X;
+    s->y = ACT_EMBLEM_INIT_Y;
     s->frameFlags = (gNextFreeAffineIndex++ | 0x60);
     UpdateSpriteAnimation(s);
 
@@ -392,9 +399,10 @@ void CreateStageIntro(void)
     temp_r1_5->y = s->y;
     temp_r1_5->rotation = 0;
 
-    if (gStageData.zone == 8) {
-        strc->unk4 = 5;
+    if (gStageData.zone == ZONE_EXTRA) {
+        strc->pattPartner = DR_EGGMAN_TEMP;
     }
+#undef DR_EGGMAN_TEMP
 }
 
 void Task_70_8057054(void)
@@ -564,7 +572,7 @@ void Task_170_80573AC()
         return;
     }
     if (strc170->unkA != 0) {
-        s->x = (strc170->unkA * 10) + 120;
+        s->x = 120 + (strc170->unkA * 10);
         if (s->x >= gUnknown_080D1D58[(strc170->unk0 * 9) + strc170->unk1]) {
             s->x = gUnknown_080D1D58[(strc170->unk0 * 9) + strc170->unk1];
         }
@@ -579,8 +587,9 @@ void Task_170_80573AC()
 
     for (i = 0; i < (s32)ARRAY_COUNT(strc170->unk7); i++) {
         if (strc170->unk7[i] != 0) {
-            s = &strc170->spritesC0[i];
-            s->x = (var_r1 * 6) - ((2 - i) << 5);
+            const s32 medalSpriteWidth = 32; // TODO: Use automated sprite info data
+            s = &strc170->sprMedals[i];
+            s->x = (var_r1 * 6) - ((2 - i) * medalSpriteWidth);
             s->y = strc170->unk5;
             UpdateSpriteAnimation(s);
             DisplaySprite(s);
@@ -599,9 +608,9 @@ void Task_170_80573AC()
         var_r3 = 0x10 - strc170->unkA;
     }
 
-    s = &strc170->sprite138;
+    s = &strc170->sprActEmblem;
     tf = &strc170->tf;
-    s->x = var_r2 + 0xC7;
+    s->x = var_r2 + (ACT_EMBLEM_INIT_X - 1);
     s->frameFlags = (gNextFreeAffineIndex++ | 0x60);
     tf->qScaleX = ((var_r3 * 16)) + Q(1);
     tf->qScaleY = ((var_r3 * 16)) + Q(1);
@@ -623,14 +632,14 @@ void Task_170_80573AC()
         var_r8 = DISPLAY_HEIGHT - 40;
     }
 
-    var_r5 = var_r5 - gUnknown_080D1D7C[strc170->unk4][1];
+    var_r5 = var_r5 - gUnknown_080D1D7C[strc170->pattPartner][1];
     s = &strc170->sprites20[2];
     s->x = var_r5;
     s->y = var_r8;
     UpdateSpriteAnimation(s);
     DisplaySprite(s);
 
-    var_r5 = var_r5 - gUnknown_080D1D7C[strc170->unk4][0];
+    var_r5 = var_r5 - gUnknown_080D1D7C[strc170->pattPartner][0];
     var_r5 -= 5;
     s = &strc170->sprite98;
     s->x = var_r5;
@@ -639,7 +648,7 @@ void Task_170_80573AC()
     DisplaySprite(s);
 
     var_r5 -= 5;
-    var_r5 -= gUnknown_080D1D7C[strc170->unk3][1];
+    var_r5 -= gUnknown_080D1D7C[strc170->pattPlayer][1];
     s = &strc170->sprites20[1];
     s->x = var_r5;
     s->y = var_r8;
@@ -653,15 +662,14 @@ void Task_170_80573AC()
 void Task_170_80575F0()
 {
     Sprite *s;
-    s16 temp_r5;
-    s16 temp_r4;
-    u8 var_r6;
+    s16 offsetX;
+    s16 screenX;
 
     StageIntro_170 *strc170 = TASK_DATA(gCurTask);
     strc170->unkA++;
-    temp_r5 = (strc170->unkA * 0x14);
+    offsetX = (strc170->unkA * 20);
     if (strc170->unkA == 0xC) {
-        if ((gStageData.zone == 8) && (gStageData.unkBA == 0) && (CURRENT_GAME_MODE != GAME_MODE_MP_STORY_COOP)) {
+        if ((gStageData.zone == ZONE_EXTRA) && (gStageData.unkBA == 0) && (CURRENT_GAME_MODE != GAME_MODE_MP_STORY_COOP)) {
             strc170->notifText = (NotificationText *)EwramMalloc(sizeof(NotificationText));
             sub_80236C8(NULL, 0x2DU, strc170->notifText);
             strc170->notifText->unk1F = 1;
@@ -678,46 +686,46 @@ void Task_170_80575F0()
             return;
         }
     } else {
+        u8 i;
         s = &strc170->sprites20[0];
         UpdateSpriteAnimation(s);
         DisplaySprite(s);
 
-        for (var_r6 = 0; var_r6 < 3; var_r6++) {
-            if (strc170->unk7[var_r6] != 0) {
-                s = &strc170->spritesC0[var_r6];
+        for (i = 0; i < ARRAY_COUNT(strc170->unk7); i++) {
+            if (strc170->unk7[i] != 0) {
+                s = &strc170->sprMedals[i];
                 s->y = (s16)strc170->unk5;
                 UpdateSpriteAnimation(s);
                 DisplaySprite(s);
             }
         }
 
-        s = &strc170->sprite138;
-        s->x = 200 - temp_r5;
-        s->y = 150;
+        s = &strc170->sprActEmblem;
+        s->x = ACT_EMBLEM_INIT_X - offsetX;
+        s->y = ACT_EMBLEM_INIT_Y;
         s->frameFlags = 0;
         UpdateSpriteAnimation(s);
         DisplaySprite(s);
-        temp_r4 = 0xDC;
-        ;
-        temp_r4 -= temp_r5;
-        temp_r4 -= gUnknown_080D1D7C[strc170->unk4][1];
+        screenX = (DISPLAY_WIDTH - 20);
+        screenX -= offsetX;
+        screenX -= gUnknown_080D1D7C[strc170->pattPartner][1];
         s = &strc170->sprites20[2];
-        s->x = temp_r4;
+        s->x = screenX;
         UpdateSpriteAnimation(s);
         DisplaySprite(s);
 
-        temp_r4 -= gUnknown_080D1D7C[strc170->unk4][0];
-        temp_r4 -= 5;
+        screenX -= gUnknown_080D1D7C[strc170->pattPartner][0];
+        screenX -= 5;
         s = &strc170->sprite98;
-        s->x = (s16)temp_r4;
+        s->x = (s16)screenX;
         UpdateSpriteAnimation(s);
         DisplaySprite(s);
 
-        temp_r4 -= 5;
-        temp_r4 -= gUnknown_080D1D7C[strc170->unk3][1];
+        screenX -= 5;
+        screenX -= gUnknown_080D1D7C[strc170->pattPlayer][1];
 
         s = &strc170->sprites20[1];
-        s->x = temp_r4;
+        s->x = screenX;
         UpdateSpriteAnimation(s);
         DisplaySprite(s);
         strc170->unk6 = 0xB - (u8)strc170->unkA;
@@ -727,7 +735,6 @@ void Task_170_80575F0()
 
 void Task_170_80577D4()
 {
-    u8 var_r0;
     NotificationText *textData;
     StageIntro_170 *strc170 = TASK_DATA(gCurTask);
 

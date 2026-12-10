@@ -16,15 +16,18 @@
 #define ANIM_GROUP__ID(_game_, _group_name_, _member_name_, _anim_) ANIM_##_game_##_##_group_name_##__##_member_name_##__##_anim_
 #define ANIM_GROUP__PATTERN(_game_, _group_name_, _member_name_, _anim_, _pattern_)                                                        \
     PAT_##_game_##_##_group_name_##__##_member_name_##__##_anim_##__##_pattern_
+#define ANIM_GROUP__PATTERN_COUNT(_game_, _group_name_, _member_name_, _anim_)                                                             \
+    ANIM_GROUP__PATTERN(_game_, _group_name_, _member_name_, _anim_, COUNT)
 #define ANIM_GROUP__SIZE(_game_, _group_name_, _member_name_, _pattern_)
 #define ANIM_GROUP__ID_PATTERN(_game_, _group_name_, _member_name_, _anim_, _pattern_)                                                     \
     ANIM_GROUP__ID(_game_, _group_name_, _member_name_, _anim_), ANIM_GROUP__PATTERN(_game_, _group_name_, _member_name_, _anim_, _pattern_)
 #define ANIM_GROUP__ID_PATTERN_SIZE(_game_, _group_name_, _member_name_, _pattern_)
 #define ANIM_GROUP__ID_SIZE(_game_, _group_name_, _member_name_)
 #define ANIM__SIZE(_game_, _anim_)
-#define ANIM__ID(_game_, _anim_)
-#define ANIM__PATTERN(_game_, _anim_, _pattern_)
-#define ANIM__PATTERN_SIZE(_game_, _anim_, _pattern_) a
+#define ANIM__ID(_game_, _anim_)                      _game_##_anim_
+#define ANIM__PATTERN(_game_, _anim_, _pattern_)      _game_##_anim_##_pattern_
+#define ANIM__PATTERN_COUNT(_game_, _anim_)           ANIM__PATTERN(_game_, _anim_, COUNT)
+#define ANIM__PATTERN_SIZE(_game_, _anim_, _pattern_) ANIM__PATTERN(_game_, _anim_, _pattern_), ANIM__SIZE(_game_, _anim_)
 
 typedef enum {
     /* 000 */ CHARANIM(SA3, IDLE),
@@ -555,6 +558,8 @@ typedef enum {
 
     ANIM_CHEESE_BOSS_DEFEAT = 825,
 
+    ANIM__ID(SA3, CHARACTER_NAMES) = 861,
+
     ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, OUTLIER_SPIN)
     = 1523, // TODO: Rename, to not include the Group? This one randomly sits at the end of the list for some reason.
 } EAnimationsSA3;
@@ -562,12 +567,27 @@ typedef enum {
 typedef enum {
     // 011
     ANIM_GROUP__PATTERN(SA3, CHARACTERS, SONIC, SPIN_NEUTRAL, BALL) = 0,
+    ANIM_GROUP__PATTERN_COUNT(SA3, CHARACTERS, SONIC, SPIN_NEUTRAL),
     ANIM_GROUP__PATTERN(SA3, CHARACTERS, CREAM, SPIN_NEUTRAL, BALL) = 0,
     ANIM_GROUP__PATTERN(SA3, CHARACTERS, CREAM, SPIN_NEUTRAL, EARS),
+    ANIM_GROUP__PATTERN_COUNT(SA3, CHARACTERS, CREAM, SPIN_NEUTRAL),
     ANIM_GROUP__PATTERN(SA3, CHARACTERS, TAILS, SPIN_NEUTRAL, BALL) = 0,
     ANIM_GROUP__PATTERN(SA3, CHARACTERS, TAILS, SPIN_NEUTRAL, TAILS),
+    ANIM_GROUP__PATTERN_COUNT(SA3, CHARACTERS, TAILS, SPIN_NEUTRAL),
     ANIM_GROUP__PATTERN(SA3, CHARACTERS, KNUCKLES, SPIN_NEUTRAL, BALL) = 0,
+    ANIM_GROUP__PATTERN_COUNT(SA3, CHARACTERS, KNUCKLES, SPIN_NEUTRAL),
     ANIM_GROUP__PATTERN(SA3, CHARACTERS, AMY, SPIN_NEUTRAL, BALL) = 0,
+    ANIM_GROUP__PATTERN_COUNT(SA3, CHARACTERS, AMY, SPIN_NEUTRAL),
+
+    // 861
+    ANIM__PATTERN(SA3, CHARACTER_NAMES, SONIC) = 0,
+    ANIM__PATTERN(SA3, CHARACTER_NAMES, TAILS),
+    ANIM__PATTERN(SA3, CHARACTER_NAMES, KNUCKLES),
+    ANIM__PATTERN(SA3, CHARACTER_NAMES, CREAM),
+    ANIM__PATTERN(SA3, CHARACTER_NAMES, AMY),
+    ANIM__PATTERN(SA3, CHARACTER_NAMES, AND),
+    ANIM__PATTERN(SA3, CHARACTER_NAMES, DR_EGGMAN),
+    ANIM__PATTERN_COUNT(SA3, CHARACTER_NAMES),
 } EAnimPatternSA3;
 
 #define ANIM_CREAM_IDLE    163
