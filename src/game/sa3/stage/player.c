@@ -9015,9 +9015,9 @@ const EPlayerAnimStatesSA3 gUnknown_080CE60C[8] = {
 // NOTE(Jace):
 // It seems like the diagonal values are LOWER than they should be to me.
 // From the axis-aligned values we can infer dash accelerations should be 8.00.
-// That means, in the diagonal it should be ~5.65685 per axis (or: sin(+/- 45°|135°) * 8.0)
+// That means, in the diagonal it should be ~5.65685 per axis (or: sin(+/- 45 deg|135 deg) * 8.0)
 //
-// sin(45°) * 8  = ~5.65685
+// sin(45 deg) * 8  = ~5.65685
 // 0.65685 * 256 = ~168.155 (so the fraction should be 168 (0xA8))
 //
 // But the fraction they chose is 153 (0x99).
