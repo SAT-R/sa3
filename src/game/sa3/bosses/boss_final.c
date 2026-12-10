@@ -3614,7 +3614,7 @@ void sub_1C0_808007C(AltarEmeraldCutsceneSuperSonic *emeraldsCut)
 
         case 530: {
             if (--emeraldsCut->unk10 == 0) {
-                player->charFlags.anim0 = 0x126;
+                player->charFlags.stateId = PAS__SUPER_SONIC__TRANSFORMATION_1;
                 emeraldsCut->unk10 = 0x1E0U;
                 emeraldsCut->unk12 = 170;
                 emeraldsCut->unkC = 100;
@@ -3624,7 +3624,7 @@ void sub_1C0_808007C(AltarEmeraldCutsceneSuperSonic *emeraldsCut)
 
         case 170: {
             if (--emeraldsCut->unk10 == 0) {
-                player->charFlags.anim0 = 0x127;
+                player->charFlags.stateId = PAS__SUPER_SONIC__TRANSFORMATION_2;
                 emeraldsCut->unk10 = 30;
                 emeraldsCut->unk12 = 171;
             }
@@ -3648,7 +3648,7 @@ void sub_1C0_808007C(AltarEmeraldCutsceneSuperSonic *emeraldsCut)
 
         case 180:
             if (--emeraldsCut->unk10 == 0) {
-                player->charFlags.anim0 = 0x128;
+                player->charFlags.stateId = PAS__SUPER_SONIC__TRANSFORMATION_3;
                 emeraldsCut->unk10 = 0x78U;
                 emeraldsCut->unk12 = 190;
             }
@@ -3680,7 +3680,7 @@ void sub_1C0_808007C(AltarEmeraldCutsceneSuperSonic *emeraldsCut)
 
         case 210:
             if (--emeraldsCut->unk10 == 0) {
-                player->charFlags.anim0 = 0x129;
+                player->charFlags.stateId = PAS__SUPER_SONIC__TRANSFORMATION_4;
                 emeraldsCut->unk12 = 220;
                 m4aSongNumStart(SE_EXTRA_BOSS_578);
             }
@@ -3708,14 +3708,14 @@ void sub_1C0_808007C(AltarEmeraldCutsceneSuperSonic *emeraldsCut)
         case 230:
             if (--emeraldsCut->unk10 == 0) {
                 player->moveState &= ~1;
-                player->charFlags.anim0 = 0x12A;
+                player->charFlags.stateId = PAS__SUPER_SONIC__TRANSFORMATION_5;
                 emeraldsCut->unk10 = 0x1EU;
                 emeraldsCut->unk12 = 240;
             }
             break;
         case 240:
             if (--emeraldsCut->unk10 == 0) {
-                player->charFlags.anim0 = 0x12B;
+                player->charFlags.stateId = PAS__SUPER_SONIC__TRANSFORMATION_6;
                 player->qSpeedAirX = 0;
                 player->qSpeedAirY = -0x200;
                 emeraldsCut->unk12 = 0xFAU;
@@ -4592,7 +4592,7 @@ void TaskDestructor_HyperEggRobo(Task *t)
 
 void PlayerCB_8081810(Player *p)
 {
-    p->charFlags.anim0 = 0x125;
+    p->charFlags.stateId = PAS__SUPER_SONIC__TRANSFORMATION_0;
     p->qSpeedAirX = 0;
     p->qSpeedAirY = 0;
     SetPlayerCallback(p, PlayerCB_808183C);
@@ -4609,7 +4609,7 @@ void PlayerCB_8081840(Player *p)
     p->qSpeedGround = 0;
     p->qSpeedAirX = 0;
     p->qSpeedAirY = 0;
-    p->charFlags.anim0 = 0x96;
+    p->charFlags.stateId = PAS__SP_STAGE_TRIPPING_2;
     SetPlayerCallback(p, PlayerCB_8081894);
     PlayerCB_8081894(p);
 }
@@ -4619,7 +4619,7 @@ void PlayerCB_808186C(Player *p)
     p->qSpeedGround = 0;
     p->qSpeedAirX = 0;
     p->qSpeedAirY = 0;
-    p->charFlags.anim0 = 0;
+    p->charFlags.stateId = PAS__IDLE;
     SetPlayerCallback(p, PlayerCB_8081894);
     PlayerCB_8081894(p);
 }
@@ -4704,7 +4704,7 @@ void sub_8081A10(Player *p)
     p->qSpeedGround = 0;
     p->qSpeedAirX = 0;
     p->qSpeedAirY = 0;
-    p->charFlags.anim0 = 0x96;
+    p->charFlags.stateId = PAS__SP_STAGE_TRIPPING_2;
     SetPlayerCallback(p, PlayerCB_80819BC);
     PlayerCB_80819BC(p);
 }

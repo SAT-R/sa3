@@ -99,7 +99,7 @@ NONMATCH("asm/non_matching/game/interactables/grind_rail__Task_8039230.inc", voi
             && (p->callback != Player_800DDD0) //
             && (p->callback != Player_800DCB4) //
             && ((p->qSpeedAirY >= 0) || !(p->moveState & MOVESTATE_IN_AIR)) //
-            && ((p->charFlags.anim0 != 238) && (p->charFlags.anim0 != 239)) //
+            && ((p->charFlags.stateId != PAS__KNUCKLES__WALL_ATTACH) && (p->charFlags.stateId != PAS__KNUCKLES__WALL_CLIMB)) //
             && ((rail->unkC != 3) || (p->moveState & MOVESTATE_GRAVITY_SWITCHED)) //
             && ((p->qWorldX >= qLeft) && (p->qWorldX <= qRight)) //
             && ((p->qWorldY >= qTop) && (p->qWorldY <= qBottom))) {
@@ -134,9 +134,9 @@ NONMATCH("asm/non_matching/game/interactables/grind_rail__Task_8039230.inc", voi
 
                     p->layer = PLAYER_LAYER_FRONT;
 
-                    if ((p->charFlags.anim0 == 231) //
-                        || (p->charFlags.anim0 == 232) //
-                        || (p->charFlags.anim0 == 234)) {
+                    if ((p->charFlags.stateId == PAS__KNUCKLES__GLIDE) //
+                        || (p->charFlags.stateId == PAS__KNUCKLES__GLIDE_TURN) //
+                        || (p->charFlags.stateId == PAS__KNUCKLES__GLIDE_GROUND_SLIDE)) {
                         r1 = I(p->qSpeedAirY) + 4;
                     } else {
                         r1 = I(p->qSpeedAirY);

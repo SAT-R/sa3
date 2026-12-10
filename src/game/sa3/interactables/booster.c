@@ -134,7 +134,7 @@ void Task_Booster(void)
 
                 if (p->moveState & MOVESTATE_TAG_ACTION_CHARGED) {
                     Player_8007898(p);
-                } else if (p->charFlags.anim0 == 11) {
+                } else if (p->charFlags.stateId == PAS__SPIN_NEUTRAL) {
                     Player_800891C(p);
                 } else {
                     Player_8005528(p);

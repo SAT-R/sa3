@@ -783,8 +783,8 @@ u32 sub_806F5F0(Player *p)
                 }
                 p->qSpeedGround = 0;
                 if (0x20 & p->keyInput) {
-                    p->qWorldX += 0xFFFFFF00;
-                    p->moveState |= 0x40;
+                    p->qWorldX -= Q(1);
+                    p->moveState |= MOVESTATE_40;
                 }
             }
             if (0x80000 & temp_r0) {
@@ -795,7 +795,7 @@ u32 sub_806F5F0(Player *p)
                 p->qSpeedGround = 0;
                 if (0x10 & p->keyInput) {
                     p->qWorldX += 0x100;
-                    p->moveState |= 0x40;
+                    p->moveState |= MOVESTATE_40;
                 }
             }
         }
@@ -816,7 +816,7 @@ u32 sub_806F5F0(Player *p)
                         p->qSpeedGround = 0;
                         if (DPAD_LEFT & p->keyInput) {
                             p->qWorldX -= Q(1);
-                            p->moveState |= 0x40;
+                            p->moveState |= MOVESTATE_40;
                         }
                     }
                     if (0x80000 & temp_r0) {
@@ -827,7 +827,7 @@ u32 sub_806F5F0(Player *p)
                         p->qSpeedGround = 0;
                         if (DPAD_RIGHT & p->keyInput) {
                             p->qWorldX += Q(1);
-                            p->moveState |= 0x40;
+                            p->moveState |= MOVESTATE_40;
                         }
                     }
                 }
@@ -869,7 +869,7 @@ u32 sub_806F5F0(Player *p)
                 p->qWorldX += p->qSpeedGround;
             }
 
-            if (p->charFlags.anim0 == 0xD4) {
+            if (p->charFlags.stateId == PAS__TAILS__BOXING_GLOVES_AIR) {
                 Player_800DB30(p);
             }
             result = 1;

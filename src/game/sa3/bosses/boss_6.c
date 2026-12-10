@@ -843,10 +843,10 @@ NONMATCH("asm/non_matching/game/sa3/bosses/boss_6__sub_807467C.inc", void sub_80
     if (sub_8020E3C(temp_r7, (s32)ball->unk4 >> 8, (s32)ball->unk8 >> 8, 0, inPlayer) == 0) {
         goto block_22;
     }
-    if (inPlayer->moveState & 0x10) {
+    if (inPlayer->moveState & MOVESTATE_10) {
         goto block_22;
     }
-    if (inPlayer->charFlags.anim0 == 0xF7) {
+    if (inPlayer->charFlags.stateId == PAS__AMY__SPRING_DASH_CHARGE) {
         goto block_22;
     }
     ball->unk1B = 0xA;
@@ -884,7 +884,7 @@ NONMATCH("asm/non_matching/game/sa3/bosses/boss_6__sub_807467C.inc", void sub_80
     temp_r7->variant = 1;
     temp_r7->prevVariant = -1;
 
-    if (inPlayer->charFlags.anim0 == 0xD4) {
+    if (inPlayer->charFlags.stateId == PAS__TAILS__BOXING_GLOVES_AIR) {
         Player_800DB30(inPlayer);
     }
     m4aSongNumStart(SE_563);

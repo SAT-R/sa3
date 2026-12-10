@@ -130,7 +130,7 @@ void sub_8033374(void)
         for (i = 0; i < NUM_SINGLE_PLAYER_CHARS; i++) {
             u8 someIndex;
             s32 sb;
-            s16 anim;
+            EPlayerAnimStatesSA3 state;
 
             p = GET_SP_PLAYER_V0(i);
 
@@ -143,9 +143,13 @@ void sub_8033374(void)
 
             sb = 0;
 
-            anim = p->charFlags.anim0;
-            if ((anim == 168) || (anim == 184) || (anim == 204) || ((anim == 213) && (p->charFlags.state1 == 1)) || (anim == 230)
-                || (anim == 254) || (anim == 255) || (anim == 258) || (anim == 259) || (anim == 260) || (anim == 256)) {
+            state = p->charFlags.stateId;
+            if ((state == PAS__SONIC__ATK_PIKO_PIKO) || (state == PAS__CREAM__ATK_PIKO_PIKO) || (state == PAS__TAILS__ATK_PIKO_PIKO)
+                || ((state == PAS__TAILS__ATK_PIKO_PIKO_AIR)
+                    && (p->charFlags.state1 == ANIM_GROUP__PATTERN(SA3, CHARACTERS, TAILS, ATK_PIKO_PIKO_AIR, HIT)))
+                || (state == PAS__KNUCKLES__ATK_PIKO_PIKO) || (state == PAS__AMY__ATK_PIKO_PIKO) || (state == PAS__AMY__BIG_HAMMER_ATTACK)
+                || (state == PAS__AMY__FRONT_FLIP) || (state == PAS__AMY__MIDAIR_HAMMER_JUMP) || (state == PAS__AMY__HAMMER_JUMP)
+                || (state == PAS__AMY__TRICK_DOWN)) {
 
                 if (sub_8020700(s, worldX, worldY, 0, p, 1)) {
                     sb = 1;
@@ -189,7 +193,7 @@ void sub_8033374(void)
 
                 if (shouldSwapVerticalAcceleration == FALSE) {
                 lbl:
-                    if (p->qSpeedAirX > 640) {
+                    if (p->qSpeedAirX > Q(2.5)) {
                         SetPlayerCallback(p, Player_8007044);
                     } else {
                         SetPlayerCallback(p, Player_8006F98);

@@ -152,7 +152,7 @@ void sub_804EC14(ItemBoxMP *itembox)
 
         // TODO: This might be a macro?
         // Because "p->moveState |= MOVESTATE_IN_AIR;" is already set.
-        itemboxPlayer->charFlags.anim0 = 108;
+        itemboxPlayer->charFlags.stateId = PAS__JUMP;
         itemboxPlayer->charFlags.anim1 = -1;
         itemboxPlayer->moveState |= MOVESTATE_IN_AIR;
         SetPlayerCallback(itemboxPlayer, Player_800DAF4);

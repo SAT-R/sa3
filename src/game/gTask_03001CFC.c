@@ -258,7 +258,7 @@ void sub_802B1A0(Strc_3001CFC *arg0, Strc_3001CFC_sub *sub, s32 arg2, s32 arg3)
         p = GET_SP_PLAYER_V0(pid);
         temp_r4 = p->spriteInfoBody;
         if (((p->charFlags.someIndex != 2) || !(gPlayers[p->charFlags.partnerIndex].moveState & MOVESTATE_DEAD)) && ((s32)sub->unkC <= sp0)
-            && ((p->charFlags.anim0 != 0x66) || (p->framesInvulnerable == 0)) && !(p->moveState & MOVESTATE_DEAD)) {
+            && ((p->charFlags.stateId != PAS__HIT) || (p->framesInvulnerable == 0)) && !(p->moveState & MOVESTATE_DEAD)) {
             Rect8 *b = &temp_r4->s.hitboxes[0].b;
             if ((arg2 - 8) <= (I(p->qWorldX) + b->left)) {
                 if ((arg2 + 8) < (I(p->qWorldX) + b->left)) {
@@ -272,7 +272,7 @@ void sub_802B1A0(Strc_3001CFC *arg0, Strc_3001CFC_sub *sub, s32 arg2, s32 arg3)
             if (((I(p->qWorldX) + b->left) + (b->right - b->left)) >= (arg2 - 8)) {
             block_14:
                 temp_r2_3 = arg3 - 0x10;
-                temp_r1_2 = ((s32)p->qWorldY >> 8) + b->top;
+                temp_r1_2 = I(p->qWorldY) + b->top;
                 if (temp_r2_3 <= temp_r1_2) {
                     if (arg3 < temp_r1_2) {
                         if (temp_r2_3 < temp_r1_2) {

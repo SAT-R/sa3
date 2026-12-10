@@ -123,10 +123,11 @@ void Task_Boulder(void)
                         p->qWorldX += Q_8_8((s16)res >> 8);
                     }
 
-                    if ((p->charFlags.anim0 == 238) || (p->charFlags.anim0 == 239) || (p->charFlags.anim0 == 244)
-                        || (p->charFlags.anim0 == 245)) {
+                    if ((p->charFlags.stateId == PAS__KNUCKLES__WALL_ATTACH) || (p->charFlags.stateId == PAS__KNUCKLES__WALL_CLIMB)
+                        || (p->charFlags.stateId == PAS__KNUCKLES__WALL_SPIN_DASH)
+                        || (p->charFlags.stateId == PAS__KNUCKLES__WALL_CLIMB_2)) {
                         Player_8012FE0(p);
-                        p->charFlags.anim0 = 24;
+                        p->charFlags.stateId = PAS__FALL;
 
                         Player_800DAF4(p);
                     }

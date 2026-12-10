@@ -157,7 +157,7 @@ NONMATCH("asm/non_matching/game/interactables/ferris_wheel__Task_FerrisWheel.inc
 
                     ball = &wheel->balls[wheel->unkC0[i]];
                     r0 = CLAMP_SIN_PERIOD(-(903 + ball->unk8));
-                    p->charFlags.anim0 = 140;
+                    p->charFlags.stateId = PAS__HANGING_2;
                     p->unk26 = r0 >> 2;
 
                     p->qWorldX = Q(wheel->worldX + ball->screenX1);

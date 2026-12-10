@@ -138,7 +138,7 @@ void Task_BlueRedButton(void)
                 }
 
                 p->qWorldY += Q_8_8(res);
-            } else if ((res & 0xC0000) && (p->charFlags.anim0 != 239)) {
+            } else if ((res & 0xC0000) && (p->charFlags.stateId != PAS__KNUCKLES__WALL_CLIMB)) {
                 p->qSpeedAirX = 0;
                 p->qSpeedGround = 0;
                 p->qWorldX += (s16)(res & 0xFF00);
