@@ -561,10 +561,10 @@ bool32 sub_802CE4C(ItemBox *itembox)
                 }
             } else if (p->charFlags.character == KNUCKLES) {
                 if (p->charFlags.someIndex != 1) {
-                    if ((gPlayers[p->charFlags.partnerIndex].charFlags.anim2 != 0x60)
-                        && (gPlayers[p->charFlags.partnerIndex].charFlags.anim2 != 0x1A6)
-                        && (gPlayers[p->charFlags.partnerIndex].charFlags.anim2 != 0x103)
-                        && (gPlayers[p->charFlags.partnerIndex].charFlags.anim2 != 0x2EC)) {
+                    if ((gPlayers[p->charFlags.partnerIndex].charFlags.anim != 0x60)
+                        && (gPlayers[p->charFlags.partnerIndex].charFlags.anim != 0x1A6)
+                        && (gPlayers[p->charFlags.partnerIndex].charFlags.anim != 0x103)
+                        && (gPlayers[p->charFlags.partnerIndex].charFlags.anim != 0x2EC)) {
                         continue;
                     }
                 }
@@ -589,10 +589,10 @@ bool32 sub_802CE4C(ItemBox *itembox)
                             SetPlayerCallback(p, Player_80069E4);
                         }
                         if (p->charFlags.character == KNUCKLES) {
-                            if ((gPlayers[p->charFlags.partnerIndex].charFlags.anim2 == ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, THROW))
-                                || (gPlayers[p->charFlags.partnerIndex].charFlags.anim2 == ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, THROW))
-                                || (gPlayers[p->charFlags.partnerIndex].charFlags.anim2 == ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, THROW))
-                                || (gPlayers[p->charFlags.partnerIndex].charFlags.anim2 == ANIM_GROUP__ID(SA3, CHARACTERS, AMY, THROW))) {
+                            if ((gPlayers[p->charFlags.partnerIndex].charFlags.anim == ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, THROW))
+                                || (gPlayers[p->charFlags.partnerIndex].charFlags.anim == ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, THROW))
+                                || (gPlayers[p->charFlags.partnerIndex].charFlags.anim == ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, THROW))
+                                || (gPlayers[p->charFlags.partnerIndex].charFlags.anim == ANIM_GROUP__ID(SA3, CHARACTERS, AMY, THROW))) {
                                 itembox->p = &gPlayers[p->charFlags.partnerIndex];
                             } else {
                                 itembox->p = p;
@@ -609,14 +609,14 @@ bool32 sub_802CE4C(ItemBox *itembox)
                             colliding = 1;
                             p->moveState |= 4;
                             SetPlayerCallback(p, Player_80069E4);
-                            if ((p->charFlags.character == KNUCKLES) && (gPlayers[p->charFlags.partnerIndex].charFlags.anim2 == 0x60)) {
+                            if ((p->charFlags.character == KNUCKLES) && (gPlayers[p->charFlags.partnerIndex].charFlags.anim == 0x60)) {
                                 itembox->p = &gPlayers[p->charFlags.partnerIndex];
                             } else {
                                 itembox->p = p;
                             }
                             return colliding;
                         } else {
-                            if (p->charFlags.anim2 == ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, KNUCKLEHEAD)) {
+                            if (p->charFlags.anim == ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, KNUCKLEHEAD)) {
                                 if (p->charFlags.someIndex == 1) {
                                     itembox->unk8 = 1;
                                     p->moveState |= MOVESTATE_4000;

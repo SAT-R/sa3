@@ -518,7 +518,7 @@ NONMATCH("asm/non_matching/game/enemies/euc__sub_805C890.inc", bool32 sub_805C89
                             if (p->moveState & MOVESTATE_IN_AIR) {
                                 sub_805CFE8(p, s, temp_r4, worldX, worldY, param1);
                                 sub_805CC5C(p, s, temp_r4, worldX, worldY, param1);
-                                p->charFlags.state1 = 0;
+                                p->charFlags.animPattern = 0;
                                 SetPlayerCallback(p, Player_800DB30);
                             } else {
                                 sub_805CB70(p, s, temp_r4, worldX, worldY, param1);

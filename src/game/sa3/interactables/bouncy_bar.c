@@ -83,7 +83,7 @@ static void Task_BouncyBarIdle(void)
                 if (((p->charFlags.someIndex == 1) || (p->charFlags.someIndex == 2) || (p->charFlags.someIndex == 4)) && !sub_802C0D4(p)) {
                     if (((p->callback != Player_8008A8C) && (p->callback != Player_800ED80))
                         && ((bar->activePlayer != p) || (bar->unk36 == 0))) {
-                        if (p->charFlags.state1 == 1) {
+                        if (p->charFlags.animPattern == 1) {
                             s->y += Q(16. / 256.);
                         }
 
@@ -113,7 +113,7 @@ static void Task_BouncyBarIdle(void)
                             gCurTask->main = Task_BouncyBarLaunch;
                         }
 
-                        if (p->charFlags.state1 == 1) {
+                        if (p->charFlags.animPattern == 1) {
                             s->y -= Q(16. / 256.);
                         }
                     }

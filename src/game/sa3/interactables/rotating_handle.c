@@ -143,7 +143,7 @@ void Task_RotatingHandleInit(void)
 
             p->qWorldX = Q(worldX);
             p->qWorldY = Q(worldY);
-            p->charFlags.state1 = 0;
+            p->charFlags.animPattern = 0;
 
             p->charFlags.someFlag1 = 1;
             sub_8016F28(p);
@@ -284,7 +284,7 @@ NONMATCH("asm/non_matching/game/interactables/rotating_handle__Task_80326D8.inc"
                 s->anim = ANIM_ROTATING_HANDLE;
                 s->variant = pattern;
                 s->prevVariant = -1;
-                p->charFlags.state1 = (u16)pattern;
+                p->charFlags.animPattern = (u16)pattern;
                 p->charFlags.someFlag1 = 1;
                 p->qWorldX = Q(worldX);
                 p->qWorldY = Q(worldY);

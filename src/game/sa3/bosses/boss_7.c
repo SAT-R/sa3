@@ -1385,7 +1385,7 @@ void Task_4C_A_8076618(void)
                                     partner->moveState |= (player->moveState & MOVESTATE_GRAVITY_SWITCHED);
                                     Player_8005528(partner);
                                 }
-                                if (player->charFlags.anim2 == 514 || player->charFlags.anim2 == 515) {
+                                if (player->charFlags.anim == 514 || player->charFlags.anim == 515) {
                                     player->unk148.arr_u8[0] = 0x80 - player->unk148.arr_u8[0];
                                     player->qSpeedAirX *= -1;
                                     Player_8005528(player);

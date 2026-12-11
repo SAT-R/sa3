@@ -113,7 +113,7 @@ void Task_PlatformPropelled(void)
 
                 if ((p->charFlags.stateId == PAS__SONIC__ATK_PIKO_PIKO) || (p->charFlags.stateId == PAS__CREAM__ATK_PIKO_PIKO)
                     || (p->charFlags.stateId == PAS__TAILS__ATK_PIKO_PIKO)
-                    || ((p->charFlags.stateId == PAS__TAILS__ATK_PIKO_PIKO_AIR) && p->charFlags.state1 == 1)
+                    || ((p->charFlags.stateId == PAS__TAILS__ATK_PIKO_PIKO_AIR) && p->charFlags.animPattern == 1)
                     || (p->charFlags.stateId == PAS__KNUCKLES__ATK_PIKO_PIKO) || (p->charFlags.stateId == PAS__AMY__ATK_PIKO_PIKO)
                     || (p->charFlags.stateId == PAS__AMY__BIG_HAMMER_ATTACK)) {
                     if (sub_8020874(s, I(platform->qWorldX), I(platform->qWorldY), 1, p, 1, 1)) {

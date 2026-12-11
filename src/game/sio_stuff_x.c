@@ -2458,8 +2458,8 @@ block_20:
     }
     gMultiSioSend.pat1.unk6 = (u16) var_r0_2;
     gMultiSioSend.pat3.unk8 = p->moveState;
-    gMultiSioSend.pat0.unk8[2] = (0xFFFFF800 & gMultiSioSend.pat0.unk8[2]) | (0x7FF & p->charFlags.anim2);
-    gMultiSioSend.pat4.unkD = (7 & gMultiSioSend.pat4.unkD) | (p->charFlags.state1 * 8);
+    gMultiSioSend.pat0.unk8[2] = (0xFFFFF800 & gMultiSioSend.pat0.unk8[2]) | (0x7FF & p->charFlags.anim);
+    gMultiSioSend.pat4.unkD = (7 & gMultiSioSend.pat4.unkD) | (p->charFlags.animPattern * 8);
     if (CURRENT_GAME_MODE != GAME_MODE_MP_SINGLE_PACK) {
         if ((CURRENT_GAME_MODE == GAME_MODE_MP_STORY_COOP) && (gStageData.act == ACT_BONUS_CAPSULE)) {
             var_r0_3 = gStageData.unk8C;
@@ -2667,8 +2667,8 @@ void sub_8026720(void) {
     gMultiSioSend.pat1.unk4 = (u16) ((s32) temp_r5->qWorldX >> 8);
     gMultiSioSend.pat1.unk6 = (u16) ((s32) temp_r5->qWorldY >> 8);
     gMultiSioSend.pat3.unk8 = temp_r5->moveState;
-    gMultiSioSend.pat0.unk8[2] = (0xFFFFF800 & gMultiSioSend.pat0.unk8[2]) | (0x7FF & temp_r5->charFlags.anim2);
-    gMultiSioSend.pat4.unkD = (7 & gMultiSioSend.pat4.unkD) | (temp_r5->charFlags.state1 * 8);
+    gMultiSioSend.pat0.unk8[2] = (0xFFFFF800 & gMultiSioSend.pat0.unk8[2]) | (0x7FF & temp_r5->charFlags.anim);
+    gMultiSioSend.pat4.unkD = (7 & gMultiSioSend.pat4.unkD) | (temp_r5->charFlags.animPattern * 8);
     gMultiSioSend.unkE = (u16) ((0xFFFFFC00 & gMultiSioSend.unkE) | (0x3FF & gStageData.rings));
     gMultiSioSend.pat0.unkF &= -0x7D;
     gMultiSioSend.pat4.unk10 = gStageData.unkB9;
@@ -2761,8 +2761,8 @@ u16 sub_80268B8(u16 arg0) {
         temp_r4->qWorldX = temp_r7->pat1.unk4 << 8;
         temp_r4->qWorldY = temp_r7->pat1.unk6 << 8;
         temp_r4->charFlags.stateId = PAS__RESET;
-        temp_r4->charFlags.anim2 = (u16) ((u32) (temp_r7->pat0.unk8[2] << 0x15) >> 0x15);
-        temp_r4->charFlags.state1 = (u16) ((u8) temp_r7->pat4.unkD >> 3);
+        temp_r4->charFlags.anim = (u16) ((u32) (temp_r7->pat0.unk8[2] << 0x15) >> 0x15);
+        temp_r4->charFlags.animPattern = (u16) ((u8) temp_r7->pat4.unkD >> 3);
         temp_r4->unk26 = temp_r7->pat4.unk11;
         temp_r4->qSpeedGround = temp_r7->pat4.unk10 << 8;
         temp_r4->moveState = temp_r7->pat3.unk8;

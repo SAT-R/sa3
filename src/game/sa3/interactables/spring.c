@@ -94,7 +94,7 @@ void Task_SpringMain(void)
         sb = 0;
 
         state = p->charFlags.stateId;
-        if ((state == 168) || (state == 184) || (state == 204) || ((state == 213) && (p->charFlags.state1 == 1)) || (state == 230)
+        if ((state == 168) || (state == 184) || (state == 204) || ((state == 213) && (p->charFlags.animPattern == 1)) || (state == 230)
             || (state == 254) || (state == 255) || (state == 258) || (state == 259) || (state == 260) || (state == 256)) {
 
             if (sub_8020700(s, worldX, worldY, 0, p, 1)) {

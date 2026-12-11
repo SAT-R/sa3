@@ -2035,13 +2035,13 @@ void Player_80064D4(Player *p)
             p->callback = sub_800EE64;
         }
 
-        if ((p->charFlags.state1 == 0) && (p->qSpeedAirY >= 0)) {
-            p->charFlags.state1 = 1;
-        } else if (p->charFlags.state1 == 1) {
+        if ((p->charFlags.animPattern == 0) && (p->qSpeedAirY >= 0)) {
+            p->charFlags.animPattern = 1;
+        } else if (p->charFlags.animPattern == 1) {
             temp_r2 = p->spriteInfoBody;
             if (temp_r2->s.frameFlags & 0x4000) {
                 temp_r2->s.frameFlags &= ~0x4000;
-                p->charFlags.state1 = 2;
+                p->charFlags.animPattern = 2;
             }
         }
         sub_800EF18(p);
@@ -2365,13 +2365,13 @@ void Player_8006C70(Player *p)
     u32 temp_r1;
 
     if (!sub_8014BC4(p)) {
-        if ((p->charFlags.state1 == 0) && ((s32)p->qSpeedAirY >= 0)) {
+        if ((p->charFlags.animPattern == 0) && ((s32)p->qSpeedAirY >= 0)) {
             var_r0 = 1;
-            p->charFlags.state1 = 1;
-        } else if (p->charFlags.state1 == 1) {
+            p->charFlags.animPattern = 1;
+        } else if (p->charFlags.animPattern == 1) {
             if (0x4000 & p->spriteInfoBody->s.frameFlags) {
                 p->spriteInfoBody->s.frameFlags &= ~0x4000;
-                p->charFlags.state1 = 2;
+                p->charFlags.animPattern = 2;
             }
         }
         sub_8014940(p);
@@ -2468,12 +2468,12 @@ void Player_8006DB8(Player *p)
 void Player_8006E70(Player *p)
 {
     if (!sub_8014BC4(p)) {
-        if ((p->charFlags.state1 == 0) && ((s32)p->qSpeedAirY >= 0)) {
-            p->charFlags.state1 = 1;
-        } else if (p->charFlags.state1 == 1) {
+        if ((p->charFlags.animPattern == 0) && ((s32)p->qSpeedAirY >= 0)) {
+            p->charFlags.animPattern = 1;
+        } else if (p->charFlags.animPattern == 1) {
             if (0x4000 & p->spriteInfoBody->s.frameFlags) {
                 p->spriteInfoBody->s.frameFlags &= ~0x4000;
-                p->charFlags.state1 = 2;
+                p->charFlags.animPattern = 2;
             }
         }
         sub_8014940(p);
@@ -2589,7 +2589,7 @@ void Player_8007044(Player *p)
     }
 
     p->charFlags.unk2C_04 = 1;
-    p->charFlags.state1 = 0;
+    p->charFlags.animPattern = 0;
     playerSprite = p->spriteInfoBody;
     playerSprite->s.frameFlags &= ~0x4000;
 
@@ -2624,7 +2624,7 @@ void Player_8007110(Player *p)
     temp_r2->s.frameFlags &= ~0x4000;
     sub_8016F28(p);
     p->charFlags.stateId = PAS__AIR_DASH_2;
-    p->charFlags.state1 = 0;
+    p->charFlags.animPattern = 0;
     p->callback = sub_800DFA0;
     sub_800DFA0(p);
 }
@@ -2752,11 +2752,11 @@ void Player_8007368(Player *p)
 void Player_8007430(Player *p)
 {
     if (!sub_8014BC4(p)) {
-        if ((p->charFlags.state1 == 0) && (p->spriteInfoBody->s.frameFlags & 0x4000)) {
-            p->charFlags.state1 = 1;
-        } else if ((p->charFlags.state1 == 1) && ((s32)p->qSpeedAirY >= 0)) {
+        if ((p->charFlags.animPattern == 0) && (p->spriteInfoBody->s.frameFlags & 0x4000)) {
+            p->charFlags.animPattern = 1;
+        } else if ((p->charFlags.animPattern == 1) && ((s32)p->qSpeedAirY >= 0)) {
             p->spriteInfoBody->s.frameFlags &= ~0x4000;
-            p->charFlags.state1 = 2;
+            p->charFlags.animPattern = 2;
         }
         sub_8014940(p);
 
@@ -2816,8 +2816,8 @@ void Player_80074B8(Player *p)
 void Player_8007560(Player *p)
 {
     if (p->spriteInfoBody->s.frameFlags & 0x4000) {
-        if (p->charFlags.state1 == 0) {
-            p->charFlags.state1 = 1;
+        if (p->charFlags.animPattern == 0) {
+            p->charFlags.animPattern = 1;
             if (p->moveState & MOVESTATE_FACING_LEFT) {
                 if (p->qSpeedAirX > -Q(3)) {
                     p->qSpeedAirX -= Q(3);
@@ -2836,7 +2836,7 @@ void Player_8007560(Player *p)
         }
     }
 
-    if (p->charFlags.state1 != 0) {
+    if (p->charFlags.animPattern != 0) {
         sub_801350C(p);
         sub_8014940(p);
         if (!sub_8015064(p)) {
@@ -3347,7 +3347,7 @@ void Player_8008080(Player *p)
     void (*var_r0_3)(Player *);
 
     s = &p->spriteInfoBody->s;
-    charAnim = p->charFlags.anim2 - gPlayerCharacterIdleAnims[p->charFlags.character];
+    charAnim = p->charFlags.anim - gPlayerCharacterIdleAnims[p->charFlags.character];
     if (sub_8016D88(p)) {
         p->moveState &= ~MOVESTATE_TAG_ACTION_CHARGED;
         p->qCamOffsetY = 0;
@@ -3374,13 +3374,13 @@ void Player_8008080(Player *p)
     }
 
     if ((DPAD_ANY & p->keyInput) == 0) {
-        u16 state1 = p->charFlags.state1;
+        u16 state1 = p->charFlags.animPattern;
         if (((charAnim == 2) && (state1 == 0))) {
-            p->charFlags.state1 = 1;
+            p->charFlags.animPattern = 1;
             temp_r2 = p->spriteInfoBody;
             temp_r2->s.frameFlags &= ~0x4000;
-        } else if ((charAnim == 5) && (p->charFlags.state1 == 0)) {
-            p->charFlags.state1 = 1;
+        } else if ((charAnim == 5) && (p->charFlags.animPattern == 0)) {
+            p->charFlags.animPattern = 1;
             temp_r2 = p->spriteInfoBody;
             temp_r2->s.frameFlags &= ~0x4000;
         }
@@ -3392,7 +3392,7 @@ void Player_8008080(Player *p)
         }
         p->qCamOffsetY = 0;
     }
-    if (((charAnim == 2) || (charAnim == 5)) && (p->charFlags.state1 == 0)) {
+    if (((charAnim == 2) || (charAnim == 5)) && (p->charFlags.animPattern == 0)) {
         if (p->idleAndCamCounter > 0) {
             p->idleAndCamCounter = p->idleAndCamCounter - 1;
         } else if (p->moveState & MOVESTATE_GRAVITY_SWITCHED) {
@@ -3405,7 +3405,7 @@ void Player_8008080(Player *p)
             }
         }
     } else if ((charAnim == 2) || (charAnim == 5)) {
-        if (p->charFlags.state1 == 1) {
+        if (p->charFlags.animPattern == 1) {
             if (p->moveState & MOVESTATE_GRAVITY_SWITCHED) {
                 if (p->qCamOffsetY < 0) {
                     p->qCamOffsetY += 0x20;
@@ -3420,7 +3420,7 @@ void Player_8008080(Player *p)
         }
     }
 block_40:
-    if ((p->charFlags.state1 == 1) && (s->frameFlags & 0x4000)) {
+    if ((p->charFlags.animPattern == 1) && (s->frameFlags & 0x4000)) {
         if (charAnim == 2) {
             p->callback = Player_8005380;
         } else {
@@ -3502,7 +3502,7 @@ void Player_8008354(Player *p)
     void (*var_r0_3)(Player *);
 
     s = &p->spriteInfoBody->s;
-    charAnim = p->charFlags.anim2 - gPlayerCharacterIdleAnims[p->charFlags.character];
+    charAnim = p->charFlags.anim - gPlayerCharacterIdleAnims[p->charFlags.character];
 
     if (p->moveState & MOVESTATE_TAG_ACTION_CHARGED) {
         if (sub_8014BC4(p) == 0) {
@@ -3524,13 +3524,13 @@ void Player_8008354(Player *p)
     }
 
     if ((DPAD_ANY & p->keyInput) == 0) {
-        u16 state1 = p->charFlags.state1;
+        u16 state1 = p->charFlags.animPattern;
         if (((charAnim == 1) && (state1 == 0))) {
-            p->charFlags.state1 = 1;
+            p->charFlags.animPattern = 1;
             temp_r2 = p->spriteInfoBody;
             temp_r2->s.frameFlags &= ~0x4000;
-        } else if ((charAnim == 4) && (p->charFlags.state1 == 0)) {
-            p->charFlags.state1 = 1;
+        } else if ((charAnim == 4) && (p->charFlags.animPattern == 0)) {
+            p->charFlags.animPattern = 1;
             temp_r2 = p->spriteInfoBody;
             temp_r2->s.frameFlags &= ~0x4000;
         }
@@ -3542,7 +3542,7 @@ void Player_8008354(Player *p)
         }
         p->qCamOffsetY = 0;
     }
-    if (((charAnim == 1) || (charAnim == 4)) && (p->charFlags.state1 == 0)) {
+    if (((charAnim == 1) || (charAnim == 4)) && (p->charFlags.animPattern == 0)) {
         if (p->idleAndCamCounter > 0) {
             p->idleAndCamCounter = p->idleAndCamCounter - 1;
         } else if (p->moveState & MOVESTATE_GRAVITY_SWITCHED) {
@@ -3555,7 +3555,7 @@ void Player_8008354(Player *p)
             }
         }
     } else if ((charAnim == 1) || (charAnim == 4)) {
-        if (p->charFlags.state1 == 1) {
+        if (p->charFlags.animPattern == 1) {
             if (p->moveState & MOVESTATE_GRAVITY_SWITCHED) {
                 if (p->qCamOffsetY > 0) {
                     p->qCamOffsetY -= 4;
@@ -3570,7 +3570,7 @@ void Player_8008354(Player *p)
         }
     }
 block_40:
-    if ((p->charFlags.state1 == 1) && (s->frameFlags & 0x4000)) {
+    if ((p->charFlags.animPattern == 1) && (s->frameFlags & 0x4000)) {
         if (charAnim == 1) {
             p->callback = Player_8005380;
         } else {
@@ -3750,7 +3750,7 @@ NONMATCH("asm/non_matching/game/stage/player__Player_80087CC.inc", void Player_8
     s16 qVelocity;
 
     temp_r8 = &p->spriteInfoBody->s;
-    temp_r7 = p->charFlags.anim2 - gPlayerCharacterIdleAnims[p->charFlags.character];
+    temp_r7 = p->charFlags.anim - gPlayerCharacterIdleAnims[p->charFlags.character];
     if (!(DPAD_DOWN & p->keyInput)) {
         s16 velocityLutIndex;
         p->moveState &= ~0x10;
@@ -3785,13 +3785,13 @@ NONMATCH("asm/non_matching/game/stage/player__Player_80087CC.inc", void Player_8
             qVelocity = Q(8);
         }
 
-        p->charFlags.state1 = 1;
+        p->charFlags.animPattern = 1;
         p->charFlags.someFlag1 = 1;
         Player_PlaySong(p, SE_SPIN_ATTACK);
     }
     p->Spindash_Velocity = qVelocity;
-    if ((temp_r7 == 10) && (p->charFlags.state1 == 1) && (temp_r8->frameFlags & 0x4000)) {
-        p->charFlags.state1 = 0;
+    if ((temp_r7 == 10) && (p->charFlags.animPattern == 1) && (temp_r8->frameFlags & 0x4000)) {
+        p->charFlags.animPattern = 0;
     }
     sub_8015144(p);
     if (!sub_8015064(p)) {
@@ -4707,7 +4707,7 @@ void sub_8009D74(Player *p)
     temp_r2_2 = p->spriteInfoBody;
     temp_r2_2->s.frameFlags &= ~0x4000;
     p->charFlags.unk2C_04 = 1;
-    p->charFlags.state1 = 0;
+    p->charFlags.animPattern = 0;
     p->charFlags.unk2D_0 = 0;
 }
 
@@ -4753,7 +4753,7 @@ void Player_8009E8C(Player *p)
         sub_800E198(p);
     } else {
         p->charFlags.stateId = PAS__JUMP;
-        p->charFlags.state1 = 0;
+        p->charFlags.animPattern = 0;
         p->callback = Player_8006C70;
         Player_8006C70(p);
     }
@@ -4936,12 +4936,12 @@ void sub_800A2B8(Player *p)
 
         if (!(p->moveState & MOVESTATE_2)) {
             p->charFlags.stateId = PAS__CORKSCREW_RUN_3;
-            p->charFlags.anim2 = gPlayerCharacterIdleAnims[p->charFlags.character] + 0x81;
+            p->charFlags.anim = gPlayerCharacterIdleAnims[p->charFlags.character] + 0x81;
             var_r5 = ((unsigned)((theta & 0x3FF) * 11) >> 10);
             if (var_r7 == 0) {
-                p->charFlags.state1 = 00 + var_r5;
+                p->charFlags.animPattern = 00 + var_r5;
             } else {
-                p->charFlags.state1 = 10 - var_r5;
+                p->charFlags.animPattern = 10 - var_r5;
             }
         } else {
             p->charFlags.stateId = PAS__SPIN_NEUTRAL;
@@ -5005,7 +5005,7 @@ void Player_800A4C8(Player *p)
     p->moveState = (p->moveState & 0xFDFFFFF1) | 0x20000000;
     sub_8016F28(p);
     p->charFlags.stateId = PAS__UNKNOWN_137;
-    p->charFlags.state1 = 0;
+    p->charFlags.animPattern = 0;
     p->spriteInfoBody->s.frameFlags &= ~0x4000;
     p->unk26 = 0;
     p->qSpeedGround = 0;
@@ -5032,7 +5032,7 @@ void sub_800A540(Player *p)
         p->qWorldY -= Q(20);
         p->moveState = MOVESTATE_IN_AIR | (~(0x20000020) & p->moveState);
         p->sprColliding = NULL;
-        p->charFlags.state1 = 1;
+        p->charFlags.animPattern = 1;
         p->callback = Player_800DAF4;
     }
 }
@@ -5118,7 +5118,7 @@ void Player_800A724(Player *p)
     u8 tempUnk26;
 
     p->unk26 += 8;
-    p->charFlags.state1 = p->unk26 / 26U;
+    p->charFlags.animPattern = p->unk26 / 26U;
     tempUnk26 = p->unk26;
     p->unk26 = 0;
     sub_8016D30(p);
@@ -5179,7 +5179,7 @@ void Player_800A860(Player *p)
     u8 tempUnk26;
 
     p->unk26 += 8;
-    p->charFlags.state1 = 9 - (p->unk26 / 26U);
+    p->charFlags.animPattern = 9 - (p->unk26 / 26U);
     tempUnk26 = p->unk26;
     p->unk26 = 0;
     sub_8016D30(p);
@@ -5251,7 +5251,7 @@ void Player_800A98C(Player *p)
     p->unk26 += 8;
     p->idleAndCamCounter += 8;
 
-    p->charFlags.state1 = (0x80 & p->unk26) ? (((p->unk26 - 128) / 26) + 5) : (((p->unk26 + 000) / 26) + 0);
+    p->charFlags.animPattern = (0x80 & p->unk26) ? (((p->unk26 - 128) / 26) + 5) : (((p->unk26 + 000) / 26) + 0);
 
     tempUnk26 = p->unk26;
     p->unk26 = 0;
@@ -5363,7 +5363,7 @@ void Player_UseSpecialSpringWithKey(Player *p)
     p->qSpeedAirY = -Q(5);
     sub_8016F28(p);
     p->charFlags.stateId = PAS__JUMP;
-    p->charFlags.state1 = 0;
+    p->charFlags.animPattern = 0;
     temp_r2 = p->spriteInfoBody;
     temp_r2->s.frameFlags &= ~0x4000;
     p->idleAndCamCounter = 0;
@@ -6161,7 +6161,7 @@ void Player_800BC38(Player *p)
     p->moveState = (p->moveState & 0xE5FFFFF5) | 4;
     temp_r2 = p + 0x2C;
     p->charFlags.unk2C_04 = 1;
-    p->charFlags.state1 = 0;
+    p->charFlags.animPattern = 0;
     p->charFlags.unk2D_0 = 0;
     if (p->moveState & MOVESTATE_GRAVITY_SWITCHED) {
         s32 qSpeedAirY = p->qSpeedAirY;
@@ -6728,13 +6728,13 @@ void sub_800C7B8(Player *p)
     u32 temp_r1;
 
     if (!sub_8014BC4(p)) {
-        if ((p->charFlags.state1 == 0) && (p->qSpeedAirY >= 0)) {
-            p->charFlags.state1 = 1;
-        } else if (p->charFlags.state1 == 1) {
+        if ((p->charFlags.animPattern == 0) && (p->qSpeedAirY >= 0)) {
+            p->charFlags.animPattern = 1;
+        } else if (p->charFlags.animPattern == 1) {
             spriteSprite = p->spriteInfoBody;
             if (0x4000 & spriteSprite->s.frameFlags) {
                 spriteSprite->s.frameFlags &= ~0x4000;
-                p->charFlags.state1 = 2;
+                p->charFlags.animPattern = 2;
             }
         }
 
@@ -6882,8 +6882,8 @@ void sub_800C9C4(Player *p)
         }
     }
     {
-        if ((partner->charFlags.anim2 != 0x151) && (partner->charFlags.anim2 != 0x15F) && (partner->charFlags.anim2 != 0x19D)
-            && (partner->charFlags.anim2 != 0x160)) {
+        if ((partner->charFlags.anim != 0x151) && (partner->charFlags.anim != 0x15F) && (partner->charFlags.anim != 0x19D)
+            && (partner->charFlags.anim != 0x160)) {
         block_25:
             p->qSpeedAirX = 0;
             partner->moveState &= ~MOVESTATE_2000000;
@@ -6957,7 +6957,7 @@ void sub_800CBE8(Player *p)
 
         p->moveState |= MOVESTATE_IN_AIR;
         p->callback = Player_800E808;
-        p->charFlags.state1 += 1;
+        p->charFlags.animPattern += 1;
         Player_PlaySong(p, SE_JUMP);
     }
     sub_8014E70(p);
@@ -7143,7 +7143,7 @@ void sub_800CF60(Player *p)
             var_r2 = 2;
         }
     } else {
-        if (partner->charFlags.anim2 == 0x203) {
+        if (partner->charFlags.anim == 0x203) {
             var_r2 = 1;
         } else {
             var_r2 = 2;
@@ -7155,22 +7155,22 @@ void sub_800CF60(Player *p)
         switch (p->charFlags.character) {
             case SONIC:
                 p->charFlags.stateId = PAS__SONIC__GLIDE_TURN;
-                p->charFlags.anim2 = ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, GLIDE_TURN);
+                p->charFlags.anim = ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, GLIDE_TURN);
                 break;
             case CREAM:
                 p->charFlags.stateId = PAS__CREAM__GLIDE_TURN;
-                p->charFlags.anim2 = ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, GLIDE_TURN);
+                p->charFlags.anim = ANIM_GROUP__ID(SA3, CHARACTERS, CREAM, GLIDE_TURN);
                 break;
             case TAILS:
                 p->charFlags.stateId = PAS__TAILS__GLIDE_TURN;
-                p->charFlags.anim2 = ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, GLIDE_TURN);
+                p->charFlags.anim = ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, GLIDE_TURN);
                 break;
             case AMY:
                 p->charFlags.stateId = PAS__AMY__GLIDE_TURN;
-                p->charFlags.anim2 = ANIM_GROUP__ID(SA3, CHARACTERS, AMY, GLIDE_TURN);
+                p->charFlags.anim = ANIM_GROUP__ID(SA3, CHARACTERS, AMY, GLIDE_TURN);
                 break;
         }
-        p->charFlags.state1 = partner->charFlags.state1;
+        p->charFlags.animPattern = partner->charFlags.animPattern;
     } else if (var_r0_5 == 2) {
         switch (p->charFlags.character) {
             case SONIC:
@@ -7198,7 +7198,7 @@ void sub_800CF60(Player *p)
             goto block_44;
         }
     } else {
-        temp_r1 = partner->charFlags.anim2;
+        temp_r1 = partner->charFlags.anim;
         if (((u32)(u16)(temp_r1 - 514) > 1U) && (temp_r1 != 0x1F4)) {
             var_r5 = 1;
         }
@@ -7325,8 +7325,8 @@ void sub_800D32C(Player *p)
 
     var_r3 = 0;
     if (p->spriteInfoBody->s.frameFlags & 0x4000) {
-        if (p->charFlags.state1 == 0) {
-            p->charFlags.state1 = 1;
+        if (p->charFlags.animPattern == 0) {
+            p->charFlags.animPattern = 1;
             if (p->moveState & MOVESTATE_GRAVITY_SWITCHED) {
                 p->qWorldY += Q(1);
             } else {
@@ -7466,8 +7466,8 @@ void sub_800D5F4(Player *p)
 
     var_r3 = 0;
     if (p->spriteInfoBody->s.frameFlags & 0x4000) {
-        if (p->charFlags.state1 == 0) {
-            p->charFlags.state1 = 1;
+        if (p->charFlags.animPattern == 0) {
+            p->charFlags.animPattern = 1;
             if (p->moveState & MOVESTATE_GRAVITY_SWITCHED) {
                 p->qWorldY += Q(1);
             } else {
@@ -8408,13 +8408,13 @@ void Player_800E7BC(Player *p)
 void Player_800E808(Player *p)
 {
     if ((s32)p->qSpeedAirY >= 0) {
-        if (p->charFlags.state1 == 1) {
-            p->charFlags.state1++;
+        if (p->charFlags.animPattern == 1) {
+            p->charFlags.animPattern++;
         }
     }
     if (p->spriteInfoBody->s.frameFlags & 0x4000) {
-        if (p->charFlags.state1 == 2) {
-            p->charFlags.state1++;
+        if (p->charFlags.animPattern == 2) {
+            p->charFlags.animPattern++;
             p->callback = sub_800DF10;
         }
     }
@@ -8433,10 +8433,10 @@ void Player_800E808(Player *p)
 void sub_800E880(Player *p)
 {
     if (p->spriteInfoBody->s.frameFlags & 0x4000) {
-        if (p->charFlags.state1 == 1) {
+        if (p->charFlags.animPattern == 1) {
             p->callback = Player_8005380;
         } else {
-            p->charFlags.state1++;
+            p->charFlags.animPattern++;
         }
     }
     sub_8015144(p);
@@ -8728,12 +8728,12 @@ void sub_800EE64(Player *p)
     PlayerSpriteInfo *temp_r2;
 
     if (!sub_8017058(p) && !sub_8014BC4(p)) {
-        if ((p->charFlags.state1 == 0) && (p->qSpeedAirY >= 0)) {
-            p->charFlags.state1 = 1;
-        } else if (p->charFlags.state1 == 1) {
+        if ((p->charFlags.animPattern == 0) && (p->qSpeedAirY >= 0)) {
+            p->charFlags.animPattern = 1;
+        } else if (p->charFlags.animPattern == 1) {
             if (0x4000 & p->spriteInfoBody->s.frameFlags) {
                 p->spriteInfoBody->s.frameFlags &= ~0x4000;
-                p->charFlags.state1 = 2;
+                p->charFlags.animPattern = 2;
             }
         }
         sub_800EF18(p);
@@ -8972,7 +8972,7 @@ void sub_800F2B0(Player *p)
 
         BoostEngage_inline(p);
 
-        if (p->charFlags.state1 == 0) {
+        if (p->charFlags.animPattern == 0) {
             p->charFlags.stateId = PAS__SUPER_SONIC__MOVE_3;
         } else {
             p->charFlags.stateId = PAS__RESET;
@@ -9907,7 +9907,7 @@ void sub_8010430(Player *p)
     s = &temp_r5->d.s;
     var_r8 = 0;
     if ((CURRENT_GAME_MODE == GAME_MODE_MP_STORY_COOP) && (gStageData.playerIndex == PLAYER_1)) {
-        switch (p->charFlags.state1) {
+        switch (p->charFlags.animPattern) {
             case 0:
                 s->anim = ANIM_EGGMAN_SIDE;
                 s->variant = 0;
@@ -10493,7 +10493,7 @@ void sub_8010F38(Player *p)
         Player_BoostModeEngage(p);
     }
 
-    if (p->charFlags.state1 == 0) {
+    if (p->charFlags.animPattern == 0) {
         p->charFlags.stateId = PAS__SUPER_SONIC__MOVE_3;
     } else {
         p->charFlags.stateId = PAS__RESET;
@@ -12449,7 +12449,7 @@ void sub_801300C(s16 playerId)
 
     s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     s->frameFlags |= playerId | SPRITE_FLAG(ROT_SCALE_ENABLE, 1);
-    s->anim = p->charFlags.anim2;
+    s->anim = p->charFlags.anim;
     s->x = I(p->qWorldX);
     s->y = I(p->qWorldY);
 
@@ -12462,7 +12462,7 @@ void sub_801300C(s16 playerId)
     s->oamFlags = SPRITE_OAM_ORDER(priority);
     s->qAnimDelay = 0;
     s->prevAnim = 0xFFFF;
-    s->variant = p->charFlags.state1;
+    s->variant = p->charFlags.animPattern;
     s->prevVariant = -1;
     s->animSpeed = 0x10;
     s->palId = playerId;
@@ -12555,47 +12555,47 @@ void sub_801320C(Player *p, PlayerSpriteInfo *spriteInfoBody)
             AnimId anim = gUnknown_080CE7E2[p->charFlags.stateId][0];
             s16 pattern = gUnknown_080CE7E2[p->charFlags.stateId][1];
             if (pattern != -1) {
-                p->charFlags.anim2 = anim;
-                p->charFlags.state1 = pattern;
+                p->charFlags.anim = anim;
+                p->charFlags.animPattern = pattern;
             }
             s->animSpeed = 0x10;
         }
 
         switch (p->charFlags.stateId) {
             case 8:
-                p->charFlags.anim2 = gPlayerCharacterIdleAnims[p->charFlags.character] + 8;
-                p->charFlags.state1 = p->charFlags.state0_subCount;
+                p->charFlags.anim = gPlayerCharacterIdleAnims[p->charFlags.character] + 8;
+                p->charFlags.animPattern = p->charFlags.state0_subCount;
                 sub_8014230(p, s);
                 break;
             case 250:
-                p->charFlags.anim2 = ANIM_GROUP__ID(SA3, CHARACTERS, AMY, RUN_2);
-                p->charFlags.state1 = MIN(4, p->charFlags.state0_subCount);
+                p->charFlags.anim = ANIM_GROUP__ID(SA3, CHARACTERS, AMY, RUN_2);
+                p->charFlags.animPattern = MIN(4, p->charFlags.state0_subCount);
                 sub_8014230(p, s);
                 break;
             case 9:
-                p->charFlags.anim2 = gPlayerCharacterIdleAnims[p->charFlags.character] + 9;
-                p->charFlags.state1 = MIN(3, p->charFlags.state0_subCount);
+                p->charFlags.anim = gPlayerCharacterIdleAnims[p->charFlags.character] + 9;
+                p->charFlags.animPattern = MIN(3, p->charFlags.state0_subCount);
                 sub_8014230(p, s);
                 break;
             default:
                 if ((p->charFlags.stateId < PAS_SHARED_COUNT) && (p->charFlags.stateId != PAS__RESET)) {
-                    p->charFlags.anim2 = gUnknown_080CE7E2[p->charFlags.stateId][0] + gPlayerCharacterIdleAnims[p->charFlags.character];
+                    p->charFlags.anim = gUnknown_080CE7E2[p->charFlags.stateId][0] + gPlayerCharacterIdleAnims[p->charFlags.character];
                 }
                 break;
         }
     }
     if (p->charFlags.someIndex == 3) {
-        if ((p->charFlags.anim2 == gPlayerCharacterIdleAnims[p->charFlags.character] + 8)
-            || (p->charFlags.anim2 == gPlayerCharacterIdleAnims[p->charFlags.character] + 9)) {
+        if ((p->charFlags.anim == gPlayerCharacterIdleAnims[p->charFlags.character] + 8)
+            || (p->charFlags.anim == gPlayerCharacterIdleAnims[p->charFlags.character] + 9)) {
             sub_8014230(p, s);
         } else {
             s->animSpeed = 0x10;
         }
     }
-    if ((p->charFlags.someFlag1) || (s->anim != p->charFlags.anim2) || (s->variant != p->charFlags.state1)) {
+    if ((p->charFlags.someFlag1) || (s->anim != p->charFlags.anim) || (s->variant != p->charFlags.animPattern)) {
         p->charFlags.someFlag1 = 0;
-        s->anim = p->charFlags.anim2;
-        s->variant = (u8)p->charFlags.state1;
+        s->anim = p->charFlags.anim;
+        s->variant = (u8)p->charFlags.animPattern;
         s->prevVariant = -1;
         s->hitboxes[0].index = -1;
         s->hitboxes[1].index = -1;
@@ -12608,17 +12608,17 @@ void sub_801320C(Player *p, PlayerSpriteInfo *spriteInfoBody)
     if (partner->charFlags.someIndex != 5) {
         if (((s->anim == gPlayerCharacterIdleAnims[p->charFlags.character] + CHAR_ANIM(SA3, HANGING))
              || (s->anim == gPlayerCharacterIdleAnims[p->charFlags.character] + CHAR_ANIM(SA3, HANGING_TURN)))
-            && (((partner->charFlags.anim2 == ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, FLY)))
-                || (partner->charFlags.anim2 == ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, FLY_TURN))
-                || (partner->charFlags.anim2 == ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, FLY_EXHAUSTED)))) {
+            && (((partner->charFlags.anim == ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, FLY)))
+                || (partner->charFlags.anim == ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, FLY_TURN))
+                || (partner->charFlags.anim == ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, FLY_EXHAUSTED)))) {
             var_r7 = 1;
         }
         if ((s->anim == (gPlayerCharacterIdleAnims[p->charFlags.character] + CHAR_ANIM(SA3, GLIDE)))
-            && (partner->charFlags.anim2 == ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, GLIDE))) {
+            && (partner->charFlags.anim == ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, GLIDE))) {
             var_r7 = 1;
         }
         if ((s->anim == (gPlayerCharacterIdleAnims[p->charFlags.character] + CHAR_ANIM(SA3, GLIDE_TURN)))
-            && (partner->charFlags.anim2 == ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, GLIDE_TURN))) {
+            && (partner->charFlags.anim == ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, GLIDE_TURN))) {
             var_r7 = 2;
         }
 
@@ -12631,8 +12631,8 @@ void sub_801320C(Player *p, PlayerSpriteInfo *spriteInfoBody)
             p->qWorldY = partner->qWorldY;
             p->moveState |= (p->moveState & ~MOVESTATE_FACING_LEFT) | (partner->moveState & MOVESTATE_FACING_LEFT);
             if (var_r7 == 2) {
-                p->charFlags.state1 = partner->charFlags.state1;
-                s->variant = (u8)partner->charFlags.state1;
+                p->charFlags.animPattern = partner->charFlags.animPattern;
+                s->variant = (u8)partner->charFlags.animPattern;
             }
             if (var_r7 == 3) {
                 if (partner->moveState & MOVESTATE_FACING_LEFT) {
@@ -12658,12 +12658,12 @@ void sub_801350C(Player *p)
 
     s = &p->spriteInfoBody->s;
     temp_r2 = p->charFlags.stateId;
-    anim2 = p->charFlags.anim2;
-    temp_r7 = p->charFlags.state1;
+    anim2 = p->charFlags.anim;
+    temp_r7 = p->charFlags.animPattern;
     anim2 -= gPlayerCharacterIdleAnims[p->charFlags.character];
     if (p->charFlags.stateId == 19 || p->charFlags.stateId == 20) {
         if ((temp_r7 == 0) && (s->frameFlags & 0x4000) && (anim2 == 19 || anim2 == 20)) {
-            p->charFlags.state1 = 1;
+            p->charFlags.animPattern = 1;
             p->moveState |= 2;
             Player_8012FF0(p);
             return;
@@ -12684,7 +12684,7 @@ void sub_801350C(Player *p)
                     = SA2_LABEL(sub_801E6D4)(I(p->qWorldY) + p->spriteOffsetY, I(p->qWorldX), p->layer, +8, NULL, SA2_LABEL(sub_801EE64));
             }
             if (var_r0 <= 32) {
-                p->charFlags.state1 = 2;
+                p->charFlags.animPattern = 2;
                 return;
             }
         }
@@ -12695,17 +12695,17 @@ void sub_801350C(Player *p)
             temp_r2_2 = SA2_LABEL(sub_801E6D4)(I(p->qWorldY) + p->spriteOffsetY, I(p->qWorldX), p->layer, +8, NULL, SA2_LABEL(sub_801EE64));
         }
         if ((anim2 == 0x15) && (temp_r7 == 0)) {
-            p->charFlags.state1 = 1;
+            p->charFlags.animPattern = 1;
             return;
         }
-        if ((p->charFlags.state1 == 1) && (anim2 == 0x15) && (s->frameFlags & 0x4000)) {
-            p->charFlags.state1 = 2;
+        if ((p->charFlags.animPattern == 1) && (anim2 == 0x15) && (s->frameFlags & 0x4000)) {
+            p->charFlags.animPattern = 2;
             return;
         }
         if (temp_r2_2 <= 0x20) {
             if (!(p->moveState & MOVESTATE_TAG_ACTION_CHARGED)) {
-                p->charFlags.anim2 = 0x17 + gPlayerCharacterIdleAnims[p->charFlags.character];
-                p->charFlags.state1 = 0;
+                p->charFlags.anim = 0x17 + gPlayerCharacterIdleAnims[p->charFlags.character];
+                p->charFlags.animPattern = 0;
             }
         }
     }
@@ -12740,8 +12740,8 @@ void Player_AnimateAndDisplay(s16 playerId)
         }
     }
     if (p->charFlags.someIndex == 3) {
-        u16 anim = p->charFlags.anim2;
-        u16 state = p->charFlags.state1;
+        u16 anim = p->charFlags.anim;
+        u16 state = p->charFlags.animPattern;
         if (anim - gPlayerCharacterIdleAnims[p->charFlags.character] <= 0xA4) {
             anim -= gPlayerCharacterIdleAnims[p->charFlags.character];
         }
@@ -12811,7 +12811,7 @@ void Player_AnimateAndDisplay(s16 playerId)
 
         if (p->charFlags.stateId == 0x67) {
             SPRITE_FLAG_CLEAR(s, PRIORITY);
-        } else if ((p->charFlags.anim2 - gPlayerCharacterIdleAnims[p->charFlags.character]) != 0x8E) {
+        } else if ((p->charFlags.anim - gPlayerCharacterIdleAnims[p->charFlags.character]) != 0x8E) {
             SPRITE_FLAG_CLEAR(s, PRIORITY);
             SPRITE_FLAG_SET_VALUE(s, PRIORITY, 1);
         }
@@ -12887,8 +12887,8 @@ void Player_RollingAnimateAndDisplayLimbs(s16 playerID)
     if (p->moveState & MOVESTATE_80) {
         s->animSpeed = 8;
     }
-    anim2 = p->charFlags.anim2;
-    state = p->charFlags.state1;
+    anim2 = p->charFlags.anim;
+    state = p->charFlags.animPattern;
     anim2 -= gPlayerCharacterIdleAnims[p->charFlags.character];
     if ((!(anim2 == 19 || anim2 == 20) || (state != 1)) && ((anim2 != 11) || (state != 0))) {
         if (anim2 != 0x83) {
@@ -13092,8 +13092,8 @@ void sub_8013F4C(Player *p)
     p->unk94 = 0x40;
     p->charFlags.stateId = PAS__IDLE;
     p->charFlags.prevStateId = -1;
-    p->charFlags.anim2 = -1;
-    p->charFlags.state1 = -1;
+    p->charFlags.anim = -1;
+    p->charFlags.animPattern = -1;
     p->timeSinceTagActionDelay = 0;
     p->timeSinceTagActionCharge = 0;
     p->unk44 = 0;
@@ -16167,7 +16167,7 @@ void Task_8018550(void)
     p = strc->p;
     strc->unk2C = (u8)((strc->unk2C + 1) & 3);
 
-    if ((p->charFlags.stateId != 170) || ((u32)p->charFlags.state1 > 1U)) {
+    if ((p->charFlags.stateId != 170) || ((u32)p->charFlags.animPattern > 1U)) {
         TaskDestroy(gCurTask);
         return;
     }
@@ -16176,7 +16176,7 @@ void Task_8018550(void)
     strc->unk2E[strc->unk2D][0] = I(p->qWorldX);
     strc->unk2E[strc->unk2D][1] = I(p->qWorldY);
 
-    if ((p->charFlags.state1 == 1) && (p->qSpeedAirY >= 0)) {
+    if ((p->charFlags.animPattern == 1) && (p->qSpeedAirY >= 0)) {
         index0 = sp[strc->unk2C] - 8;
         index = ((u8)strc->unk2D - index0) & 7;
         s->x = strc->unk2E[index][0] - gCamera.x;
@@ -17410,9 +17410,9 @@ void Player_8019858(Player *p)
     temp_r3->qWorldY = p->qWorldY;
     temp_r3->frameFlags = s->frameFlags;
     temp_r3->moveState = p->moveState;
-    temp_r3->anim2 = p->charFlags.anim2;
+    temp_r3->anim2 = p->charFlags.anim;
     temp_r3->rotation = tf->rotation;
-    temp_r3->state1 = p->charFlags.state1;
+    temp_r3->state1 = p->charFlags.animPattern;
     temp_r3->animSpeed = s->animSpeed;
 }
 
@@ -17591,7 +17591,7 @@ void sub_8019B4C(Player *p)
     p->moveState |= (MOVESTATE_IN_AIR | MOVESTATE_2);
     Player_8012FF0(p);
     p->charFlags.stateId = PAS__SONIC__JUMP_DASH;
-    p->charFlags.state1 = 0;
+    p->charFlags.animPattern = 0;
     p->unk26 = 0;
 
     if (p->moveState & MOVESTATE_FACING_LEFT) {
@@ -17661,10 +17661,10 @@ void sub_8019C24(Player *p)
 
 void sub_8019CF0(Player *p)
 {
-    if (p->charFlags.state1 != 0) {
-        if (p->charFlags.state1 == 1) {
+    if (p->charFlags.animPattern != 0) {
+        if (p->charFlags.animPattern == 1) {
             if (--p->idleAndCamCounter == 0) {
-                p->charFlags.state1 += 1;
+                p->charFlags.animPattern += 1;
                 Player_8012FE0(p);
                 p->moveState &= ~2;
                 p->spriteInfoBody->s.frameFlags &= ~0x4000;
@@ -17674,7 +17674,7 @@ void sub_8019CF0(Player *p)
         }
     } else {
         if (--p->idleAndCamCounter == 0) {
-            p->charFlags.state1 += 1;
+            p->charFlags.animPattern += 1;
             p->idleAndCamCounter = 20;
         }
     }
@@ -17705,7 +17705,7 @@ void sub_8019DA0(Player *p)
     }
 
     if ((p->spriteInfoBody->s.frameFlags & 0x4000) || ((s16)p->qSpeedGround == 0)) {
-        p->charFlags.state1 = 1;
+        p->charFlags.animPattern = 1;
         p->charFlags.someFlag1 = 1;
         SetPlayerCallback(p, sub_8019E94);
 
@@ -17747,7 +17747,7 @@ void sub_8019E94(Player *p)
     }
 
     if (p->idleAndCamCounter-- == 0) {
-        p->charFlags.state1 = 2;
+        p->charFlags.animPattern = 2;
         p->charFlags.someFlag1 = 1;
         p->qSpeedGround = 0;
         SetPlayerCallback(p, sub_801A1D4);
@@ -17777,8 +17777,8 @@ void sub_8019E94(Player *p)
 void sub_8019F80(Player *p)
 {
     if (p->spriteInfoBody->s.frameFlags & 0x4000) {
-        if (p->charFlags.state1 == 0) {
-            p->charFlags.state1++;
+        if (p->charFlags.animPattern == 0) {
+            p->charFlags.animPattern++;
         }
     }
 
@@ -17791,7 +17791,7 @@ void sub_8019F80(Player *p)
         Player_80149E4(p);
         sub_8017004(p);
         if (p->qSpeedAirY > 0) {
-            p->charFlags.state1 = 2;
+            p->charFlags.animPattern = 2;
             p->moveState &= 0xFFFF7FFD;
             SetPlayerCallback(p, Player_800DAF4);
         }
@@ -17899,8 +17899,8 @@ void sub_801A1D4(Player *p)
 
 void sub_801A224(Player *p)
 {
-    if ((p->spriteInfoBody->s.frameFlags & 0x4000) && (p->charFlags.state1 == 0)) {
-        p->charFlags.state1 = 1;
+    if ((p->spriteInfoBody->s.frameFlags & 0x4000) && (p->charFlags.animPattern == 0)) {
+        p->charFlags.animPattern = 1;
     }
     sub_801350C(p);
     sub_8014940(p);
@@ -17938,8 +17938,8 @@ void sub_801A2DC(Player *p)
         sub_8017004(p);
 
         if (p->spriteInfoBody->s.frameFlags & 0x4000) {
-            if (p->charFlags.state1 == 0) {
-                p->charFlags.state1++;
+            if (p->charFlags.animPattern == 0) {
+                p->charFlags.animPattern++;
                 p->qSpeedAirX = Q(0);
                 p->qSpeedAirY = Q(3);
                 SetPlayerCallback(p, sub_801A330);
@@ -17975,7 +17975,7 @@ void sub_801A38C(Player *p)
         sub_8017004(p);
 
         if (p->qSpeedAirY > 0) {
-            p->charFlags.state1 = 2;
+            p->charFlags.animPattern = 2;
             Player_8012FE0(p);
             SetPlayerCallback(p, Player_800DAF4);
         }
@@ -17998,7 +17998,7 @@ void sub_801A3DC(Player *p)
         case TAILS:
             p->charFlags.stateId = PAS__TAILS__TRICK_UP;
     }
-    p->charFlags.state1 = 0;
+    p->charFlags.animPattern = 0;
     p->charFlags.SA2_LABEL(unk61) = 1;
     p->qSpeedAirX = 0;
     p->qSpeedAirY = 0;
@@ -18064,13 +18064,13 @@ void sub_801A504(Player *p)
 void sub_801A5A0(Player *p)
 {
     if (!(p->keyInput & gStageData.buttonConfig.jump)) {
-        p->charFlags.state1 = 2;
+        p->charFlags.animPattern = 2;
         p->charFlags.someFlag1 = 1;
         SetPlayerCallback(p, sub_801AC04);
         return;
     }
-    if ((p->charFlags.state1 == 0) && (p->spriteInfoBody->s.frameFlags & 0x4000)) {
-        p->charFlags.state1 = 1;
+    if ((p->charFlags.animPattern == 0) && (p->spriteInfoBody->s.frameFlags & 0x4000)) {
+        p->charFlags.animPattern = 1;
         p->charFlags.someFlag1 = 1;
     }
     sub_8014940(p);
@@ -18095,18 +18095,18 @@ void sub_801A644(Player *p)
     } else {
         var_r2 = 0x4E0;
     }
-    if ((p->charFlags.state1 == 0) && (p->spriteInfoBody->s.frameFlags & 0x4000)) {
-        p->charFlags.state1 = 1;
+    if ((p->charFlags.animPattern == 0) && (p->spriteInfoBody->s.frameFlags & 0x4000)) {
+        p->charFlags.animPattern = 1;
         p->qSpeedAirY = ((-var_r2 * 5) >> 2);
     }
 
-    if ((p->charFlags.state1 == 1) && (p->qSpeedAirY >= 0)) {
-        p->charFlags.state1 = 2;
+    if ((p->charFlags.animPattern == 1) && (p->qSpeedAirY >= 0)) {
+        p->charFlags.animPattern = 2;
         SetPlayerCallback(p, sub_800DF10);
         return;
     }
 
-    if (p->charFlags.state1 != 0) {
+    if (p->charFlags.animPattern != 0) {
         sub_8014940(p);
         if (!sub_8015064(p)) {
             sub_8016E50(p);
@@ -18250,8 +18250,8 @@ void sub_801A930(Player *p)
                 }
             }
 
-            if ((p->charFlags.state1 == 0) && (p->spriteInfoBody->s.frameFlags & 0x4000)) {
-                p->charFlags.state1++;
+            if ((p->charFlags.animPattern == 0) && (p->spriteInfoBody->s.frameFlags & 0x4000)) {
+                p->charFlags.animPattern++;
             }
             if ((sub_8015064(p) << 0x10) == 0) {
                 sub_8017004(p);
@@ -18426,8 +18426,8 @@ void sub_801AD10(Player *p)
     if ((sub_8015064(p) << 0x10) == 0) {
         Player_80149E4(p);
         sub_8017004(p);
-        if ((p->charFlags.state1 == 0) && (p->spriteInfoBody->s.frameFlags & 0x4000)) {
-            p->charFlags.state1++;
+        if ((p->charFlags.animPattern == 0) && (p->spriteInfoBody->s.frameFlags & 0x4000)) {
+            p->charFlags.animPattern++;
             p->qSpeedAirX = Q(0);
             p->qSpeedAirY = Q(1);
             SetPlayerCallback(p, sub_801AD64);
@@ -18575,7 +18575,7 @@ void sub_801AFEC(Player *p)
     p->unk14C.arr_s16[1] -= 1;
     p->unk14C.arr_s16[0]++;
     if (p->unk14C.arr_s16[1] == 0) {
-        p->charFlags.state1 = 2;
+        p->charFlags.animPattern = 2;
         p->charFlags.someFlag1 = 1;
         SetPlayerCallback(p, sub_801B11C);
         p->unk14C.arr_s16[0] = 0;
@@ -18583,7 +18583,7 @@ void sub_801AFEC(Player *p)
         return;
     }
     if (p->unk14C.arr_s16[0] > 0xB3) {
-        p->charFlags.state1 = 1;
+        p->charFlags.animPattern = 1;
         p->charFlags.someFlag1 = 1;
         Player_StopSong(p, SE_532);
         SetPlayerCallback(p, sub_801B1B0);
@@ -18672,7 +18672,7 @@ void sub_801B1B0(Player *p)
     bool32 speedIsNegative;
 
     if (--p->unk14C.arr_s16[1] == 0) {
-        p->charFlags.state1 = 3;
+        p->charFlags.animPattern = 3;
         p->charFlags.someFlag1 = 1;
         SetPlayerCallback(p, sub_801B11C);
         return;
@@ -18719,8 +18719,8 @@ void sub_801B258(Player *p)
         if (0x4000 & p->spriteInfoBody->s.frameFlags) {
             p->spriteInfoBody->s.frameFlags &= ~0x4000;
             p->charFlags.stateId = PAS__SPIN_JUMP_B;
-            p->charFlags.anim2 = gPlayerCharacterIdleAnims[p->charFlags.character] + 0x13;
-            p->charFlags.state1 = 1;
+            p->charFlags.anim = gPlayerCharacterIdleAnims[p->charFlags.character] + 0x13;
+            p->charFlags.animPattern = 1;
             sub_8012FC0(p);
             SetPlayerCallback(p, sub_800DF5C);
         }
@@ -18765,9 +18765,9 @@ void sub_801B2E4(Player *p)
                     var_r6 = 1;
                 }
             } else {
-                temp_r3_2 = partner->charFlags.anim2;
-                if ((partner->charFlags.anim2 != (gPlayerCharacterIdleAnims[partner->charFlags.character] + 0x5C))
-                    && (partner->charFlags.anim2 != (gPlayerCharacterIdleAnims[partner->charFlags.character] + 0x5D))) {
+                temp_r3_2 = partner->charFlags.anim;
+                if ((partner->charFlags.anim != (gPlayerCharacterIdleAnims[partner->charFlags.character] + 0x5C))
+                    && (partner->charFlags.anim != (gPlayerCharacterIdleAnims[partner->charFlags.character] + 0x5D))) {
                     var_r6 = 1;
                 }
             }
@@ -18931,7 +18931,7 @@ void sub_801B71C(Player *p)
         p->qSpeedAirY = (u16)p->qSpeedAirY + 8;
     }
     if ((p->charFlags.stateId != 0xD0) && (p->unk14C.arr_s16[0] <= 0xEE) && (p->keyInput2 & gStageData.buttonConfig.attack)) {
-        p->charFlags.state1 = 1;
+        p->charFlags.animPattern = 1;
         p->charFlags.someFlag1 = 1;
         var_r1 = sub_801B824;
         goto block_19;
@@ -18965,7 +18965,7 @@ void sub_801B824(Player *p)
         p->qSpeedAirY += 8;
     }
     if (p->spriteInfoBody->s.frameFlags & 0x4000) {
-        p->charFlags.state1 = 0;
+        p->charFlags.animPattern = 0;
         SetPlayerCallback(p, sub_801B71C);
         return;
     }
@@ -19040,7 +19040,7 @@ void sub_801BA2C(Player *p)
         sub_801BAFC(p);
     } else {
         if (--p->unk148.arr_u8[3] == 0) {
-            p->charFlags.state1 = 0;
+            p->charFlags.animPattern = 0;
         }
     }
     if (p->unk14C.arr_s16[0] != 0) {
@@ -19107,8 +19107,8 @@ void sub_801BAFC(Player *p)
     if ((p->unk14C.arr_s16[0] != 0) && (p->keyInput2 & gStageData.buttonConfig.attack)) {
         p->unk148.arr_u8[3] = 0x3C;
         p->charFlags.stateId = PAS__TAILS__SWIM_DASH;
-        p->charFlags.anim2 = 0x18C;
-        p->charFlags.state1 = 1;
+        p->charFlags.anim = 0x18C;
+        p->charFlags.animPattern = 1;
         Player_PlaySong(p, SE_538);
         if (p->moveState & MOVESTATE_FACING_LEFT) {
             p->qSpeedAirX = -Q(3);
@@ -19146,8 +19146,8 @@ void sub_801BC48(Player *p)
     } else {
         if (p->unk148.arr_u8[3] != 0) {
             p->charFlags.stateId = PAS__TAILS__SWIM_DASH;
-            p->charFlags.anim2 = 0x18C;
-            p->charFlags.state1 = 1;
+            p->charFlags.anim = 0x18C;
+            p->charFlags.animPattern = 1;
             if ((s32)p->qSpeedAirX < 0) {
                 p->moveState |= MOVESTATE_FACING_LEFT;
                 return;
@@ -19475,7 +19475,7 @@ void sub_801C348(Player *p)
     p->moveState |= 6;
     Player_8012FF0(p);
     p->charFlags.stateId = PAS__KNUCKLES__KNUCKLEHEAD;
-    p->charFlags.state1 = 0;
+    p->charFlags.animPattern = 0;
     p->unk26 = 0;
 
     if (p->moveState & MOVESTATE_FACING_LEFT) {
@@ -19513,7 +19513,7 @@ void sub_801C414(Player *p)
             p->qWorldY -= Q(3);
         }
         p->qSpeedAirY = -Q(3);
-        p->charFlags.state1 += 1;
+        p->charFlags.animPattern += 1;
         Player_PlaySong(p, SE_533);
         p->sprColliding = NULL;
         p->moveState = (p->moveState & ~MOVESTATE_COLLIDING_ENT);
@@ -19550,7 +19550,7 @@ void sub_801C4A0(Player *p)
             p->charFlags.stateId = PAS__KNUCKLES__WALL_CLIMB;
         }
 
-        if ((DPAD_UP & p->keyInput) && (p->charFlags.anim2 == 0x23C)) {
+        if ((DPAD_UP & p->keyInput) && (p->charFlags.anim == 0x23C)) {
             p->moveState = p->moveState & ~MOVESTATE_20000000;
             p->unk5B = (p->unk5B + 1) & 0xF;
             var_r6_2 = (s8)(u8)p->spriteOffsetY << 8;
@@ -19580,7 +19580,7 @@ void sub_801C4A0(Player *p)
                 return;
             }
             p->charFlags.stateId = PAS__KNUCKLES__WALL_CLIMB;
-            p->charFlags.state1 = (u16)0;
+            p->charFlags.animPattern = (u16)0;
             if (p->unk5B == 1) {
                 Player_StopSong(p, SE_KNUCKLES__WALL_CLIMBING);
                 Player_PlaySong(p, SE_KNUCKLES__WALL_CLIMBING);
@@ -19614,7 +19614,7 @@ void sub_801C4A0(Player *p)
                 p->qSpeedAirY = -qSpeedAirY;
                 var_r4 = 0;
             }
-        } else if ((p->keyInput & DPAD_DOWN) && (p->charFlags.anim2 == 0x23C)) {
+        } else if ((p->keyInput & DPAD_DOWN) && (p->charFlags.anim == 0x23C)) {
             p->moveState = p->moveState & ~MOVESTATE_20000000;
             p->unk5B = (p->unk5B + 1) & 0xF;
             var_r6_2 = Q(p->spriteOffsetY);
@@ -19650,7 +19650,7 @@ void sub_801C4A0(Player *p)
                     }
                 } else {
                     p->charFlags.stateId = PAS__KNUCKLES__WALL_CLIMB;
-                    p->charFlags.state1 = 1;
+                    p->charFlags.animPattern = 1;
                     {
                         s32 qSpeedAirY;
                         if (p->moveState & MOVESTATE_80) {
@@ -19676,7 +19676,7 @@ void sub_801C4A0(Player *p)
 
         if (var_r4 <= 0) {
         block_47:
-            if (!(p->keyInput & DPAD_VERTICAL) || (p->charFlags.anim2 == 0x23B)) {
+            if (!(p->keyInput & DPAD_VERTICAL) || (p->charFlags.anim == 0x23B)) {
                 var_r4 = sub_8011024(3, p, &sp0, NULL);
                 if (var_r4 < 0) {
                 block_50:
@@ -19698,7 +19698,7 @@ void sub_801C4A0(Player *p)
                     sub_801D9D0(p);
                     return;
                 }
-                if ((p->charFlags.anim2 != 0x23B) || (p->spriteInfoBody->s.frameFlags & 0x4000)) {
+                if ((p->charFlags.anim != 0x23B) || (p->spriteInfoBody->s.frameFlags & 0x4000)) {
                     p->charFlags.stateId = PAS__KNUCKLES__WALL_CLIMB;
                     p->charFlags.prevStateId = -1;
                 }
@@ -20029,8 +20029,8 @@ void sub_801CD50(Player *p)
                 var_r7 = 1;
             }
         } else {
-            if ((partner->charFlags.anim2 != sp14[partner->charFlags.character][0])
-                && (partner->charFlags.anim2 != sp14[partner->charFlags.character][1])) {
+            if ((partner->charFlags.anim != sp14[partner->charFlags.character][0])
+                && (partner->charFlags.anim != sp14[partner->charFlags.character][1])) {
                 var_r7 = 1;
             }
         }
@@ -20107,8 +20107,8 @@ void sub_801CF4C(Player *p)
             var_r4 = 0 - temp_r1;
         }
         p->charFlags.stateId = PAS__KNUCKLES__GLIDE_TURN;
-        p->charFlags.anim2 = 0x203;
-        p->charFlags.state1 = (u16)((u32)(var_r4 & 0x7F) >> 5);
+        p->charFlags.anim = 0x203;
+        p->charFlags.animPattern = (u16)((u32)(var_r4 & 0x7F) >> 5);
     }
 }
 
@@ -20131,8 +20131,8 @@ void sub_801CFA4(Player *p)
             var_r4 = -var_r4;
         }
         p->charFlags.stateId = PAS__KNUCKLES__GLIDE_TURN;
-        p->charFlags.anim2 = ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, GLIDE_TURN);
-        p->charFlags.state1 = (s16)((u32)(var_r4 & 0x7F) >> 5);
+        p->charFlags.anim = ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, GLIDE_TURN);
+        p->charFlags.animPattern = (s16)((u32)(var_r4 & 0x7F) >> 5);
     }
 }
 
@@ -20231,8 +20231,8 @@ void sub_801D16C(Player *p)
             var_r4 = 0 - var_r4;
         }
         p->charFlags.stateId = PAS__KNUCKLES__GLIDE_TURN;
-        p->charFlags.anim2 = 0x203;
-        p->charFlags.state1 = (u16)((u32)(var_r4 & 0x7F) >> 5);
+        p->charFlags.anim = ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, GLIDE_TURN);
+        p->charFlags.animPattern = (u16)((u32)(var_r4 & 0x7F) >> 5);
         SetPlayerCallback(p, sub_801CD50);
     }
 }
@@ -20486,7 +20486,7 @@ void sub_801D5CC(Player *p)
         if ((0x24 & p->moveState) != 4) {
             p->moveState = p->moveState | 2;
             sub_8012FC0(p);
-            p->charFlags.state1 = 1;
+            p->charFlags.animPattern = 1;
             SetPlayerCallback(p, sub_801D684);
         }
     } else if ((sub_8015064(p) << 0x10) == 0) {
@@ -20498,7 +20498,7 @@ void sub_801D5CC(Player *p)
         if (!(0x100 & p->moveState) && ((0x24 & p->moveState) != 4)) {
             p->moveState = p->moveState | 2;
             sub_8012FC0(p);
-            p->charFlags.state1 = 1;
+            p->charFlags.animPattern = 1;
             SetPlayerCallback(p, sub_801D684);
         }
     }
@@ -20556,8 +20556,8 @@ void Player_801D73C(Player *p)
         p->qSpeedAirY = -0x200;
         p->moveState |= 4;
         p->charFlags.stateId = PAS__SPIN_JUMP_B;
-        p->charFlags.anim2 = 0x1FC;
-        p->charFlags.state1 = 1;
+        p->charFlags.anim = 0x1FC;
+        p->charFlags.animPattern = 1;
         SetPlayerCallback(p, Player_801DF18);
     }
 }
@@ -20683,7 +20683,7 @@ void sub_801DA04(Player *p)
         sub_8016E00(p);
         if (!(p->moveState & 0x100) && (p->spriteInfoBody->s.frameFlags & 0x4000)) {
             Player_PlaySong(p, SE_126);
-            p->charFlags.state1 += 1;
+            p->charFlags.animPattern += 1;
             SetPlayerCallback(p, sub_801DA74);
         }
     }
@@ -20724,7 +20724,7 @@ void sub_801DB20(Player *p)
         Player_80149E4(p);
         sub_8017004(p);
         if (!(p->moveState & 0x100) && (p->spriteInfoBody->s.frameFlags & 0x4000)) {
-            p->charFlags.state1 += 1;
+            p->charFlags.animPattern += 1;
             SetPlayerCallback(p, sub_801DB70);
         }
     }
@@ -20741,7 +20741,7 @@ void sub_801DB70(Player *p)
         sub_8017004(p);
         if (!(p->moveState & 0x100)) {
             if ((p->callback == Player_8005380) || (p->callback == Player_80077CC)) {
-                p->charFlags.state1 += 1;
+                p->charFlags.animPattern += 1;
                 SetPlayerCallback(p, sub_801DBD0);
             }
         }
@@ -20921,8 +20921,8 @@ void Player_801DF18(Player *p)
         sub_8016EB0(p);
         Player_80149E4(p);
         sub_8017004(p);
-        if (p->charFlags.state1 != 1) {
-            p->charFlags.state1 = 1;
+        if (p->charFlags.animPattern != 1) {
+            p->charFlags.animPattern = 1;
         }
         temp_r2 = p->moveState;
         if (!(4 & temp_r2) || (p->callback != Player_801DF18)) {
@@ -21075,8 +21075,8 @@ void sub_801E250(Player *p)
         sub_8016D30(p);
         Player_80149E4(p);
         sub_8017004(p);
-        if ((p->charFlags.state1 == 0) && (p->spriteInfoBody->s.frameFlags & 0x4000)) {
-            p->charFlags.state1 = 1;
+        if ((p->charFlags.animPattern == 0) && (p->spriteInfoBody->s.frameFlags & 0x4000)) {
+            p->charFlags.animPattern = 1;
         }
 
         if ((p->callback == Player_8005380) || (p->callback == Player_80077CC) || ((p->moveState & 0x4024) != 4)) {
@@ -21208,11 +21208,11 @@ void sub_801E4C0(Player *p)
             p->qSpeedAirX = 0;
         }
     }
-    if (p->charFlags.state1 == 0) {
+    if (p->charFlags.animPattern == 0) {
         temp_r2 = p->spriteInfoBody;
         if (0x4000 & p->spriteInfoBody->s.frameFlags) {
             temp_r2->s.frameFlags &= ~0x4000;
-            p->charFlags.state1 = 1;
+            p->charFlags.animPattern = 1;
         }
     }
     if (p->qSpeedAirX == 0) {
@@ -21221,7 +21221,7 @@ void sub_801E4C0(Player *p)
             p->qSpeedAirX = 0;
             p->qSpeedGround = 0;
             p->spriteInfoBody->s.frameFlags &= ~0x4000;
-            p->charFlags.state1 = 2;
+            p->charFlags.animPattern = 2;
             SetPlayerCallback(p, sub_801EB94);
             return;
         }
@@ -21256,7 +21256,7 @@ void sub_801E4C0(Player *p)
 void Player_Amy_FloatingFall(Player *p)
 {
     if (!(p->keyInput & gStageData.buttonConfig.jump)) {
-        p->charFlags.state1 = 1;
+        p->charFlags.animPattern = 1;
         p->charFlags.someFlag1 = 1;
         SetPlayerCallback(p, Player_800DAF4);
         return;
@@ -21445,8 +21445,8 @@ void sub_801E9E0(Player *p)
         sub_8016EB0(p);
         Player_80149E4(p);
         sub_8017004(p);
-        if ((p->charFlags.state1 == 0) && (p->spriteInfoBody->s.frameFlags & 0x4000)) {
-            p->charFlags.state1 = 1;
+        if ((p->charFlags.animPattern == 0) && (p->spriteInfoBody->s.frameFlags & 0x4000)) {
+            p->charFlags.animPattern = 1;
             SetPlayerCallback(p, sub_801E250);
         }
     }
@@ -21455,7 +21455,7 @@ void sub_801E9E0(Player *p)
 void sub_801EA44(Player *arg0)
 {
     if ((s32)arg0->qSpeedAirY > 0) {
-        arg0->charFlags.state1 = 2;
+        arg0->charFlags.animPattern = 2;
         arg0->moveState &= 0xFFFF7FFF;
         SetPlayerCallback(arg0, Player_800DAF4);
         return;
@@ -21471,8 +21471,8 @@ void sub_801EA44(Player *arg0)
 void sub_801EA9C(Player *arg0)
 {
     if ((sub_8014BC4(arg0) << 0x10) == 0) {
-        if ((arg0->charFlags.state1 == 0) && ((s32)arg0->qSpeedAirY >= 0)) {
-            arg0->charFlags.state1 = 1;
+        if ((arg0->charFlags.animPattern == 0) && ((s32)arg0->qSpeedAirY >= 0)) {
+            arg0->charFlags.animPattern = 1;
         }
         sub_8014940(arg0);
         if (!sub_8015064(arg0)) {

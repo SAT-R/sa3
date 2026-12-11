@@ -130,7 +130,7 @@ NONMATCH("asm/non_matching/game/interactables/windup_block__Task_WindupBlock.inc
 
                     } else {
                         // _08047218
-                        u16 r0 = p->charFlags.anim2 - gPlayerCharacterIdleAnims[p->charFlags.character];
+                        u16 r0 = p->charFlags.anim - gPlayerCharacterIdleAnims[p->charFlags.character];
 
                         if (r0 == 2 || r0 == 5) {
                             r2 = 1;

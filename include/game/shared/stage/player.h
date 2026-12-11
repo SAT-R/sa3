@@ -541,10 +541,8 @@ struct Player {
         // TODO: Find meaning of that value!
         /* 0x30 */ EPlayerAnimStatesSA3 stateId; // Index in gUnknown_080CE7E2[charFlags.stateId][]
         /* 0x32 */ EPlayerAnimStatesSA3 prevStateId; // Previous value of stateId.
-        /* 0x34 */ AnimId anim2; // 0x34 | Actually an animation index! | TODO: Rename anim2 -> anim
-
-        // TODO: Rename state1 -> anim2Pattern
-        u16 state1; // 0x36-0x37 | anim2Pattern
+        /* 0x34 */ AnimId anim; // Actually an animation index
+        /* 0x36 */ u16 animPattern;
     } charFlags;
 
     s32 qUnk38;

@@ -327,7 +327,7 @@ void Task_BonusGameUIInit(void)
     for (i = 0; i < NUM_SINGLE_PLAYER_CHARS; i++) {
         Player *p = GET_SP_PLAYER_V1(i);
         p->moveState |= MOVESTATE_IGNORE_INPUT;
-        p->charFlags.state1 = 0;
+        p->charFlags.animPattern = 0;
         p->qSpeedAirX = 0;
         p->qSpeedAirY = 0;
         p->qSpeedGround = 0;
@@ -426,7 +426,7 @@ void Task_803C898(void)
         p = GET_SP_PLAYER_V1(i);
 
         p->moveState |= MOVESTATE_IGNORE_INPUT;
-        p->charFlags.state1 = 0;
+        p->charFlags.animPattern = 0;
         p->qSpeedAirX = 0;
         p->qSpeedAirY = 0;
         p->qSpeedGround = 0;

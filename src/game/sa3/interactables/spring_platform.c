@@ -111,7 +111,7 @@ void Task_SpringPlatform(void)
 
         if ((p->charFlags.stateId == PAS__SONIC__ATK_PIKO_PIKO) || (p->charFlags.stateId == PAS__CREAM__ATK_PIKO_PIKO)
             || (p->charFlags.stateId == PAS__TAILS__ATK_PIKO_PIKO)
-            || ((p->charFlags.stateId == PAS__TAILS__ATK_PIKO_PIKO_AIR) && (p->charFlags.state1 == 1))
+            || ((p->charFlags.stateId == PAS__TAILS__ATK_PIKO_PIKO_AIR) && (p->charFlags.animPattern == 1))
             || (p->charFlags.stateId == PAS__KNUCKLES__ATK_PIKO_PIKO) || (p->charFlags.stateId == PAS__AMY__ATK_PIKO_PIKO)
             || (p->charFlags.stateId == PAS__AMY__BIG_HAMMER_ATTACK) || (p->charFlags.stateId == PAS__AMY__FRONT_FLIP)
             || (p->charFlags.stateId == PAS__AMY__MIDAIR_HAMMER_JUMP) || (p->charFlags.stateId == PAS__AMY__HAMMER_JUMP)

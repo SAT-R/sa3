@@ -146,7 +146,7 @@ void sub_8033374(void)
             state = p->charFlags.stateId;
             if ((state == PAS__SONIC__ATK_PIKO_PIKO) || (state == PAS__CREAM__ATK_PIKO_PIKO) || (state == PAS__TAILS__ATK_PIKO_PIKO)
                 || ((state == PAS__TAILS__ATK_PIKO_PIKO_AIR)
-                    && (p->charFlags.state1 == ANIM_GROUP__PATTERN(SA3, CHARACTERS, TAILS, ATK_PIKO_PIKO_AIR, HIT)))
+                    && (p->charFlags.animPattern == ANIM_GROUP__PATTERN(SA3, CHARACTERS, TAILS, ATK_PIKO_PIKO_AIR, HIT)))
                 || (state == PAS__KNUCKLES__ATK_PIKO_PIKO) || (state == PAS__AMY__ATK_PIKO_PIKO) || (state == PAS__AMY__BIG_HAMMER_ATTACK)
                 || (state == PAS__AMY__FRONT_FLIP) || (state == PAS__AMY__MIDAIR_HAMMER_JUMP) || (state == PAS__AMY__HAMMER_JUMP)
                 || (state == PAS__AMY__TRICK_DOWN)) {
