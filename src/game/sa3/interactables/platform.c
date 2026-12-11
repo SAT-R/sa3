@@ -604,7 +604,7 @@ NONMATCH("asm/non_matching/game/interactables/platform__Task_802F698.inc", void 
                                || (p->charFlags.stateId == PAS__KNUCKLES__WALL_CLIMB_2)) {
                         Player_8012FE0(p);
 
-                        p->charFlags.stateId = 24;
+                        p->charFlags.stateId = PAS__FALL;
                         Player_800DAF4(p);
                     }
                 }
