@@ -426,32 +426,31 @@ void sub_80043B8(void)
     }
 }
 
-void sub_8004428(s32 arg0, s32 arg1)
+void sub_8004428(s32 qWorldX, s32 qWorldY)
 {
-    Player *player;
-    s16 i;
+    Player *player = gPlayers;
+    s16 i = 0;
 
-    player = gPlayers;
-    for (i = 0; i < 4; i++, player++) {
+    for (i = 0; i < (s32)ARRAY_COUNT(gPlayers); i++, player++) {
         if ((player->charFlags.someIndex == 1) || (player->charFlags.someIndex == 4)) {
             switch (player->charFlags.character) {
                 case 0:
-                    sub_8004BD0(player, arg0, arg1);
-                    sub_8005130(player, arg0, arg1);
+                    sub_8004BD0(player, qWorldX, qWorldY);
+                    sub_8005130(player, qWorldX, qWorldY);
                     break;
                 case 1:
-                    sub_8005130(player, arg0, arg1);
+                    sub_8005130(player, qWorldX, qWorldY);
                     break;
                 case 2:
-                    sub_8004BD0(player, arg0, arg1);
-                    sub_8005130(player, arg0, arg1);
+                    sub_8004BD0(player, qWorldX, qWorldY);
+                    sub_8005130(player, qWorldX, qWorldY);
                     break;
                 case 3:
-                    sub_80051CC(player, arg0, arg1);
-                    sub_8005130(player, arg0, arg1);
+                    sub_80051CC(player, qWorldX, qWorldY);
+                    sub_8005130(player, qWorldX, qWorldY);
                     break;
                 case 4:
-                    sub_8005130(player, arg0, arg1);
+                    sub_8005130(player, qWorldX, qWorldY);
                     break;
             }
         }
