@@ -498,7 +498,7 @@ void sub_801B6A8(Player *p);
 void sub_801B9A8(Player *p);
 void sub_801BA2C(Player *p);
 void sub_801B824(Player *p);
-void sub_801BAFC(Player *p);
+void Player_Tails_UpdateSwimming(Player *p);
 void sub_801BC48(Player *p);
 void sub_801BFD4(Player *p);
 void sub_801C00C(Player *p);
