@@ -327,7 +327,7 @@ extern void sub_8012FC0(Player *p);
 extern void Player_8012FE0(Player *p);
 extern void Player_8012FF0(Player *p);
 extern void sub_801350C(Player *p);
-extern void sub_801409C(Player *p);
+extern void Player_Shared_StopStateSpecificSfx(Player *p);
 extern void sub_8014710(Player *p);
 extern void sub_8014230(Player *p, Sprite2 *s);
 extern void sub_8014258(Player *);
