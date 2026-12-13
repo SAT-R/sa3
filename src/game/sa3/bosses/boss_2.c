@@ -1185,7 +1185,7 @@ return_0:
     return FALSE;
 }
 
-// TODO: Fake-match, using screenX, as command result because of reg-swaps
+// TODO: Fake-match
 AnimCmdResult sub_806BC50(EggWheeler *boss)
 {
     AnimCmdResult acmdRes;
@@ -1206,9 +1206,9 @@ AnimCmdResult sub_806BC50(EggWheeler *boss)
     tf = &boss->tf;
 
     if (boss->unk21 != 0) {
-        s->frameFlags |= 0x40000;
+        s->frameFlags |= SPRITE_FLAG_MASK_18;
     } else {
-        s->frameFlags &= ~0x40000;
+        s->frameFlags &= ~SPRITE_FLAG_MASK_18;
     }
     s->x = screenX;
     s->y = screenY;
@@ -1223,6 +1223,9 @@ AnimCmdResult sub_806BC50(EggWheeler *boss)
     y = gCamera.y;
     y = Q(y + sy);
     sub_8004D68(x, y);
+
+#ifndef NON_MATCHING
+    // NOTE: Using screenX, as command result because of reg-swaps
     screenX = UpdateSpriteAnimation(s);
     DisplaySprite(s);
 
@@ -1233,6 +1236,18 @@ AnimCmdResult sub_806BC50(EggWheeler *boss)
     }
 
     return screenX;
+#else
+    acmdRes = UpdateSpriteAnimation(s);
+    DisplaySprite(s);
+
+    if ((acmdRes == ACMD_RESULT__ENDED) && (s->variant != gUnknown_080D5780[1].variant)) {
+        s->anim = gUnknown_080D5780[1].anim;
+        s->variant = gUnknown_080D5780[1].variant;
+        s->prevVariant = -1;
+    }
+
+    return acmdRes;
+#endif
 }
 
 void CreateBoss2Entrance(u8 *out, u8 *vram)

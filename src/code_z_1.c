@@ -1332,7 +1332,7 @@ loop_3:
     sp0 = arg2->unk0 + (temp_r6->unkC << 8);
     sp0.unk4 = (s32) (arg2->unk4 + (temp_r6->unkE << 8));
     temp_r2 = temp_r6->unk14;
-    if ((temp_r2 != NULL) && !(temp_r6->unk4 & 4) && (!(*temp_r6->unk18 & 4) || !(temp_r2->frameFlags & 0x4000))) {
+    if ((temp_r2 != NULL) && !(temp_r6->unk4 & 4) && (!(*temp_r6->unk18 & 4) || !(SPRITE_FLAG_GET(temp_r2, ANIM_OVER)))) {
         temp_r2->x = (s16) (sp0 >> 8);
         temp_r6->unk14->y = (s16) ((s32) sp0.unk4 >> 8);
         temp_r4 = temp_r6->unk14;

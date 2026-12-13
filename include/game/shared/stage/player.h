@@ -529,7 +529,7 @@ struct Player {
         u8 unk2C_80 : 1; // 0x2C
 
         /* 0x2D */ u8 unk2D_0 : 4;
-        /* 0x2D */ u8 ringSpeedFactor : 4; // The more rings to have, the faster you accelerate.
+        /* 0x2D */ u8 ringSpeedFactor : 4; // The more rings you have, the faster you accelerate.
 
         // StateNum state0;    // 0x2E-0x2F
         u8 state0_subCount : 4;

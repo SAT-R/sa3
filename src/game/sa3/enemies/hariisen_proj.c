@@ -34,7 +34,7 @@ void Task_806152C(void)
                 s = &enemy->s;
                 s->anim = gUnknown_080D2044[2].anim;
                 s->variant = gUnknown_080D2044[2].variant;
-                s->frameFlags &= ~0x40000;
+                s->frameFlags &= ~SPRITE_FLAG_MASK_18;
                 sp00.unk4.x = enemy->qPos.x;
                 sp00.unk4.y = enemy->qPos.y;
                 sp00.unk8.x = enemy->region[0];

@@ -126,9 +126,9 @@ void Task_HariisenMain()
             s = &enemy->s;
             s->anim = gUnknown_080D2044[1].anim;
             s->variant = gUnknown_080D2044[1].variant;
-            s->frameFlags |= 0x40000;
-            enemy->s2.frameFlags |= 0x40000;
-            enemy->s3.frameFlags |= 0x40000;
+            s->frameFlags |= SPRITE_FLAG_MASK_18;
+            enemy->s2.frameFlags |= SPRITE_FLAG_MASK_18;
+            enemy->s3.frameFlags |= SPRITE_FLAG_MASK_18;
             gCurTask->main = Task_806152C;
             return;
         }
