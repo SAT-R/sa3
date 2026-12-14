@@ -9,7 +9,7 @@
 #define ZONE_6     5
 #define ZONE_7     6
 #define ZONE_FINAL 7
-#define ZONE_EXTRA 8
+#define ZONE_EXTRA 8 // TODO: Is this actually for Multiplayer maps?
 
 #if (GAME == GAME_SA1)
 #define ACT_X_ZONE      ACT_1

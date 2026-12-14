@@ -55,15 +55,14 @@ void Task_Interactable085(void)
 {
     IA085 *ia = TASK_DATA(gCurTask);
     MapEntity *me = ia->base.me;
-    Player *p;
-    u8 rect[4];
     u8 i;
 
     for (i = 0; i < NUM_SINGLE_PLAYER_CHARS; i++) {
-        p = GET_SP_PLAYER_V1(i);
+        Player *p = GET_SP_PLAYER_V1(i);
 
         if (!sub_802C080(p) && !(p->moveState & MOVESTATE_IN_AIR) && (p->callback != Player_800A438) && (p->callback != Player_8008A8C)
             && (p->callback != Player_800ED80)) {
+            u8 rect[4];
             rect[0] = -p->spriteOffsetX;
             rect[1] = -p->spriteOffsetY;
             rect[2] = +p->spriteOffsetX;
