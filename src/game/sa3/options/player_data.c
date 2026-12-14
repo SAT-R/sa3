@@ -78,7 +78,7 @@ void sub_808F070(OptionsPlayerData *pd)
         s->prevVariant = -1;
         s->x = I(pd->unk44);
         s->y = I(pd->unk46);
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -97,7 +97,7 @@ void sub_808F070(OptionsPlayerData *pd)
         s->prevVariant = -1;
         s->x = I(pd->unk14[i].x);
         s->y = I(pd->unk14[i].y);
-        s->oamFlags = 0x40;
+        s->oamFlags = SPRITE_OAM_ORDER(1);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -116,7 +116,7 @@ void sub_808F070(OptionsPlayerData *pd)
         s->prevVariant = -1;
         s->x = I(pd->unk34);
         s->y = I(pd->unk38);
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -135,7 +135,7 @@ void sub_808F070(OptionsPlayerData *pd)
         s->prevVariant |= ~0;
         s->x = pd->unk14[*pd->initArg2].x - 1;
         s->y = pd->unk14[*pd->initArg2].y + (u16)*pd->initArg2 * 16 + 1;
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;

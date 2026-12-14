@@ -222,7 +222,7 @@ NONMATCH("asm/non_matching/game/sa3/options/nes__sub_8091E84.inc", void sub_8091
         s->prevVariant = -1;
         s->x = I(nes->qUnk4C);
         s->y = I(nes->qUnk50);
-        s->oamFlags = 0xC0;
+        s->oamFlags = SPRITE_OAM_ORDER(3);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -240,7 +240,7 @@ NONMATCH("asm/non_matching/game/sa3/options/nes__sub_8091E84.inc", void sub_8091
         s->prevVariant = -1;
         s->x = I(nes->qUnk64);
         s->y = I(nes->qUnk68);
-        s->oamFlags = 0xC0;
+        s->oamFlags = SPRITE_OAM_ORDER(3);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -258,7 +258,7 @@ NONMATCH("asm/non_matching/game/sa3/options/nes__sub_8091E84.inc", void sub_8091
         s->prevVariant = -1;
         s->x = (s16)((s32)nes->qUnk54 >> 8);
         s->y = (s16)((s32)nes->qUnk58 >> 8);
-        s->oamFlags = 0xC0;
+        s->oamFlags = SPRITE_OAM_ORDER(3);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -276,7 +276,7 @@ NONMATCH("asm/non_matching/game/sa3/options/nes__sub_8091E84.inc", void sub_8091
         s->prevVariant = -1;
         s->x = (s16)((s32)nes->qUnk34 >> 8);
         s->y = (s16)((s32)nes->qUnk38 >> 8);
-        s->oamFlags = 0x80;
+        s->oamFlags = SPRITE_OAM_ORDER(2);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -294,7 +294,7 @@ NONMATCH("asm/non_matching/game/sa3/options/nes__sub_8091E84.inc", void sub_8091
         s->prevVariant = -1;
         s->x = I(nes->qUnk5C);
         s->y = I(nes->qUnk60);
-        s->oamFlags = 0xC0;
+        s->oamFlags = SPRITE_OAM_ORDER(3);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -313,7 +313,7 @@ NONMATCH("asm/non_matching/game/sa3/options/nes__sub_8091E84.inc", void sub_8091
         s->prevVariant = -1;
         s->x = I(nes->unk3C);
         s->y = I(nes->unk40);
-        s->oamFlags = 0x80;
+        s->oamFlags = SPRITE_OAM_ORDER(2);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -342,7 +342,7 @@ NONMATCH("asm/non_matching/game/sa3/options/nes__sub_8091E84.inc", void sub_8091
         s->prevVariant = -1;
         s->x = (s16)((s32)nes->qUnk44 >> 8);
         s->y = (s16)((s32)nes->qUnk48 >> 8);
-        s->oamFlags = 0x80;
+        s->oamFlags = SPRITE_OAM_ORDER(2);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -360,7 +360,7 @@ NONMATCH("asm/non_matching/game/sa3/options/nes__sub_8091E84.inc", void sub_8091
         s->prevVariant = -1;
         s->x = (s16)((s32)nes->unk3C >> 8);
         s->y = (s16)((s32)nes->unk40 >> 8);
-        s->oamFlags = 0x40;
+        s->oamFlags = SPRITE_OAM_ORDER(1);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -389,7 +389,7 @@ NONMATCH("asm/non_matching/game/sa3/options/nes__sub_8091E84.inc", void sub_8091
         s->prevVariant = -1;
         s->x = I(nes->qUnk44);
         s->y = I(nes->qUnk48);
-        s->oamFlags = 0x40;
+        s->oamFlags = SPRITE_OAM_ORDER(1);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -409,7 +409,7 @@ NONMATCH("asm/non_matching/game/sa3/options/nes__sub_8091E84.inc", void sub_8091
         s->prevVariant = -1;
         s->x = I(nes->unk6C);
         s->y = I(nes->unk70);
-        s->oamFlags = 0x40;
+        s->oamFlags = SPRITE_OAM_ORDER(1);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;

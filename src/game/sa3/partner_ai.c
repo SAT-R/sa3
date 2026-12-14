@@ -1345,12 +1345,11 @@ void sub_80B8E90(Struc_3001150_1C *strc, u16 input)
 // TODO: Match this mess without gotos!
 u32 sub_80B8EC4(Struc_3001150_1C *strc, Player *partner, Player *p)
 {
-    s16 state;
     s32 rand;
     u32 var_r1;
     u32 var_r3;
+    EPlayerAnimStatesSA3 state = p->charFlags.stateId;
 
-    state = p->charFlags.stateId;
     if (state == PAS__LOOK_UP) {
         goto set100;
     }
@@ -1432,7 +1431,7 @@ u32 sub_80B8F70(Struc_3001150_1C *strc, Player *partner, Player *p)
 
 #ifndef NON_MATCHING
     state = p->charFlags.stateId;
-    if (state != 1) {
+    if (state != PAS__LOOK_UP) {
         asm("");
         goto check_6;
     } else {
@@ -1440,7 +1439,7 @@ u32 sub_80B8F70(Struc_3001150_1C *strc, Player *partner, Player *p)
         goto skip;
     }
 check_6:
-    if (state == 6) {
+    if (state == PAS__AWAIT_INPUT_A) {
         var_r3 = 0x10;
         asm("");
         goto skip;
@@ -1451,11 +1450,11 @@ skip:
 #else
     state = p->charFlags.stateId;
     switch (state) {
-        case 1: {
+        case PAS__LOOK_UP: {
             var_r3 = 0x1000;
         } break;
 
-        case 6: {
+        case PAS__AWAIT_INPUT_A: {
             var_r3 = 0x10;
         } break;
 

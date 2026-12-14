@@ -2626,7 +2626,7 @@ void sub_80B51F4(SpStgContext *arg0)
     Sprite *s = &arg0->sprite88;
     const s16 sp[8] = { ANIM_SP_STAGE_EMERALD, 0x047B, 0x047C, 0x047D, 0x047E, 0x047F, 0x0480, 0 };
     s->tiles = NULL;
-    s->oamFlags = 0;
+    s->oamFlags = SPRITE_OAM_ORDER(0);
     s->anim = sp[arg0->zone];
     s->variant = 0;
     s->qAnimDelay = 0;
@@ -3331,7 +3331,7 @@ void sub_80B6370(s16 arg0, Arg2Task4_x744 *arg1)
         sprDest->frameFlags = 0xC0060 | temp_r4;
         sprDest->x = temp_r6;
         sprDest->y = strc4->unk8E0 + temp_r5;
-        sprDest->oamFlags = 0x180;
+        sprDest->oamFlags = SPRITE_OAM_ORDER(6);
         sub_8E8_80B69B4(sprDest);
 
         temp_r4_2 = &gOamBuffer[temp_r4 * 4].all.affineParam;
@@ -3378,7 +3378,7 @@ void sub_80B6464(s16 arg0, Arg2Task4_x744 *arg1)
         s->frameFlags = temp_r4 | 0xC0060;
         s->x = temp_r8;
         s->y = temp_r5;
-        s->oamFlags = 0xC0;
+        s->oamFlags = SPRITE_OAM_ORDER(3);
         sub_8E8_80B69B4(s);
 
         temp_r4_2 = &gOamBuffer[temp_r4 * 4].all.affineParam;

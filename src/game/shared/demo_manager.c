@@ -101,7 +101,7 @@ void DemoPlay_InitSprites(void)
     s->anim = sTileInfoPressStart[gStageData.language].anim;
     s->x = TXT_POS_PRESS_START_X;
     s->y = TXT_POS_PRESS_START_Y;
-    s->oamFlags = 0;
+    s->oamFlags = SPRITE_OAM_ORDER(0);
     s->qAnimDelay = 0;
     s->prevAnim = -1;
     s->variant = sTileInfoPressStart[gStageData.language].variant;
@@ -117,7 +117,7 @@ void DemoPlay_InitSprites(void)
     s->anim = ANIM_DEMO_PLAY;
     s->x = TXT_POS_DEMO_PLAY_X;
     s->y = TXT_POS_DEMO_PLAY_Y;
-    s->oamFlags = 0;
+    s->oamFlags = SPRITE_OAM_ORDER(0);
     s->qAnimDelay = 0;
     s->prevAnim = -1;
     s->variant = 0;

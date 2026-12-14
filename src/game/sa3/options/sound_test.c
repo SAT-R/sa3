@@ -476,7 +476,7 @@ void sub_8094144(OptionsSoundTest *st)
         s->prevVariant = 0xFF;
         s->x = (s16)st->unk68;
         s->y = (s16)st->unk6C;
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -494,7 +494,7 @@ void sub_8094144(OptionsSoundTest *st)
         s->prevVariant = -1;
         s->x = (s16)st->unk60;
         s->y = (s16)st->unk64;
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -512,7 +512,7 @@ void sub_8094144(OptionsSoundTest *st)
         s->prevVariant = -1;
         s->x = st->unk60 + 0x40;
         s->y = (s16)st->unk64;
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -531,7 +531,7 @@ void sub_8094144(OptionsSoundTest *st)
         s->prevVariant = -1;
         s->x = st->unk90;
         s->y = st->unk94;
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -550,7 +550,7 @@ void sub_8094144(OptionsSoundTest *st)
         s->prevVariant |= ~0;
         s->x = st->unk80;
         s->y = st->unk84;
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -568,7 +568,7 @@ void sub_8094144(OptionsSoundTest *st)
         s->prevVariant |= ~0;
         s->x = I(st->unk88);
         s->y = I(st->unk8C);
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -598,7 +598,7 @@ void Task_3DC_SoundTestUI_Init(void)
             temp_r0->prevVariant = 0xFF;
             temp_r0->x = 0;
             temp_r0->y = 0;
-            temp_r0->oamFlags = 0;
+            temp_r0->oamFlags = SPRITE_OAM_ORDER(0);
             temp_r0->animCursor = 0;
             temp_r0->qAnimDelay = 0;
             temp_r0->animSpeed = 0x10;

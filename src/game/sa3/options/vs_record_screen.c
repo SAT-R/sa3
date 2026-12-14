@@ -265,7 +265,7 @@ void sub_8096C60(OptionsVsRecordScreen *vsRecScreen)
     s->prevVariant = -1;
     s->x = I(vsRecScreen->qUnk138);
     s->y = I(vsRecScreen->qUnk13C);
-    s->oamFlags = 0xC0;
+    s->oamFlags = SPRITE_OAM_ORDER(3);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
@@ -281,7 +281,7 @@ void sub_8096C60(OptionsVsRecordScreen *vsRecScreen)
     s->prevVariant = -1;
     s->x = (s16)((s32)vsRecScreen->qUnk140 >> 8);
     s->y = (s16)((s32)vsRecScreen->qUnk144 >> 8);
-    s->oamFlags = 0;
+    s->oamFlags = SPRITE_OAM_ORDER(0);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
@@ -296,7 +296,7 @@ void sub_8096C60(OptionsVsRecordScreen *vsRecScreen)
     s->prevVariant = -1;
     s->x = 0;
     s->y = 8;
-    s->oamFlags = 0;
+    s->oamFlags = SPRITE_OAM_ORDER(0);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
@@ -331,7 +331,7 @@ void sub_8096C60(OptionsVsRecordScreen *vsRecScreen)
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
         s->palId = 0;
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->frameFlags = 0x80;
         UpdateSpriteAnimation(s);
     }
@@ -349,7 +349,7 @@ void sub_8096C60(OptionsVsRecordScreen *vsRecScreen)
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
         s->palId = 0;
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->frameFlags = 0x80;
         UpdateSpriteAnimation(s);
     }
@@ -446,7 +446,7 @@ void Task_VsRecordScreen(void)
                 s->qAnimDelay = 0;
                 s->animSpeed = 0x10;
                 s->palId = 0;
-                s->oamFlags = 0x40;
+                s->oamFlags = SPRITE_OAM_ORDER(1);
                 s->frameFlags = 0x2080;
                 UpdateSpriteAnimation(s);
             }
@@ -486,7 +486,7 @@ void Task_80970DC(void)
             temp_r0->qAnimDelay = 0;
             temp_r0->animSpeed = 0x10;
             temp_r0->palId = 0;
-            temp_r0->oamFlags = 0x40;
+            temp_r0->oamFlags = SPRITE_OAM_ORDER(1);
             temp_r0->frameFlags = 0x2080;
             UpdateSpriteAnimation(temp_r0);
         }

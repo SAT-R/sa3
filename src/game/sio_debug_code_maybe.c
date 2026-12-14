@@ -502,7 +502,7 @@ void sub_808D648(SDC_EC *arg0, s8 arg1)
         s->prevVariant = -1;
         s->x = 113;
         s->y = 103;
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -523,7 +523,7 @@ void sub_808D6BC(SDC_EC *arg0)
     s->prevVariant = -1;
     s->x = 120;
     s->y = 0x8C;
-    s->oamFlags = 0;
+    s->oamFlags = SPRITE_OAM_ORDER(0);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;

@@ -3756,7 +3756,7 @@ void InitChaosEmeraldSprites(AltarEmeraldCutsceneSuperSonic *emeraldsCut)
         emeraldsCut->unk1C[var_r5].unk10 = 1;
         emeraldsCut->unk1C[var_r5].unk12 = 0;
         var_r2->tiles = var_r6;
-        var_r2->oamFlags = 0x280;
+        var_r2->oamFlags = SPRITE_OAM_ORDER(10);
         var_r2->anim = sBossExtraAnimsChaosEmeralds[var_r5][0];
         var_r2->variant = sBossExtraAnimsChaosEmeralds[var_r5][1];
         var_r2->qAnimDelay = 0;
@@ -4201,11 +4201,11 @@ void sub_8080BD0(AltarEmeraldCutsceneEggmanEscape *arg0)
             temp_r7->anim = ANIM_EGGMAN_SIDE;
             temp_r7->variant = 12;
             temp_r7->prevVariant = -1;
-            temp_r7->oamFlags = 0x280;
+            temp_r7->oamFlags = SPRITE_OAM_ORDER(10);
             temp_r3->anim = ANIM_NEO_EGGMOBILE;
             temp_r3->variant = 5;
             temp_r3->prevVariant = -1;
-            temp_r3->oamFlags = 0x2C0;
+            temp_r3->oamFlags = SPRITE_OAM_ORDER(11);
             temp_r7->frameFlags |= 0x3E;
             temp_r3->frameFlags |= 0x3F;
             arg0->unk2 = 0x380;

@@ -180,7 +180,7 @@ void CreateStageRingsManager(void)
     s->anim = ANIM_RING;
     s->x = DISPLAY_CENTER_X;
     s->y = DISPLAY_CENTER_Y;
-    s->oamFlags = 0x280;
+    s->oamFlags = SPRITE_OAM_ORDER(10);
     s->qAnimDelay = 0;
     s->prevAnim = 0xFFFF;
     s->variant = 0;
@@ -242,7 +242,7 @@ void CreateCollectRingEffect(s32 inWorldX, s32 inWorldY)
         // NOTE: Initializing sprite pos to world pos
         s->x = worldX;
         s->y = worldY;
-        s->oamFlags = 0x280;
+        s->oamFlags = SPRITE_OAM_ORDER(10);
         s->qAnimDelay = 0;
         s->prevAnim = 0xFFFF;
         s->variant = 0;
@@ -278,7 +278,7 @@ void CreateCollectRingEffectNoSfx(s16 worldX, s16 worldY)
         // NOTE: Initializing sprite pos to world pos
         s->x = worldX;
         s->y = worldY;
-        s->oamFlags = 0x280;
+        s->oamFlags = SPRITE_OAM_ORDER(10);
         s->qAnimDelay = 0;
         s->prevAnim = 0xFFFF;
         s->variant = 0;
@@ -762,7 +762,7 @@ void sub_802AB10(s16 worldX, s16 worldY, Player *p)
     s->x = worldX;
     s->y = worldY;
     s->tiles = OBJ_VRAM0 + 0x4180;
-    s->oamFlags = 0x280;
+    s->oamFlags = SPRITE_OAM_ORDER(10);
     s->anim = ANIM_RING;
     s->variant = 0;
     s->animCursor = 0;

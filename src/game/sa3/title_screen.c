@@ -131,7 +131,7 @@ void sub_808A3D8(TitleScreenSA3 *title)
         s->prevVariant = -1;
         s->x = I(title->unk12);
         s->y = I(title->unk14);
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -150,7 +150,7 @@ void sub_808A3D8(TitleScreenSA3 *title)
         s->prevVariant = -1;
         s->x = I(title->unk1A);
         s->y = I(title->unk1C);
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -170,7 +170,7 @@ void sub_808A3D8(TitleScreenSA3 *title)
         s->prevVariant = -1;
         s->x = I(title->unk16);
         s->y = I(title->unk18);
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;

@@ -85,7 +85,7 @@ void sub_8078DB0(s16 anim, s8 pattern, s16 param2, bool8 param3)
     strc2C->unk2A = param3;
 
     s->tiles = 0;
-    s->oamFlags = 0;
+    s->oamFlags = SPRITE_OAM_ORDER(0);
     s->anim = anim;
     s->variant = pattern;
     s->qAnimDelay = 0;
@@ -203,7 +203,7 @@ struct Task *sub_8079758(u8 stateIndex, s16 x, s16 y, s16 arg3, u16 angle, u8 ar
         vramTarget = VramMalloc(gUnknown_080D5A6C[stateIndex].numTiles);
     }
     s->tiles = vramTarget;
-    s->oamFlags = 0x200;
+    s->oamFlags = SPRITE_OAM_ORDER(8);
     s->anim = gUnknown_080D5A6C[stateIndex].anim;
     s->variant = gUnknown_080D5A6C[stateIndex].pattern;
     s->qAnimDelay = 0;
@@ -279,7 +279,7 @@ void Task_C8_807990C(void)
 
             case ZONE_6: {
                 s = (Sprite *)&strcC8->sprites[0];
-                s->oamFlags = 0x2C0;
+                s->oamFlags = SPRITE_OAM_ORDER(11);
                 s->frameFlags = 0;
 
                 s = (Sprite *)&strcC8->sprites[1];
@@ -290,7 +290,7 @@ void Task_C8_807990C(void)
                 s->anim = ANIM_GEMERL_HOVER_AWAY;
                 s->variant = 0;
                 s->prevVariant = -1;
-                s->oamFlags = 0x280;
+                s->oamFlags = SPRITE_OAM_ORDER(10);
                 s->frameFlags = 0;
 
                 gCurTask->main = Task_C8_8079D40;
@@ -298,7 +298,7 @@ void Task_C8_807990C(void)
 
             case ZONE_5: {
                 s = (Sprite *)&strcC8->sprites[0];
-                s->oamFlags = 0x2C0;
+                s->oamFlags = SPRITE_OAM_ORDER(11);
                 s->frameFlags = 0;
 
                 s = (Sprite *)&strcC8->sprites[1];
@@ -309,7 +309,7 @@ void Task_C8_807990C(void)
                 s->anim = ANIM_GEMERL_HOVER_AWAY;
                 s->variant = 0;
                 s->prevVariant = -1;
-                s->oamFlags = 0x280;
+                s->oamFlags = SPRITE_OAM_ORDER(10);
                 s->frameFlags = 0;
 
                 gCurTask->main = Task_C8_8079DFC;

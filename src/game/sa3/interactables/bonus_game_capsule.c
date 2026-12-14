@@ -1334,7 +1334,7 @@ void sub_803B23C(Sprite *s)
     s->tiles = VramMalloc(gUnknown_080CF770[0].numTiles);
     s->anim = gUnknown_080CF770[6].anim;
     s->variant = gUnknown_080CF770[6].variant;
-    s->oamFlags = 0;
+    s->oamFlags = SPRITE_OAM_ORDER(0);
     s->animCursor = 0;
     s->qAnimDelay = Q(0);
     s->prevVariant = -1;

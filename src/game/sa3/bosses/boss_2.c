@@ -303,7 +303,7 @@ void sub_806AAA4(EggWheeler *boss)
     s3->prevVariant = -1;
     s3->x = I(boss->unk0) - gCamera.x;
     s3->y = I(boss->unk4) - gCamera.y;
-    s3->oamFlags = 0;
+    s3->oamFlags = SPRITE_OAM_ORDER(0);
     s3->animCursor = 0;
     s3->qAnimDelay = 0;
     s3->animSpeed = 0x10;

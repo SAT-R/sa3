@@ -143,7 +143,7 @@ void sub_8091150(OptionsButtonConfig *config)
         s->prevVariant = 0xFF;
         s->x = (s16)((u16)config->unk64 >> 8);
         s->y = (s16)((u16)config->unk66 >> 8);
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -163,7 +163,7 @@ void sub_8091150(OptionsButtonConfig *config)
             s->prevVariant = -1;
             s->x = (config->unk24[0][var_r7].x >> 8);
             s->y = (config->unk24[0][var_r7].y >> 8);
-            s->oamFlags = 0x40;
+            s->oamFlags = SPRITE_OAM_ORDER(1);
             s->animCursor = 0;
             s->qAnimDelay = 0;
             s->animSpeed = 0x10;
@@ -182,7 +182,7 @@ void sub_8091150(OptionsButtonConfig *config)
             s->prevVariant = -1;
             s->x = (config->unk24[1][var_r7].x >> 8);
             s->y = (config->unk24[1][var_r7].y >> 8);
-            s->oamFlags = 0x40;
+            s->oamFlags = SPRITE_OAM_ORDER(1);
             s->animCursor = 0;
             s->qAnimDelay = 0;
             s->animSpeed = 0x10;
@@ -203,7 +203,7 @@ void sub_8091150(OptionsButtonConfig *config)
         s->prevVariant = -1;
         s->x = config->unk24[0][config->highlitButton].x - 8;
         s->y = config->unk24[0][config->highlitButton].y + ((u16)config->highlitButton * 0x10) - 4;
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -222,7 +222,7 @@ void sub_8091150(OptionsButtonConfig *config)
         s->prevVariant |= ~0;
         s->x = config->unk24[0][config->highlitButton].x - 8;
         s->y = config->unk24[0][config->highlitButton].y + ((u16)config->highlitButton * 0x10) - 4;
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -247,7 +247,7 @@ void sub_8091150(OptionsButtonConfig *config)
         s->prevVariant = -1;
         s->x = I(config->unk54);
         s->y = I(config->unk58);
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;

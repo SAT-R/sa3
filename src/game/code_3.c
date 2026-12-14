@@ -130,7 +130,7 @@ void sub_80A1B68(StrcCode3 *strc)
     s->prevVariant = -1;
     s->x = 120;
     s->y = 140;
-    s->oamFlags = 0;
+    s->oamFlags = SPRITE_OAM_ORDER(0);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;

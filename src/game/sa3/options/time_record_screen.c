@@ -280,7 +280,7 @@ void sub_8094A98(TimeRecordScreen *trs)
         s->prevVariant = -1;
         s->x = I(trs->unk30);
         s->y = I(trs->unk34);
-        s->oamFlags = 0xC0;
+        s->oamFlags = SPRITE_OAM_ORDER(3);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -297,7 +297,7 @@ void sub_8094A98(TimeRecordScreen *trs)
     s->prevVariant = -1;
     s->x = (s16)((s32)trs->unk60 >> 8);
     s->y = (s16)((s32)trs->unk64 >> 8);
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
@@ -313,7 +313,7 @@ void sub_8094A98(TimeRecordScreen *trs)
     s->prevVariant = -1;
     s->x = (s16)((s32)trs->unk68 >> 8);
     s->y = (s16)((s32)trs->unk6C >> 8);
-    s->oamFlags = 0xC0;
+    s->oamFlags = SPRITE_OAM_ORDER(3);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
@@ -329,7 +329,7 @@ void sub_8094A98(TimeRecordScreen *trs)
     s->prevVariant = -1;
     s->x = I(trs->unk30);
     s->y = I(trs->unk34);
-    s->oamFlags = 0xC0;
+    s->oamFlags = SPRITE_OAM_ORDER(3);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
@@ -345,7 +345,7 @@ void sub_8094A98(TimeRecordScreen *trs)
     s->prevVariant = -1;
     s->x = I(trs->unk30);
     s->y = I(trs->unk34);
-    s->oamFlags = 0xC0;
+    s->oamFlags = SPRITE_OAM_ORDER(3);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
@@ -368,7 +368,7 @@ void sub_8094A98(TimeRecordScreen *trs)
         s->prevVariant = -1;
         s->x = I(trs->unk78[i].x);
         s->y = I(trs->unk78[i].y);
-        s->oamFlags = 0xC0;
+        s->oamFlags = SPRITE_OAM_ORDER(3);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -391,7 +391,7 @@ void sub_8094A98(TimeRecordScreen *trs)
         s->prevVariant = -1;
         s->x = I(trs->unk78[0].x);
         s->y = I(trs->unk78[0].y);
-        s->oamFlags = 0xC0;
+        s->oamFlags = SPRITE_OAM_ORDER(3);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -408,7 +408,7 @@ void sub_8094A98(TimeRecordScreen *trs)
     s->prevVariant = -1;
     s->x = I(trs->unk78[0].x);
     s->y = I(trs->unk78[0].y);
-    s->oamFlags = 0xC0;
+    s->oamFlags = SPRITE_OAM_ORDER(3);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
@@ -425,7 +425,7 @@ void sub_8094A98(TimeRecordScreen *trs)
         s->prevVariant = -1;
         s->x = I(trs->unk78[0].x);
         s->y = I(trs->unk78[0].y);
-        s->oamFlags = 0xC0;
+        s->oamFlags = SPRITE_OAM_ORDER(3);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -443,7 +443,7 @@ void sub_8094A98(TimeRecordScreen *trs)
     s->prevVariant = -1;
     s->x = I(trs->qUnk48);
     s->y = I(trs->qUnk4C);
-    s->oamFlags = 0xC0;
+    s->oamFlags = SPRITE_OAM_ORDER(3);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
@@ -459,7 +459,7 @@ void sub_8094A98(TimeRecordScreen *trs)
     s->prevVariant |= ~0;
     s->x = ((s32)trs->unk30 >> 8) + 0x2000;
     s->y = I(trs->unk34);
-    s->oamFlags = 0xC0;
+    s->oamFlags = SPRITE_OAM_ORDER(3);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;

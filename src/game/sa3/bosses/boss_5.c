@@ -185,7 +185,7 @@ Task *CreateEggChaserBoss(u8 *bossPhase, s32 worldX, s32 worldY)
         s->tiles = vram;
         s->anim = ANIM_BOSS_5_GEAR;
         s->variant = 0;
-        s->oamFlags = 0x280;
+        s->oamFlags = SPRITE_OAM_ORDER(10);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->prevVariant = -1;

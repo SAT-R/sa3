@@ -1260,7 +1260,7 @@ void sub_8076550(EggGravity *boss)
         s->tiles = boss->vram4C;
         s->anim = ANIM_BOSS_7_TUNNEL;
         s->variant = 0;
-        s->oamFlags = 0x200;
+        s->oamFlags = SPRITE_OAM_ORDER(8);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->prevVariant = -1;
@@ -2446,7 +2446,7 @@ void sub_8077D40(EggGravity104 *strc104)
             s->prevVariant = -1;
             s->x = 0;
             s->y = 0;
-            s->oamFlags = 0x40;
+            s->oamFlags = SPRITE_OAM_ORDER(1);
             s->animCursor = 0;
             s->qAnimDelay = 0;
             s->animSpeed = 0x10;
@@ -2483,7 +2483,7 @@ void sub_8077D40(EggGravity104 *strc104)
             s->prevVariant = -1;
             s->x = 0;
             s->y = 0;
-            s->oamFlags = 0;
+            s->oamFlags = SPRITE_OAM_ORDER(0);
             s->animCursor = 0;
             s->qAnimDelay = 0;
             s->animSpeed = 0x10;
@@ -2856,7 +2856,7 @@ void sub_80786B4(Arg0_80786B4 *arg0, s32 *arg1, s32 *arg2, u8 *arg3)
     s->prevVariant = -1;
     s->x = I(temp_r4->qUnk4Xs[0]);
     s->y = I(temp_r4->qUnkCYs[0]);
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;

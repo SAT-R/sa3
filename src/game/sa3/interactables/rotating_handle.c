@@ -224,7 +224,7 @@ NONMATCH("asm/non_matching/game/interactables/rotating_handle__Task_80326D8.inc"
                 gCurTask->main = Task_8032A8C;
                 return;
             }
-            if ((u32)(u16)((u16)p->charFlags.stateId - PAS__ROTATING_HANDLE_A) > 1U) {
+            if (!(p->charFlags.stateId == PAS__ROTATING_HANDLE_A || p->charFlags.stateId == PAS__ROTATING_HANDLE_B)) {
                 gCurTask->main = Task_8032A8C;
                 return;
             }
@@ -233,7 +233,7 @@ NONMATCH("asm/non_matching/game/interactables/rotating_handle__Task_80326D8.inc"
         }
 
         if ((0x01000100 & p->moveState) || (p->callback == Player_800D944)) {
-            p->moveState &= ~0x10000000;
+            p->moveState &= ~MOVESTATE_10000000;
             gCurTask->main = Task_8032A8C;
             asm("");
         } else {

@@ -439,7 +439,7 @@ static void InitSprites(CharacterSelect *cs)
         s->prevVariant = -1;
         s->x = I(cs->qUnk2C);
         s->y = I(cs->qUnk30);
-        s->oamFlags = 0x40;
+        s->oamFlags = SPRITE_OAM_ORDER(1);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = SPRITE_ANIM_SPEED(1.0);
@@ -457,7 +457,7 @@ static void InitSprites(CharacterSelect *cs)
         s->prevVariant = -1;
         s->x = I(cs->qTxtSelectAPlayerX);
         s->y = I(cs->qTxtSelectAPlayerY);
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = SPRITE_ANIM_SPEED(1.0);
@@ -475,7 +475,7 @@ static void InitSprites(CharacterSelect *cs)
         s->prevVariant = -1;
         s->x = DISPLAY_CENTER_X;
         s->y = I(cs->qNameTagPos[CS_CHARID_PLAYER].y);
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = SPRITE_ANIM_SPEED(1.0);
@@ -513,7 +513,7 @@ static void InitSprites(CharacterSelect *cs)
         s->prevVariant = -1;
         s->x = I(cs->qNameTagPos[CS_CHARID_PLAYER].x);
         s->y = I(cs->qNameTagPos[CS_CHARID_PLAYER].y);
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = SPRITE_ANIM_SPEED(1.0);
@@ -533,7 +533,7 @@ static void InitSprites(CharacterSelect *cs)
         s->prevVariant = -1;
         s->x = I(cs->qNameTagPos[CS_CHARID_PARTNER].x);
         s->y = I(cs->qNameTagPos[CS_CHARID_PARTNER].y);
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = SPRITE_ANIM_SPEED(1.0);
@@ -2239,7 +2239,7 @@ void sub_809A808(CharacterSelect *cs)
         s->prevVariant = -1;
         s->x = I(cs->qNameTagPos[CS_CHARID_PLAYER].x);
         s->y = I(cs->qNameTagPos[CS_CHARID_PLAYER].y);
-        s->oamFlags = 0x40;
+        s->oamFlags = SPRITE_OAM_ORDER(1);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;

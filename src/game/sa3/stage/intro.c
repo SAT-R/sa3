@@ -298,7 +298,7 @@ void CreateStageIntro(void)
 
     s->tiles = vram;
     s = &strc->sprites20[0];
-    s->oamFlags = 0;
+    s->oamFlags = SPRITE_OAM_ORDER(0);
     s->anim = sTileInfoActNames[strc->unk1 + var_r3].anim;
     s->variant = sTileInfoActNames[strc->unk1 + var_r3].variant;
     s->qAnimDelay = 0;
@@ -314,7 +314,7 @@ void CreateStageIntro(void)
     for (medalId = 0; medalId < ARRAY_COUNT(strc->sprMedals); medalId++) {
         s = &strc->sprMedals[medalId];
         s->tiles = vram;
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->anim = ANIM__ID(SA3, ACT_MEDALS);
         s->variant = medalId;
         s->qAnimDelay = 0;
@@ -331,7 +331,7 @@ void CreateStageIntro(void)
 
     s = &strc->sprites20[1];
     strc->sprites20[1].tiles = vram;
-    s->oamFlags = 0;
+    s->oamFlags = SPRITE_OAM_ORDER(0);
     s->anim = ANIM__ID(SA3, CHARACTER_NAMES);
     s->variant = ANIM__PATTERN(SA3, CHARACTER_NAMES, SONIC) + strc->pattPlayer;
     s->qAnimDelay = 0;
@@ -346,7 +346,7 @@ void CreateStageIntro(void)
 
     s = &strc->sprites20[2];
     strc->sprites20[2].tiles = vram;
-    s->oamFlags = 0;
+    s->oamFlags = SPRITE_OAM_ORDER(0);
     s->anim = ANIM__ID(SA3, CHARACTER_NAMES);
     s->variant = ANIM__PATTERN(SA3, CHARACTER_NAMES, SONIC) + strc->pattPartner;
     s->qAnimDelay = 0;
@@ -361,7 +361,7 @@ void CreateStageIntro(void)
 
     s = &strc->sprite98;
     s->tiles = vram;
-    s->oamFlags = 0;
+    s->oamFlags = SPRITE_OAM_ORDER(0);
     s->anim = ANIM__ID(SA3, CHARACTER_NAMES);
     s->variant = ANIM__PATTERN(SA3, CHARACTER_NAMES, AND);
     s->qAnimDelay = 0;
@@ -376,7 +376,7 @@ void CreateStageIntro(void)
 
     s = &strc->sprActEmblem;
     s->tiles = vram;
-    s->oamFlags = 0;
+    s->oamFlags = SPRITE_OAM_ORDER(0);
     s->anim = ANIM__ID(SA3, ACT_EMBLEM);
     s->variant = strc->unk2;
     s->qAnimDelay = 0;

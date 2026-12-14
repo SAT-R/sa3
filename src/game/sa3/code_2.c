@@ -322,7 +322,7 @@ void LoadCharacterSelectSprites(Code_2_0__270 *strc)
         s->prevVariant = -1;
         s->x = I(*strc->unk10);
         s->y = I(*strc->unk14);
-        s->oamFlags = 0x40;
+        s->oamFlags = SPRITE_OAM_ORDER(1);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -348,7 +348,7 @@ void LoadCharacterSelectSprites(Code_2_0__270 *strc)
         s->prevVariant = -1;
         s->x = I(*strc->unk10);
         s->y = I(*strc->unk14);
-        s->oamFlags = 0x40;
+        s->oamFlags = SPRITE_OAM_ORDER(1);
         s->animCursor = 0;
         s->qAnimDelay = (s16)0;
         s->animSpeed = 0x10;
@@ -848,7 +848,7 @@ void sub_809C354(Code_2_0__570 *strc)
             s->prevVariant = -1;
             s->x = I(strc->unk10[var_r5].x);
             s->y = I(strc->unk10[var_r5].y);
-            s->oamFlags = 0x280;
+            s->oamFlags = SPRITE_OAM_ORDER(10);
             s->animCursor = 0;
             s->qAnimDelay = 0;
             s->animSpeed = 0x10;
@@ -1110,7 +1110,7 @@ void sub_809C970(u8 *vram, u8 *someData)
         s->prevVariant = -1;
         s->x = I(strc->qUnk8);
         s->y = I(strc->qUnkC);
-        s->oamFlags = 0x200;
+        s->oamFlags = SPRITE_OAM_ORDER(8);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -1128,7 +1128,7 @@ void sub_809C970(u8 *vram, u8 *someData)
         s->prevVariant = -1;
         s->x = I(strc->qUnk8);
         s->y = I(strc->qUnkC);
-        s->oamFlags = 0x200;
+        s->oamFlags = SPRITE_OAM_ORDER(8);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -1267,7 +1267,7 @@ void sub_809CC80(u8 *vram, u8 *param1, u8 param2)
         s->prevVariant = -1;
         s->x = I(strc->unkC[i].x);
         s->y = I(strc->unkC[i].y);
-        s->oamFlags = 0x200;
+        s->oamFlags = SPRITE_OAM_ORDER(8);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -1286,7 +1286,7 @@ void sub_809CC80(u8 *vram, u8 *param1, u8 param2)
         s->prevVariant = -1;
         s->x = I(strc->unkC[0].x);
         s->y = I(strc->unkC[0].y);
-        s->oamFlags = 0x200;
+        s->oamFlags = SPRITE_OAM_ORDER(8);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -1396,7 +1396,7 @@ void sub_809CF04(u8 *vram, u8 *someData)
     s->prevVariant = -1;
     s->x = I(strc->qUnkC);
     s->y = I(strc->qUnk10);
-    s->oamFlags = 0x200;
+    s->oamFlags = SPRITE_OAM_ORDER(8);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
@@ -1425,7 +1425,7 @@ void sub_809CFA8(u8 *vram, u8 *someData)
     s->prevVariant = -1;
     s->x = I(strc->qUnkC);
     s->y = I(strc->qUnk10);
-    s->oamFlags = 0x1C0;
+    s->oamFlags = SPRITE_OAM_ORDER(7);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
@@ -1725,7 +1725,7 @@ void sub_809D6A0(Code_2_1 *strc)
         s->prevVariant = -1;
         s->x = I(strc->unk1C);
         s->y = I(strc->unk20);
-        s->oamFlags = 0x180;
+        s->oamFlags = SPRITE_OAM_ORDER(6);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -1743,7 +1743,7 @@ void sub_809D6A0(Code_2_1 *strc)
         s->prevVariant = -1;
         s->x = I(strc->unk24);
         s->y = I(strc->unk28);
-        s->oamFlags = 0x180;
+        s->oamFlags = SPRITE_OAM_ORDER(6);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -1761,7 +1761,7 @@ void sub_809D6A0(Code_2_1 *strc)
         s->prevVariant = -1;
         s->x = I(strc->unk24);
         s->y = I(strc->unk28);
-        s->oamFlags = 0x180;
+        s->oamFlags = SPRITE_OAM_ORDER(6);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -1779,7 +1779,7 @@ void sub_809D6A0(Code_2_1 *strc)
         s->prevVariant = -1;
         s->x = I(strc->unk2C);
         s->y = I(strc->unk30);
-        s->oamFlags = 0x180;
+        s->oamFlags = SPRITE_OAM_ORDER(6);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -2727,7 +2727,7 @@ void sub_809E978(Code_2_2 *strc)
     s->prevVariant = -1;
     s->x = I(strc->unk20);
     s->y = I(strc->unk24);
-    s->oamFlags = 0;
+    s->oamFlags = SPRITE_OAM_ORDER(0);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
@@ -2743,7 +2743,7 @@ void sub_809E978(Code_2_2 *strc)
     s->prevVariant = -1;
     s->x = I(strc->unk28);
     s->y = I(strc->unk2C);
-    s->oamFlags = 0;
+    s->oamFlags = SPRITE_OAM_ORDER(0);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
@@ -2759,7 +2759,7 @@ void sub_809E978(Code_2_2 *strc)
     s->prevVariant = -1;
     s->x = I(strc->unk20);
     s->y = I(strc->unk24);
-    s->oamFlags = 0;
+    s->oamFlags = SPRITE_OAM_ORDER(0);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
@@ -2775,7 +2775,7 @@ void sub_809E978(Code_2_2 *strc)
     s->prevVariant = -1;
     s->x = I(strc->unk20);
     s->y = I(strc->unk24);
-    s->oamFlags = 0;
+    s->oamFlags = SPRITE_OAM_ORDER(0);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
@@ -2792,7 +2792,7 @@ void sub_809E978(Code_2_2 *strc)
     s->prevVariant = -1;
     s->x = I(strc->unk20);
     s->y = I(strc->unk24);
-    s->oamFlags = 0;
+    s->oamFlags = SPRITE_OAM_ORDER(0);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
@@ -2808,7 +2808,7 @@ void sub_809E978(Code_2_2 *strc)
     s->prevVariant = -1;
     s->x = I(strc->unk20);
     s->y = I(strc->unk24);
-    s->oamFlags = 0;
+    s->oamFlags = SPRITE_OAM_ORDER(0);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
@@ -2823,7 +2823,7 @@ void sub_809E978(Code_2_2 *strc)
     s->prevVariant = -1;
     s->x = I(strc->unk20);
     s->y = I(strc->unk24);
-    s->oamFlags = 0;
+    s->oamFlags = SPRITE_OAM_ORDER(0);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;

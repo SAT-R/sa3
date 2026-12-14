@@ -155,7 +155,7 @@ void sub_808FDCC(OptionsLanguage *lang)
     s->prevVariant = -1;
     s->x = I(lang->unk54.x);
     s->y = I(lang->unk54.y);
-    s->oamFlags = 0;
+    s->oamFlags = SPRITE_OAM_ORDER(0);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
@@ -199,7 +199,7 @@ void sub_808FDCC(OptionsLanguage *lang)
         s->prevVariant = -1;
         s->x = I(lang->unk44.x);
         s->y = I(lang->unk44.y);
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -218,7 +218,7 @@ void sub_808FDCC(OptionsLanguage *lang)
         s->prevVariant = -1;
         s->x = lang->unk14[lang->highlitButton].x - 1;
         s->y = lang->unk14[lang->highlitButton].y + ((u16)lang->highlitButton * 0x10) + 1;
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;

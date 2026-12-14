@@ -139,7 +139,7 @@ void sub_8002414(void)
     s->tiles = OBJ_VRAM0 + 0x2800;
     s->anim = 1427;
     s->variant = 0;
-    s->oamFlags = 0;
+    s->oamFlags = SPRITE_OAM_ORDER(0);
     s->x = 0;
     s->y = DISPLAY_CENTER_Y;
     s->animCursor = 0;
@@ -154,7 +154,7 @@ void sub_8002414(void)
     s->tiles = OBJ_VRAM0 + 0x29C0;
     s->anim = 1427;
     s->variant = 1;
-    s->oamFlags = 0;
+    s->oamFlags = SPRITE_OAM_ORDER(0);
     s->x = 0;
     s->y = DISPLAY_CENTER_Y;
     s->animCursor = 0;
@@ -936,7 +936,7 @@ void sub_800341C(void)
         s->anim = temp_r6;
         s->x = DISPLAY_CENTER_X;
         s->y = DISPLAY_CENTER_Y;
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->qAnimDelay = 0;
         s->prevAnim = 0xFFFF;
         s->variant = temp_r5;
@@ -1164,7 +1164,7 @@ void Task_TimeOver_InitSprites()
     s->tiles = OBJ_VRAM0 + 0x2000;
     s->anim = 1427;
     s->variant = 2;
-    s->oamFlags = 0;
+    s->oamFlags = SPRITE_OAM_ORDER(0);
     s->x = 0;
     s->y = DISPLAY_CENTER_Y;
     s->animCursor = 0;
@@ -1179,7 +1179,7 @@ void Task_TimeOver_InitSprites()
     s->tiles = OBJ_VRAM0 + 0x29C0;
     s->anim = 1427;
     s->variant = 1;
-    s->oamFlags = 0;
+    s->oamFlags = SPRITE_OAM_ORDER(0);
     s->x = 0;
     s->y = DISPLAY_CENTER_Y;
     s->animCursor = 0;

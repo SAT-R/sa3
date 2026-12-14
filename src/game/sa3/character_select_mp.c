@@ -164,7 +164,7 @@ static void CharSelectMP_InitSprites(CharacterSelectMP *cs)
         s->prevVariant = 0xFF;
         s->x = I(cs->qUnk3C);
         s->y = I(cs->qUnk40);
-        s->oamFlags = 0x40;
+        s->oamFlags = SPRITE_OAM_ORDER(1);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -181,7 +181,7 @@ static void CharSelectMP_InitSprites(CharacterSelectMP *cs)
         s->prevVariant = -1;
         s->x = I(cs->qUnk34);
         s->y = I(cs->qUnk38);
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -198,7 +198,7 @@ static void CharSelectMP_InitSprites(CharacterSelectMP *cs)
         s->prevVariant = -1;
         s->x = DISPLAY_CENTER_X;
         s->y = I(cs->qNameTagPos[CS_CHARID_PLAYER].y);
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -234,7 +234,7 @@ static void CharSelectMP_InitSprites(CharacterSelectMP *cs)
         s->prevVariant = -1;
         s->x = I(cs->qNameTagPos[CS_CHARID_PLAYER].x);
         s->y = I(cs->qNameTagPos[CS_CHARID_PLAYER].y);
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -253,7 +253,7 @@ static void CharSelectMP_InitSprites(CharacterSelectMP *cs)
         s->prevVariant = -1;
         s->x = I(cs->qNameTagPos[CS_CHARID_PARTNER].x);
         s->y = I(cs->qNameTagPos[CS_CHARID_PARTNER].y);
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -270,7 +270,7 @@ static void CharSelectMP_InitSprites(CharacterSelectMP *cs)
         s->prevVariant = -1;
         s->x = I(cs->qNameTagPos[CS_CHARID_PLAYER].x);
         s->y = I(cs->qNameTagPos[CS_CHARID_PLAYER].y);
-        s->oamFlags = 0x40;
+        s->oamFlags = SPRITE_OAM_ORDER(1);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -287,7 +287,7 @@ static void CharSelectMP_InitSprites(CharacterSelectMP *cs)
         s->prevVariant = -1;
         s->x = (s16)((s32)cs->qUnk4C >> 8);
         s->y = (s16)((s32)cs->qUnk50 >> 8);
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -999,7 +999,7 @@ void sub_80A0A08(CharacterSelectMP *cs)
     s->prevVariant = 0xFF;
     s->x = (s16)((s32)cs->qNameTagPos[0].x >> 8);
     s->y = I(cs->qNameTagPos[0].y);
-    s->oamFlags = 0x40;
+    s->oamFlags = SPRITE_OAM_ORDER(1);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;

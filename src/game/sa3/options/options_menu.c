@@ -467,9 +467,9 @@ void sub_808B664(OptionsMenu *options, u8 arg1)
         s->prevVariant = -1;
 
         if (i == 0) {
-            s->oamFlags = 0x100;
+            s->oamFlags = SPRITE_OAM_ORDER(4);
         } else {
-            s->oamFlags = 0x180;
+            s->oamFlags = SPRITE_OAM_ORDER(6);
         }
 
         s->animCursor = 0;
@@ -491,7 +491,7 @@ void sub_808B664(OptionsMenu *options, u8 arg1)
     if (arg1 == 0) {
         s->tiles = options->vramA8;
         options->vramA8 += 0x380;
-        s->oamFlags = 0x140;
+        s->oamFlags = SPRITE_OAM_ORDER(5);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -511,7 +511,7 @@ void sub_808B664(OptionsMenu *options, u8 arg1)
         if (arg1 == 0) {
             s->tiles = options->vramA8;
             options->vramA8 += gUnknown_080D6AE0.numTiles * TILE_SIZE_4BPP;
-            s->oamFlags = 0xC0;
+            s->oamFlags = SPRITE_OAM_ORDER(3);
             s->animCursor = 0;
             s->qAnimDelay = 0;
             s->animSpeed = 0x10;
@@ -532,7 +532,7 @@ void sub_808B664(OptionsMenu *options, u8 arg1)
         if (arg1 == 0) {
             s->tiles = options->vramA8;
             options->vramA8 += 0x200;
-            s->oamFlags = 0x140;
+            s->oamFlags = SPRITE_OAM_ORDER(5);
             s->animCursor = 0;
             s->qAnimDelay = 0;
             s->animSpeed = 0x10;
@@ -553,7 +553,7 @@ void sub_808B664(OptionsMenu *options, u8 arg1)
         if (arg1 == 0) {
             s->tiles = options->vramA8;
             options->vramA8 += 0x200;
-            s->oamFlags = 0x140;
+            s->oamFlags = SPRITE_OAM_ORDER(5);
             s->animCursor = 0;
             s->qAnimDelay = 0;
             s->animSpeed = 0x10;
@@ -574,7 +574,7 @@ void sub_808B664(OptionsMenu *options, u8 arg1)
         if (arg1 == 0) {
             s->tiles = options->vramA8;
             options->vramA8 += 0x200;
-            s->oamFlags = 0x140;
+            s->oamFlags = SPRITE_OAM_ORDER(5);
             s->animCursor = 0;
             s->qAnimDelay = 0;
             s->animSpeed = 0x10;
@@ -625,7 +625,7 @@ void Task_808B9B4(void)
         s->prevVariant = -1;
         s->x = I(options->unk78[2].x);
         s->y = I(options->unk78[2].y);
-        s->oamFlags = 0x80;
+        s->oamFlags = SPRITE_OAM_ORDER(2);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -1635,9 +1635,9 @@ void sub_808CFC4(OptionsMenu *options)
     for (i = 0; i < 8; i++) {
         s = &options->spr16C[i];
         if (i == options->unk8) {
-            s->oamFlags = 0;
+            s->oamFlags = SPRITE_OAM_ORDER(0);
         } else {
-            s->oamFlags = 0x100;
+            s->oamFlags = SPRITE_OAM_ORDER(4);
         }
         UpdateSpriteAnimation(s);
     }

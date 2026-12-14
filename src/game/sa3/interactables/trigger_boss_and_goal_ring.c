@@ -93,7 +93,7 @@ void CreateBossTriggerZoneOutline(TriggerBossOrGoal *trig)
     s->anim = ANIM_SEESAW_1;
     s->variant = 3;
     s->prevVariant = -1;
-    s->oamFlags = 0;
+    s->oamFlags = SPRITE_OAM_ORDER(0);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;

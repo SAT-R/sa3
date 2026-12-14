@@ -521,7 +521,7 @@ void sub_80536F0(Strc_220_sub_8053128 *strc220)
         var_r2->anim = ANIM_DEBUG_CONV_TEXT;
         var_r2->x = 0;
         var_r2->y = 0;
-        var_r2->oamFlags = 0;
+        var_r2->oamFlags = SPRITE_OAM_ORDER(0);
         var_r2->qAnimDelay = 0;
         var_r2->prevAnim = -1;
         var_r2->variant = i;
@@ -1236,7 +1236,7 @@ void Task_274_80548E0(Strc_274_8053284 *strc)
     s->tiles = VramMalloc(gUnknown_080D1CAE[charDup][2]);
     s->anim = gUnknown_080D1CAE[strc->paramA][0];
     s->variant = gUnknown_080D1CAE[strc->paramA][1];
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = matchingZero;
     s->animCursor = matchingZero;
     s->x = strc->someXA + strc->someX2;
@@ -1251,7 +1251,7 @@ void Task_274_80548E0(Strc_274_8053284 *strc)
     s->tiles = VramMalloc(4U);
     s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
     s->variant = 5;
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = matchingZero;
     s->animCursor = matchingZero;
     s->x = strc->someXA + strc->someX3;
@@ -1266,7 +1266,7 @@ void Task_274_80548E0(Strc_274_8053284 *strc)
     s->tiles = VramMalloc(gUnknown_080D1CAE[charPartner][2]);
     s->anim = gUnknown_080D1CAE[strc->paramB][0];
     s->variant = gUnknown_080D1CAE[strc->paramB][1];
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = matchingZero;
     s->animCursor = matchingZero;
     s->x = strc->someXA + strc->someX4;
@@ -1282,7 +1282,7 @@ void Task_274_80548E0(Strc_274_8053284 *strc)
     s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
     s->variant = 0xA;
     strc->unk17 = 0x3A;
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = matchingZero;
     s->animCursor = matchingZero;
     s->x = strc->someX;
@@ -1297,7 +1297,7 @@ void Task_274_80548E0(Strc_274_8053284 *strc)
     s->tiles = VramMalloc(12);
     s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
     s->variant = 0x17;
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = matchingZero;
     s->animCursor = matchingZero;
     s->x = strc->someX + strc->unk17;
@@ -1312,7 +1312,7 @@ void Task_274_80548E0(Strc_274_8053284 *strc)
     s->tiles = VramMalloc(16);
     s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
     s->variant = 11;
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = matchingZero;
     s->animCursor = matchingZero;
     s->x = 0x34;
@@ -1337,7 +1337,7 @@ void Task_274_80548E0(Strc_274_8053284 *strc)
     s->tiles = VramMalloc(4U);
     s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
     s->variant = sp00[0] + 0xD;
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = matchingZero;
     s->animCursor = matchingZero;
     s->x = strc->unk18 + 0x54;
@@ -1352,7 +1352,7 @@ void Task_274_80548E0(Strc_274_8053284 *strc)
     s->tiles = VramMalloc(4U);
     s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
     s->variant = sp00[1] + 0xD;
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = matchingZero;
     s->animCursor = matchingZero;
     s->x = strc->unk18 + 0x44;
@@ -1367,7 +1367,7 @@ void Task_274_80548E0(Strc_274_8053284 *strc)
     s->tiles = VramMalloc(2U);
     s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
     s->variant = 0xC;
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = matchingZero;
     s->animCursor = matchingZero;
     s->x = strc->unk18 + 0x3A;
@@ -1382,7 +1382,7 @@ void Task_274_80548E0(Strc_274_8053284 *strc)
     s->tiles = VramMalloc(4U);
     s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
     s->variant = sp00[2] + 0xD;
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = matchingZero;
     s->animCursor = matchingZero;
     s->x = strc->unk18 + 0x2A;
@@ -1397,7 +1397,7 @@ void Task_274_80548E0(Strc_274_8053284 *strc)
     s->tiles = VramMalloc(4U);
     s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
     s->variant = sp00[3] + 0xD;
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = matchingZero;
     s->animCursor = matchingZero;
     s->x = strc->unk18 + 0x1A;
@@ -1412,7 +1412,7 @@ void Task_274_80548E0(Strc_274_8053284 *strc)
     s->tiles = VramMalloc(2U);
     s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
     s->variant = 12;
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = matchingZero;
     s->animCursor = matchingZero;
     s->x = strc->unk18 + 0x10;
@@ -1427,7 +1427,7 @@ void Task_274_80548E0(Strc_274_8053284 *strc)
     s->tiles = VramMalloc(4U);
     s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
     s->variant = sp00[4] + 0xD;
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = matchingZero;
     s->animCursor = matchingZero;
     s->x = strc->unk18;
@@ -1460,7 +1460,7 @@ void Task_274_80548E0(Strc_274_8053284 *strc)
     s->tiles = VramMalloc(gUnknown_080D1CD2[act][2]);
     s->anim = gUnknown_080D1CD2[act][0];
     s->variant = gUnknown_080D1CD2[act][1];
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = 0;
     s->animCursor = 0;
     s->x = DISPLAY_CENTER_X;
@@ -1475,7 +1475,7 @@ void Task_274_80548E0(Strc_274_8053284 *strc)
     s->tiles = VramMalloc(6U);
     s->anim = 948;
     s->variant = 8;
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = 0x40000;
     s->animCursor = 0;
     s->x = DISPLAY_CENTER_X;
@@ -1843,7 +1843,7 @@ void sub_8055614(Strc_2A4_8053284 *strc)
     s->tiles = VramMalloc(gUnknown_080D1CAE[charPlayer][2]);
     s->anim = gUnknown_080D1CAE[charPlayer][0];
     s->variant = gUnknown_080D1CAE[charPlayer][1];
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = 0;
     s->animCursor = 0;
     s->x = strc->unk292 + strc->someX2;
@@ -1858,7 +1858,7 @@ void sub_8055614(Strc_2A4_8053284 *strc)
     s->tiles = VramMalloc(4U);
     s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
     s->variant = 5;
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = 0;
     s->animCursor = 0;
     s->x = strc->unk292 + strc->someX3;
@@ -1875,7 +1875,7 @@ void sub_8055614(Strc_2A4_8053284 *strc)
     s->tiles = VramMalloc(gUnknown_080D1CAE[charPartner][2]);
     s->anim = gUnknown_080D1CAE[charPartner][0];
     s->variant = gUnknown_080D1CAE[charPartner][1];
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = 0;
     s->animCursor = 0;
     s->x = strc->unk292 + strc->someX4;
@@ -1902,7 +1902,7 @@ void sub_8055614(Strc_2A4_8053284 *strc)
         s->variant = 10;
         strc->unk29F = 0x3A;
     }
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = 0;
     s->animCursor = 0;
     s->x = (s16)strc->someX;
@@ -1916,7 +1916,7 @@ void sub_8055614(Strc_2A4_8053284 *strc)
     s->tiles = VramMalloc(0xCU);
     s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
     s->variant = 0x17;
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = 0;
     s->animCursor = 0;
     s->x = strc->someX + strc->unk29F;
@@ -1931,7 +1931,7 @@ void sub_8055614(Strc_2A4_8053284 *strc)
     s->tiles = VramMalloc(0x10U);
     s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
     s->variant = 0xB;
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = 0;
     s->animCursor = 0;
     s->x = 0x34;
@@ -1956,7 +1956,7 @@ void sub_8055614(Strc_2A4_8053284 *strc)
     s->tiles = VramMalloc(4U);
     s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
     s->variant = sp00[0] + 0xD;
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = 0;
     s->animCursor = 0;
     s->x = strc->unk2A0 + 0x54;
@@ -1971,7 +1971,7 @@ void sub_8055614(Strc_2A4_8053284 *strc)
     s->tiles = VramMalloc(4U);
     s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
     s->variant = sp00[1] + 0xD;
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = 0;
     s->animCursor = 0;
     s->x = strc->unk2A0 + 0x44;
@@ -1986,7 +1986,7 @@ void sub_8055614(Strc_2A4_8053284 *strc)
     s->tiles = VramMalloc(2U);
     s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
     s->variant = 0xC;
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = 0;
     s->animCursor = 0;
     s->x = strc->unk2A0 + 0x3A;
@@ -2001,7 +2001,7 @@ void sub_8055614(Strc_2A4_8053284 *strc)
     s->tiles = VramMalloc(4U);
     s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
     s->variant = sp00[2] + 0xD;
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = 0;
     s->animCursor = 0;
     s->x = strc->unk2A0 + 0x2A;
@@ -2016,7 +2016,7 @@ void sub_8055614(Strc_2A4_8053284 *strc)
     s->tiles = VramMalloc(4U);
     s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
     s->variant = sp00[3] + 0xD;
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = 0;
     s->animCursor = 0;
     s->x = strc->unk2A0 + 0x1A;
@@ -2031,7 +2031,7 @@ void sub_8055614(Strc_2A4_8053284 *strc)
     s->tiles = VramMalloc(2U);
     s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
     s->variant = 0xC;
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = 0;
     s->animCursor = 0;
     s->x = strc->unk2A0 + 0x10;
@@ -2046,7 +2046,7 @@ void sub_8055614(Strc_2A4_8053284 *strc)
     s->tiles = VramMalloc(4U);
     s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
     s->variant = sp00[4] + 0xD;
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = 0;
     s->animCursor = 0;
     s->x = (s16)strc->unk2A0;
@@ -2082,7 +2082,7 @@ void sub_8055614(Strc_2A4_8053284 *strc)
     s->tiles = VramMalloc(gUnknown_080D1CD2[act][2]);
     s->anim = gUnknown_080D1CD2[act][0];
     s->variant = gUnknown_080D1CD2[act][1];
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = 0;
     s->animCursor = 0;
     s->x = DISPLAY_CENTER_X;
@@ -2097,7 +2097,7 @@ void sub_8055614(Strc_2A4_8053284 *strc)
     s->tiles = VramMalloc(6U);
     s->anim = 0x3B4;
     s->variant = 8;
-    s->oamFlags = 0x80;
+    s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = 0x40000;
     s->animCursor = 0;
     s->x = DISPLAY_CENTER_X;
@@ -2126,7 +2126,7 @@ void sub_8055614(Strc_2A4_8053284 *strc)
         s->tiles = VramMalloc(8U);
         s->anim = ANIM_TIME_RECORD_RANKS;
         s->variant = rank;
-        s->oamFlags = 0x40;
+        s->oamFlags = SPRITE_OAM_ORDER(1);
         s->frameFlags = 0;
         s->animCursor = 0;
         s->x = 0x68;

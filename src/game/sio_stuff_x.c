@@ -3771,7 +3771,7 @@ void sub_8027FD4(void *arg0) {
     temp_r1->prevVariant = 0xFF;
     temp_r1->x = 0x78;
     temp_r1->y = 0x8C;
-    temp_r1->oamFlags = 0;
+    temp_r1->oamFlags = SPRITE_OAM_ORDER(0);
     temp_r1->animCursor = 0;
     temp_r1->qAnimDelay = 0;
     temp_r1->animSpeed = 0x10;
@@ -3786,7 +3786,7 @@ void sub_8027FD4(void *arg0) {
     temp_r1_2->prevVariant = -1U;
     temp_r1_2->x = 0x70;
     temp_r1_2->y = 0x68;
-    temp_r1_2->oamFlags = 0;
+    temp_r1_2->oamFlags = SPRITE_OAM_ORDER(0);
     temp_r1_2->animCursor = 0;
     temp_r1_2->qAnimDelay = 0;
     temp_r1_2->animSpeed = 0x10;
@@ -3904,7 +3904,7 @@ void sub_8028160(void *arg0) {
     temp_r1->prevVariant = -1U;
     temp_r1->x = 0x50;
     temp_r1->y = 0x6C;
-    temp_r1->oamFlags = 0;
+    temp_r1->oamFlags = SPRITE_OAM_ORDER(0);
     temp_r1->animCursor = 0;
     temp_r1->qAnimDelay = 0;
     temp_r1->animSpeed = 0x10;
@@ -3920,7 +3920,7 @@ void sub_8028160(void *arg0) {
     temp_r1_2->prevVariant = -1U;
     temp_r1_2->x = 0x70;
     temp_r1_2->y = 0x58;
-    temp_r1_2->oamFlags = 0;
+    temp_r1_2->oamFlags = SPRITE_OAM_ORDER(0);
     temp_r1_2->animCursor = 0;
     temp_r1_2->qAnimDelay = 0;
     temp_r1_2->animSpeed = 0x10;
@@ -4433,7 +4433,7 @@ void sub_8028DEC(Background *arg0) {
         temp_r7->variant = 0;
         temp_r7->x = 0x78;
         temp_r7->y = (temp_r4_2 * 0x28) + 0x14;
-        temp_r7->oamFlags = 0x280;
+        temp_r7->oamFlags = SPRITE_OAM_ORDER(10);
         temp_r7->qAnimDelay = 0;
         sp40 = -1U;
         temp_r7->prevAnim = 0xFFFF;

@@ -168,7 +168,7 @@ Task *CreateGemerl(u8 *param0, s32 worldX, s32 worldY)
     s->tiles = gemerl->vram4 + 4 * TILE_SIZE_4BPP;
     s->anim = 1273;
     s->variant = 1;
-    s->oamFlags = 0x280;
+    s->oamFlags = SPRITE_OAM_ORDER(10);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->prevVariant = -1;

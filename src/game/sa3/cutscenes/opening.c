@@ -1021,7 +1021,7 @@ void sub_80A3228(OpeningEggman *opEggman)
         s->prevVariant = 0xFF;
         s->x = (s16)((s32)opEggman->unk24 >> 8);
         s->y = (s16)((s32)opEggman->unk28 >> 8);
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -1039,7 +1039,7 @@ void sub_80A3228(OpeningEggman *opEggman)
         s->prevVariant = -1;
         s->x = I(opEggman->unk1C);
         s->y = I(opEggman->unk20);
-        s->oamFlags = 0x40;
+        s->oamFlags = SPRITE_OAM_ORDER(1);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -1057,7 +1057,7 @@ void sub_80A3228(OpeningEggman *opEggman)
         s->prevVariant = -1;
         s->x = I(opEggman->unk1C);
         s->y = I(opEggman->unk20);
-        s->oamFlags = 0x40;
+        s->oamFlags = SPRITE_OAM_ORDER(1);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -1652,7 +1652,7 @@ void sub_80A3FDC(Opening94_B *strc94_B)
         s->prevVariant = -1;
         s->x = I(strc94_B->unk20);
         s->y = I(strc94_B->unk24);
-        s->oamFlags = 0x280;
+        s->oamFlags = SPRITE_OAM_ORDER(10);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;

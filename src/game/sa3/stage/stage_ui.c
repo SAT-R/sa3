@@ -231,7 +231,7 @@ Task *sub_80215A0(void)
     s->tiles = tiles;
     s->anim = ANIM_LIFE_ICONS;
     s->variant = patternsLifeIcon[partner->charFlags.character];
-    s->oamFlags = 0x180;
+    s->oamFlags = SPRITE_OAM_ORDER(6);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->prevVariant = -1;
@@ -251,7 +251,7 @@ Task *sub_80215A0(void)
         s->tiles = tiles;
         s->anim = ANIM_UI_SPECIAL_KEY;
         s->variant = 0;
-        s->oamFlags = 0x180;
+        s->oamFlags = SPRITE_OAM_ORDER(6);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->prevVariant |= -1;
@@ -267,7 +267,7 @@ Task *sub_80215A0(void)
     s->tiles = tiles;
     s->anim = ANIM_UI_CHARACTER_TYPE;
     s->variant = patternsCharType[p->charFlags.character][partner->charFlags.character];
-    s->oamFlags = 0x180;
+    s->oamFlags = SPRITE_OAM_ORDER(6);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->prevVariant |= -1;
@@ -283,7 +283,7 @@ Task *sub_80215A0(void)
     s->tiles = tiles;
     s->anim = 0x58D;
     s->variant = 0;
-    s->oamFlags = 0x180;
+    s->oamFlags = SPRITE_OAM_ORDER(6);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->prevVariant |= -1;
@@ -298,7 +298,7 @@ Task *sub_80215A0(void)
         s->tiles = ALLOC_TILES(ANIM_ZONEX_NAME);
         s->anim = ANIM_ZONEX_NAME;
         s->variant = gStageData.zone;
-        s->oamFlags = 0x180;
+        s->oamFlags = SPRITE_OAM_ORDER(6);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->prevVariant |= -1;
@@ -742,7 +742,7 @@ Task *sub_8021EE8(void)
     s->tiles = tiles;
     s->anim = ANIM_INDICATOR_SONIC;
     s->variant = 1;
-    s->oamFlags = 0x180;
+    s->oamFlags = SPRITE_OAM_ORDER(6);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->prevVariant |= -1;
@@ -759,7 +759,7 @@ Task *sub_8021EE8(void)
     s->tiles = tiles;
     s->anim = 0x58C;
     s->variant = patternsCharType[p->charFlags.character][partner->charFlags.character];
-    s->oamFlags = 0x180;
+    s->oamFlags = SPRITE_OAM_ORDER(6);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->prevVariant = -1;
@@ -775,7 +775,7 @@ Task *sub_8021EE8(void)
     s->tiles = tiles;
     s->anim = 1515;
     s->variant = 0;
-    s->oamFlags = 0x180;
+    s->oamFlags = SPRITE_OAM_ORDER(6);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->prevVariant |= -1;
@@ -791,7 +791,7 @@ Task *sub_8021EE8(void)
     s->tiles = tiles;
     s->anim = 1514;
     s->variant = 0;
-    s->oamFlags = 0x180;
+    s->oamFlags = SPRITE_OAM_ORDER(6);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->prevVariant |= -1;

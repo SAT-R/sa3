@@ -94,8 +94,10 @@ void Task_SpringMain(void)
         sb = 0;
 
         state = p->charFlags.stateId;
-        if ((state == 168) || (state == 184) || (state == 204) || ((state == 213) && (p->charFlags.animPattern == 1)) || (state == 230)
-            || (state == 254) || (state == 255) || (state == 258) || (state == 259) || (state == 260) || (state == 256)) {
+        if ((state == PAS__SONIC__ATK_PIKO_PIKO) || (state == PAS__CREAM__ATK_PIKO_PIKO) || (state == PAS__TAILS__ATK_PIKO_PIKO)
+            || ((state == PAS__TAILS__ATK_PIKO_PIKO_AIR) && (p->charFlags.animPattern == 1)) || (state == PAS__KNUCKLES__ATK_PIKO_PIKO)
+            || (state == PAS__AMY__ATK_PIKO_PIKO) || (state == PAS__AMY__BIG_HAMMER_ATTACK) || (state == PAS__AMY__FRONT_FLIP)
+            || (state == PAS__AMY__MIDAIR_HAMMER_JUMP) || (state == PAS__AMY__HAMMER_JUMP) || (state == PAS__AMY__TRICK_DOWN)) {
 
             if (sub_8020700(s, worldX, worldY, 0, p, 1)) {
                 sb = 1;

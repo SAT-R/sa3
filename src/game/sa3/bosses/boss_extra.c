@@ -659,7 +659,7 @@ void sub_878_8082A4C(UltimateGemerl *boss)
         s = &boss->spr3B4[j];
         tf = &boss->tf848[j];
         s->tiles = vram;
-        s->oamFlags = 0x280;
+        s->oamFlags = SPRITE_OAM_ORDER(10);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->prevVariant = -1;
@@ -3316,7 +3316,7 @@ void BossExtra_CreateExplosion(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, 
     s->tiles = vram;
     s->anim = ANIM_EXPLOSION_1273;
     s->variant = 0;
-    s->oamFlags = 0x200;
+    s->oamFlags = SPRITE_OAM_ORDER(8);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->prevVariant = -1;

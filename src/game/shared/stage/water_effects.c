@@ -108,7 +108,7 @@ void CreateStageWaterTask(s32 arg0, u32 flags)
     s->anim = ANIM_WATER_SURFACE;
     s->variant = 0;
     s->prevVariant = -1;
-    s->oamFlags = 0;
+    s->oamFlags = SPRITE_OAM_ORDER(0);
     s->qAnimDelay = 0;
     s->animSpeed = SPRITE_ANIM_SPEED(1.0);
     s->palId = 0;

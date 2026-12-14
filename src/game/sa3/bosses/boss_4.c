@@ -229,7 +229,7 @@ Task *CreateEggCube(u8 *bossPhase, s32 worldX, s32 worldY)
 
     s = &boss->spr70;
     s->tiles = vram;
-    s->oamFlags = 0x240;
+    s->oamFlags = SPRITE_OAM_ORDER(9);
     s->anim = 0x4C9;
     s->variant = 1;
     s->qAnimDelay = 0;
@@ -245,7 +245,7 @@ Task *CreateEggCube(u8 *bossPhase, s32 worldX, s32 worldY)
 
     s = &boss->spr48;
     s->tiles = vram;
-    s->oamFlags = 0x240;
+    s->oamFlags = SPRITE_OAM_ORDER(9);
     s->anim = 0x4CA;
     s->variant = 0;
     s->qAnimDelay = 0;
@@ -1139,7 +1139,7 @@ NONMATCH("asm/non_matching/game/sa3/bosses/boss_4__sub_806FE98.inc", void sub_80
         if (confettiSpriteIndex >= ANIM_BOSS_4_CONFETTI_PATTERN_COUNT) {
             s->variant = confettiSpriteIndex - ANIM_BOSS_4_CONFETTI_PATTERN_COUNT;
         }
-        s->oamFlags = 0;
+        s->oamFlags = SPRITE_OAM_ORDER(0);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->prevVariant = -1;
@@ -1615,7 +1615,7 @@ void sub_80707A0(EggCube14 *strc14, EggCube *boss)
                 boss->unkBC = boss->unkAC + 0xFFFFF600;
                 s->anim = 0x506;
                 s->variant = 0;
-                s->oamFlags = 0x2C0;
+                s->oamFlags = SPRITE_OAM_ORDER(11);
                 s->prevVariant = -1;
                 s->frameFlags = 0x1400;
                 CreateScreenShake(0x800U, 0x40U, 0U, -1U, 0x91);
