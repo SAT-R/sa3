@@ -1162,7 +1162,7 @@ void sub_80678C0(Sprite *s0, Sprite *s1, Sprite *s2)
     s0->animSpeed = 0x10;
     s0->palId = 0;
     s0->hitboxes[0].index = -1;
-    s0->frameFlags = 0x1000;
+    s0->frameFlags = SPRITE_FLAG(PRIORITY, 1);
 
     s1->tiles = ALLOC_TILES(ANIM_GEMERL_DASH_DUST);
     s1->anim = ANIM_GEMERL_DASH_DUST;
@@ -1174,7 +1174,7 @@ void sub_80678C0(Sprite *s0, Sprite *s1, Sprite *s2)
     s1->animSpeed = 0x10;
     s1->palId = 0;
     s1->hitboxes[0].index = -1;
-    s1->frameFlags = 0x1000;
+    s1->frameFlags = SPRITE_FLAG(PRIORITY, 1);
 
     s2->tiles = ALLOC_TILES(ANIM_GEMERL_SHIELD);
     s2->anim = ANIM_GEMERL_SHIELD;
@@ -1186,7 +1186,7 @@ void sub_80678C0(Sprite *s0, Sprite *s1, Sprite *s2)
     s2->animSpeed = 0x10;
     s2->palId = 0;
     s2->hitboxes[0].index = -1;
-    s2->frameFlags = 0x1000;
+    s2->frameFlags = SPRITE_FLAG(PRIORITY, 1);
 
     UpdateSpriteAnimation(s0);
     UpdateSpriteAnimation(s1);

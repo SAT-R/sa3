@@ -143,10 +143,10 @@ void sub_805E344(Juggling *enemy)
     s->qAnimDelay = 0;
     s->animSpeed = SPRITE_ANIM_SPEED(1.0);
     s->palId = 0;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
 
     if (enemy->unk9 < 0) {
-        s->frameFlags |= 0x1000;
+        SPRITE_FLAG_SET_VALUE(s, PRIORITY, 1);
         SPRITE_FLAG_SET(s, X_FLIP);
     }
 
@@ -168,7 +168,7 @@ void sub_805E344(Juggling *enemy)
     s->qAnimDelay = 0;
     s->animSpeed = SPRITE_ANIM_SPEED(1.0);
     s->palId = 0;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     s->hitboxes[0].index = -1;
     UpdateSpriteAnimation((Sprite *)s);
 
@@ -184,7 +184,7 @@ void sub_805E344(Juggling *enemy)
     s->qAnimDelay = 0;
     s->animSpeed = SPRITE_ANIM_SPEED(1.0);
     s->palId = 0;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     s->hitboxes[0].index = -1;
     UpdateSpriteAnimation((Sprite *)s);
 }
@@ -345,11 +345,11 @@ void sub_805E7A4(JugglingPin *proj)
     s->qAnimDelay = 0;
     s->animSpeed = SPRITE_ANIM_SPEED(2.0);
     s->palId = 0;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
 
     if (proj->unk8 != 0) {
         s->frameFlags |= 0x400;
-        s->frameFlags |= 0x1000;
+        SPRITE_FLAG_SET_VALUE(s, PRIORITY, 1);
     }
     s->hitboxes[0].index = HITBOX_STATE_INACTIVE;
     UpdateSpriteAnimation((Sprite *)s);

@@ -2196,10 +2196,10 @@ void sub_8089C48(MMChaoMessage *msg)
             s->frameFlags &= 0xFFFFF7FF;
         } else if (var_r6 == 2) {
             s->frameFlags &= 0xFFFFFBFF;
-            s->frameFlags |= 0x800;
+            SPRITE_FLAG_SET(s, Y_FLIP);
         } else if (var_r6 == 3) {
             s->frameFlags |= 0x400;
-            s->frameFlags |= 0x800;
+            SPRITE_FLAG_SET(s, Y_FLIP);
         }
         UpdateSpriteAnimation(s);
         DisplaySprite(s);

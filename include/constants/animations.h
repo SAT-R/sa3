@@ -814,6 +814,7 @@ typedef enum {
 #define ANIM_PLATFORM_CRUMBLE_6        967
 #define ANIM_SEESAW_3                  968
 #define ANIM_WINDUP_BLOCK_7            969
+#define ANIM_WATER_ENTER_OR_LEAVE      971
 #define ANIM_WATER_RUNNING_PARTICLES   972
 #define ANIM_WATER_SURFACE             973
 #define ANIM_PLATFORM_TS               974
@@ -1160,6 +1161,7 @@ typedef enum {
 
 #define ANIM_GEMERL_TRANSFORM_INTO_ULTIMATE 1482
 
+#define ANIM_STATUS_CONFUSION              1507
 #define ANIM_INDICATOR_AMY                 1508
 #define ANIM_INDICATOR_CREAM_TAILS         1509 // V0: Cream, V1: Tails
 #define ANIM_INDICATOR_KNUCKLES            1510

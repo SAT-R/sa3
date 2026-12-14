@@ -372,7 +372,7 @@ Task *CreateEggGravity(u8 *bossPhase, s32 worldX, s32 worldY)
     s->animSpeed = 0x10;
     s->palId = 0;
     s->hitboxes[0].index = -1;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     UpdateSpriteAnimation(s);
     vram += 0x480;
 
@@ -387,7 +387,7 @@ Task *CreateEggGravity(u8 *bossPhase, s32 worldX, s32 worldY)
     s->animSpeed = 0x10;
     s->palId = 0;
     s->hitboxes[0].index = -1;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     UpdateSpriteAnimation(s);
     vram += 0x120;
 
@@ -402,7 +402,7 @@ Task *CreateEggGravity(u8 *bossPhase, s32 worldX, s32 worldY)
     s->animSpeed = 0x10;
     s->palId = 0;
     s->hitboxes[0].index = -1;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     UpdateSpriteAnimation(s);
 
     boss->taskStrc100 = sub_8076A54(boss);
@@ -1502,7 +1502,7 @@ Task *sub_8076A54(EggGravity *boss)
     sprCC->animSpeed = 0x10;
     sprCC->palId = 0;
     sprCC->hitboxes[0].index = -1;
-    sprCC->frameFlags = 0x1000;
+    sprCC->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     UpdateSpriteAnimation(sprCC);
 
     return t;
@@ -2331,7 +2331,7 @@ void sub_8077A3C(Something *arg0, s16 *arg1, s16 *arg2, u8 *vram, u8 *arg4)
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
         s->palId = 0;
-        s->frameFlags = 0x1000;
+        s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
         s->hitboxes[0].index = -1;
         UpdateSpriteAnimation(s);
         strc84->unk4[sp4] = 1;
@@ -2451,7 +2451,7 @@ void sub_8077D40(EggGravity104 *strc104)
             s->qAnimDelay = 0;
             s->animSpeed = 0x10;
             s->palId = 0;
-            s->frameFlags = 0x1000;
+            s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
             s->hitboxes[0].index = -1;
             UpdateSpriteAnimation((Sprite *)s);
         }
@@ -2488,7 +2488,7 @@ void sub_8077D40(EggGravity104 *strc104)
             s->qAnimDelay = 0;
             s->animSpeed = 0x10;
             s->palId = 0;
-            s->frameFlags = 0x1000;
+            s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
             s->hitboxes[0].index = -1;
             UpdateSpriteAnimation((Sprite *)s);
             strc104->unk8 = 1;

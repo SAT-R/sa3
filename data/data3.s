@@ -33,7 +33,11 @@ sTileInfoShields:
 
     .global gUnknown_08E2EB04
 gUnknown_08E2EB04:
-    .incbin "baserom_sa3.gba", 0x00E2EB04, 0x14
+    .short 1375, 0
+    .short 1378, 0
+    .short 1376, 0
+    .short 1377, 0
+    .short 1379, 0
 
     .global gCheeseTileInfo
 gCheeseTileInfo:

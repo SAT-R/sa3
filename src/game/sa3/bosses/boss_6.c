@@ -729,7 +729,7 @@ void CreateEggPinballBall(EggPinball *boss)
     s->animSpeed = 0x10;
     s->palId = 0;
     s->hitboxes[0].index = -1;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     UpdateSpriteAnimation(s);
 }
 
@@ -929,7 +929,7 @@ NONMATCH("asm/non_matching/game/sa3/bosses/boss_6__CreateEggPinballOuterPlatform
     s->animSpeed = 0x10;
     s->palId = 0;
     s->hitboxes[0].index = -1;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     UpdateSpriteAnimation(s);
 }
 END_NONMATCH

@@ -4428,7 +4428,7 @@ void sub_8028DEC(Background *arg0) {
         temp_r4_2 = var_r3;
         temp_r7 = arg0 + ((temp_r4_2 * 0x30) + 0x80);
         temp_r7->tiles = var_sl;
-        temp_r7->frameFlags = 0x1000;
+        temp_r7->frameFlags = SPRITE_FLAG(PRIORITY, 1);
         temp_r7->anim = ((temp_r4_2 * 2) + sp)->unk28;
         temp_r7->variant = 0;
         temp_r7->x = 0x78;

@@ -287,10 +287,10 @@ void sub_878_8081FBC(UltimateGemerl *boss)
         s->animSpeed = 0x10;
         s->palId = 0;
         s->hitboxes[0].index = -1;
-        s->frameFlags = 0x1000;
+        s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
         if (boss->unk1[0] != 6) {
             s->frameFlags |= 0x2A;
-            s->frameFlags |= 0x1000;
+            SPRITE_FLAG_SET_VALUE(s, PRIORITY, 1);
         }
         s->x = I(boss->qUnk9C) - gCamera.x;
         s->y = I(boss->qUnkA0) - gCamera.y;
@@ -479,7 +479,7 @@ void sub_878_8082428(UltimateGemerl *boss)
             s->anim = ANIM_GEMERL_DEFEATED;
             s->variant = 0;
             s->oamFlags = SPRITE_OAM_ORDER(19);
-            s->frameFlags = 0x1000;
+            s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
             boss->unkEF++;
             break;
     }
@@ -567,7 +567,7 @@ void sub_878_80824F4(UltimateGemerl *boss)
     s->animSpeed = SPRITE_ANIM_SPEED(1.0);
     s->palId = 0;
     s->hitboxes[0].index = -1;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     s->x = I(boss->strc10C[0].qWorldX) - gCamera.x;
     s->y = I(boss->strc10C[0].qWorldY) - gCamera.y;
     boss->unkF = 0;
@@ -608,7 +608,7 @@ void sub_878_8082794(UltimateGemerl *boss)
             DisplaySprite(s);
             s->x = (I(boss->strc10C[0].qWorldX) - gCamera.x) - 0x10;
             s->y = (I(boss->strc10C[0].qWorldY) - gCamera.y) - 4;
-            s->frameFlags |= 0x800;
+            SPRITE_FLAG_SET(s, Y_FLIP);
             DisplaySprite(s);
         }
     } else {
@@ -666,7 +666,7 @@ void sub_878_8082A4C(UltimateGemerl *boss)
         s->animSpeed = SPRITE_ANIM_SPEED(1.0);
         s->palId = 0;
         s->hitboxes[0].index = -1;
-        s->frameFlags = 0x1000;
+        s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
         switch (j) {
             case 0:
                 s->anim = ANIM_BOSS_EXTRA_CLAW;
@@ -710,7 +710,7 @@ void sub_878_8082A4C(UltimateGemerl *boss)
             s->animSpeed = 0x10;
             s->palId = 0;
             s->hitboxes[0].index = -1;
-            s->frameFlags = 0x1000;
+            s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
             if ((j != 0) || (i != 0)) {
                 s->frameFlags |= 0x80000;
             }
@@ -3200,13 +3200,13 @@ void ExtraBoss_CreateMissile(UltimateGemerl *boss, u8 arg1)
     s->animSpeed = 0x10;
     s->palId = 0;
     s->hitboxes[0].index = -1;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     if (missile->unk16 == 2) {
         s->tiles = boss->vram1C;
 #ifndef NON_MATCHING
         asm("" : "=r"(s));
 #endif
-        s->frameFlags |= 0x800;
+        SPRITE_FLAG_SET(s, Y_FLIP);
     } else {
         s->tiles = boss->vram20;
     }
@@ -3323,7 +3323,7 @@ void BossExtra_CreateExplosion(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, 
     s->animSpeed = 0x10;
     s->palId = 0;
     s->hitboxes[0].index = -1;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     expl->qWorldX = (s32)((s32)(arg0 << 0x10) >> 8);
     expl->qWorldY = (s32)((s32)(arg1 << 0x10) >> 8);
 }

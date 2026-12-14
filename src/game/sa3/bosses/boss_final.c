@@ -692,7 +692,7 @@ void sub_358_807C074(HyperEggRobo *boss)
         s->animSpeed = 0x10;
         s->palId = 0;
         s->hitboxes[0].index = -1;
-        s->frameFlags = 0x1000;
+        s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
         boss->unk2C[i].unk10 = 1;
         boss->unk2C[i].unk12 = 0;
         boss->unk2C[i].unk8 = 0;
@@ -1187,7 +1187,7 @@ void sub_358_807CBC8(HyperEggRobo *boss)
         s->animSpeed = 0x10;
         s->palId = 0;
         s->hitboxes[0].index = -1;
-        s->frameFlags = 0x1000;
+        s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
         boss->unk194[i].qWorld.x = Q(0x678);
         boss->unk194[i].qWorld.y = Q(0x160);
         s->x = I(boss->unk194[i].qWorld.x) - gCamera.x;
@@ -3765,7 +3765,7 @@ void InitChaosEmeraldSprites(AltarEmeraldCutsceneSuperSonic *emeraldsCut)
         var_r2->palId = sBossExtraAnimsChaosEmeralds[var_r5][2];
         var_r2->x = 0;
         var_r2->y = 0;
-        var_r2->frameFlags = 0x1000;
+        var_r2->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     }
 }
 
@@ -3940,7 +3940,7 @@ Task *CreateAltarEmeraldPostBossCutscene(u8 arg0)
         s->palId = 0;
         s->x = 0;
         s->y = 0;
-        s->frameFlags = 0x1000;
+        s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
         vram += 0x800;
     }
     {
@@ -3955,7 +3955,7 @@ Task *CreateAltarEmeraldPostBossCutscene(u8 arg0)
         s->palId = 9;
         s->x = 0;
         s->y = 0;
-        s->frameFlags = 0x1000;
+        s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
         {
             SpriteTransform *tf = &sceneEggman->tf;
             tf->rotation = sceneEggman->unk2;
@@ -3979,7 +3979,7 @@ Task *CreateAltarEmeraldPostBossCutscene(u8 arg0)
         s->palId = 0;
         s->x = 0;
         s->y = 0;
-        s->frameFlags = 0x1000;
+        s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     }
     return t;
 }

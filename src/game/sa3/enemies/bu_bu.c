@@ -107,7 +107,7 @@ void sub_805ECC4(BuBu *enemy)
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
     s->palId = 0;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
 
     if (enemy->direction < 0) {
         s->frameFlags |= 0x400;

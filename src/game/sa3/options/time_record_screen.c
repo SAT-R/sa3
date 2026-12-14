@@ -1788,7 +1788,7 @@ void sub_8096790(TimeRecordScreen *trs)
     s->y += I(trs->unk54);
 
     if (trs->unk24 == 0) {
-        s->frameFlags |= 0x800;
+        SPRITE_FLAG_SET(s, Y_FLIP);
     } else {
         s->frameFlags &= ~0x800;
     }

@@ -333,7 +333,7 @@ void sub_806D404(EggFoot *boss)
         s->palId = 0;
         s->x = 0;
         s->y = 0;
-        s->frameFlags = 0x1000;
+        s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
         UpdateSpriteAnimation(s);
         vram += 5 * TILE_SIZE_4BPP;
     }

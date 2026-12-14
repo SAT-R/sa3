@@ -902,7 +902,7 @@ void sub_8097ACC(OptionsVsRecordScreen *vsRecScreen)
     if (((s32)(vsRecScreen->vsRecordPlayerCount - vsRecScreen->unk2) > 5) && (vsRecScreen->unk2 < 6)) {
         s->x = I(vsRecScreen->qUnk140);
         s->y = I(vsRecScreen->qUnk144);
-        s->frameFlags |= 0x800;
+        SPRITE_FLAG_SET(s, Y_FLIP);
         UpdateSpriteAnimation(s);
         DisplaySprite(s);
         var_r2 = 1;

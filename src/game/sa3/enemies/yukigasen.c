@@ -72,11 +72,11 @@ void sub_806098C(Yukigasen *enemy, u8 param1)
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
     s->palId = 0;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
 
     if (param1 == 2) {
         s->frameFlags |= 0x400;
-        s->frameFlags |= 0x1000;
+        SPRITE_FLAG_SET_VALUE(s, PRIORITY, 1);
     }
 
     s->hitboxes[0].index = -1;
@@ -168,7 +168,7 @@ void sub_Snowball_8060B60(YukigasenSnowball *snowball)
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
     s->palId = 0;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     s->hitboxes[0].index = -1;
     UpdateSpriteAnimation((Sprite *)s);
 }

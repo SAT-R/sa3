@@ -853,10 +853,10 @@ void sub_809C354(Code_2_0__570 *strc)
             s->qAnimDelay = 0;
             s->animSpeed = 0x10;
             s->palId = 0;
-            s->frameFlags = 0x1000;
+            s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
             if (1 & var_r5) {
                 s->frameFlags = 0x400;
-                s->frameFlags |= 0x1000;
+                SPRITE_FLAG_SET_VALUE(s, PRIORITY, 1);
             }
             s->hitboxes[0].index = -1;
             UpdateSpriteAnimation(s);
@@ -1272,7 +1272,7 @@ void sub_809CC80(u8 *vram, u8 *param1, u8 param2)
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
         s->palId = 0;
-        s->frameFlags = 0x1000;
+        s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
         s->hitboxes[0].index = -1;
         UpdateSpriteAnimation(s);
     }
@@ -1291,7 +1291,7 @@ void sub_809CC80(u8 *vram, u8 *param1, u8 param2)
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
         s->palId = 0;
-        s->frameFlags = 0x1000;
+        s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
         s->hitboxes[0].index = -1;
         UpdateSpriteAnimation(s);
     }
@@ -1401,7 +1401,7 @@ void sub_809CF04(u8 *vram, u8 *someData)
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
     s->palId = 0;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     UpdateSpriteAnimation(s);
     strc->vram8 = vram;
 }
@@ -1430,7 +1430,7 @@ void sub_809CFA8(u8 *vram, u8 *someData)
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
     s->palId = 0;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     UpdateSpriteAnimation(s);
     strc->vram8 = vram;
 }
@@ -1575,7 +1575,7 @@ void sub_809D27C(u8 *vram, void *someData)
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
         s->palId = 0;
-        s->frameFlags = 0x1000;
+        s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
         sp8 = 0;
         UpdateSpriteAnimation(s);
     }
@@ -1594,7 +1594,7 @@ void sub_809D27C(u8 *vram, void *someData)
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
         s->palId = 0;
-        s->frameFlags = 0x1000;
+        s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
         UpdateSpriteAnimation(s);
     }
     strc->vram8 = vram;

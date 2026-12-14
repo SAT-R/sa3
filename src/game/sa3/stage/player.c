@@ -9668,7 +9668,7 @@ void sub_800FF68(Player *p)
     s->animSpeed = SPRITE_ANIM_SPEED(1.0);
     s->palId = 0;
     s->hitboxes[0].index = -1;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     s->x = I(strc->qWorldX) - gCamera.x;
     s->y = I(strc->qWorldY) - gCamera.y;
     UpdateSpriteAnimation(s);
@@ -15039,13 +15039,13 @@ void sub_80170A0(Player *p)
     strc->p = p;
     s = &strc->s;
     s->tiles = VramMalloc(0x14);
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     if (!(p->moveState & MOVESTATE_FACING_LEFT)) {
         s->frameFlags |= 0x400;
-        s->frameFlags |= 0x1000;
+        SPRITE_FLAG_SET_VALUE(s, PRIORITY, 1);
     }
     if (p->moveState & MOVESTATE_GRAVITY_SWITCHED) {
-        s->frameFlags |= 0x800;
+        SPRITE_FLAG_SET(s, Y_FLIP);
     }
     s->anim = 0x533;
     s->x = 0;
@@ -15069,7 +15069,7 @@ void sub_8017134(Player *p)
     strc = TASK_DATA(TaskCreate(Task_801952C_2C, sizeof(Strc_PlayerStrc2C), 0x3100U, 0U, TaskDestructor_801932C));
     s = &strc->s;
     s->tiles = VramMalloc(4);
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     s->anim = 0x534;
     s->x = 0;
     s->y = 0;
@@ -15150,15 +15150,11 @@ void sub_8017258(Player *p)
 
 void sub_80172F0(Player *p, s16 newY)
 {
-    s16 var_r0;
-    Strc_PlayerStrc2C *strc;
-    Sprite *s;
-
-    strc = TASK_DATA(TaskCreate(sub_801957C, sizeof(Strc_PlayerStrc2C), 0x3100U, 0U, TaskDestructor_8019354));
-    s = &strc->s;
+    Strc_PlayerStrc2C *strc = TASK_DATA(TaskCreate(sub_801957C, sizeof(Strc_PlayerStrc2C), 0x3100U, 0U, TaskDestructor_8019354));
+    Sprite *s = &strc->s;
     s->tiles = VramMalloc(12);
     s->frameFlags = 0x0000;
-    s->anim = 0x3CB;
+    s->anim = ANIM_WATER_ENTER_OR_LEAVE;
     s->x = 0;
     s->y = 0;
     s->oamFlags = SPRITE_OAM_ORDER(0);
@@ -15186,10 +15182,10 @@ void Player_8017364(Player *p)
         strc->someY = I(p->qWorldY);
         s = &strc->s;
         s->tiles = VramMalloc(12);
-        s->frameFlags = 0x1000;
+        s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
         if (!(p->moveState & MOVESTATE_FACING_LEFT)) {
             s->frameFlags |= 0x400;
-            s->frameFlags |= 0x1000;
+            SPRITE_FLAG_SET_VALUE(s, PRIORITY, 1);
         }
         s->anim = ANIM_WATER_RUNNING_PARTICLES;
         s->x = 0;
@@ -15225,7 +15221,7 @@ void sub_80173F0(Player *p)
     strc->unk7E = I(p->qWorldY);
     s = &strc->s;
     s->tiles = vram;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     s->anim = ANIM_FACTORY_RING;
     s->x = 0;
     s->y = 0;
@@ -15244,7 +15240,7 @@ void sub_80173F0(Player *p)
     strc->unkB0[0][1] = 0;
     s = &strc->s2;
     s->tiles = (vram + 0x120);
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     s->anim = ANIM_FACTORY_RING;
     s->x = 0;
     s->y = 0;
@@ -15281,7 +15277,7 @@ void Player_InitializeShieldSprite(Player *p)
         }
 
         s = &p->sprShield;
-        s->frameFlags = 0x1000;
+        s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
         s->anim = sTileInfoShields[0].anim;
         s->x = 0;
         s->y = 0;
@@ -15474,17 +15470,17 @@ void sub_8017914(Player *p)
     s = &temp_r0->s;
     if (gStageData.zone == 6) {
         s->tiles = VramMalloc(0xF);
-        s->anim = 0x3E8;
+        s->anim = 1000;
         s->variant = 0;
     } else {
         s->tiles = VramMalloc(0xF);
-        s->anim = 0x3CA;
+        s->anim = 970;
         s->variant = 0;
     }
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     if (p->moveState & MOVESTATE_FACING_LEFT) {
         s->frameFlags = 0x400;
-        s->frameFlags |= 0x1000;
+        SPRITE_FLAG_SET_VALUE(s, PRIORITY, 1);
     }
     s->x = 0;
     s->y = 0;
@@ -15512,12 +15508,12 @@ void sub_80179BC(Player *p)
             temp_r1_2->p = p;
             s = &temp_r1_2->s;
             s->tiles = VramMalloc(8);
-            s->frameFlags = 0x1000;
+            s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
             if (p->moveState & MOVESTATE_GRAVITY_SWITCHED) {
-                s->frameFlags |= 0x800;
-                s->frameFlags |= 0x1000;
+                SPRITE_FLAG_SET(s, Y_FLIP);
+                SPRITE_FLAG_SET_VALUE(s, PRIORITY, 1);
             }
-            s->anim = 0x5E3;
+            s->anim = ANIM_STATUS_CONFUSION;
             s->x = 0;
             s->y = 0;
             s->oamFlags = SPRITE_OAM_ORDER(0);
@@ -15570,7 +15566,7 @@ void sub_8017AF4(Player *p)
     strc = TASK_DATA(TaskCreate(Task_801952C_2C, sizeof(Strc_PlayerStrc2C), 0x3100U, 0U, TaskDestructor_8019428));
     s = &strc->s;
     s->tiles = VramMalloc(4);
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     s->anim = ANIM_SMALL_DUST_PARTICLE;
     s->x = 0;
     s->y = 0;
@@ -15604,7 +15600,7 @@ void sub_8017B80(Player *p)
     strc->p = p;
     s = &strc->s;
     s->tiles = VramMalloc(16);
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     if (!(p->moveState & MOVESTATE_FACING_LEFT)) {
         s->frameFlags |= 0x400;
     }
@@ -15632,7 +15628,7 @@ void sub_8017BFC(Player *p)
     strc = TASK_DATA(t);
     strc->p = p;
     strc->s.tiles = VramMalloc(16);
-    strc->s.frameFlags = 0x1000;
+    strc->s.frameFlags = SPRITE_FLAG(PRIORITY, 1);
     strc->s.anim = CHAR_ANIM_ATK_DOWN_B;
     strc->s.x = 0;
     strc->s.y = 0;
@@ -15663,7 +15659,7 @@ void sub_8017CA8(Player *p)
     strc->p = p;
     s = &strc->s;
     s->tiles = VramMalloc(8);
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     s->anim = ANIM_1343;
     s->x = 0;
     s->y = 0;
@@ -15696,7 +15692,7 @@ void Player_8017D18(Player *p)
 
         s = &strc->sprites[i].s;
         s->tiles = tiles;
-        s->frameFlags = 0x1000;
+        s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
         s->anim = ANIM__ID(SA3, HEART);
         s->x = 0;
         s->y = 0;
@@ -15731,7 +15727,7 @@ void sub_8017DB4(Player *p)
 
         s = &strc->sprites[i].s;
         s->tiles = tiles;
-        s->frameFlags = 0x1000;
+        s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
         s->anim = ANIM__ID(SA3, HEART);
         s->x = 0;
         s->y = 0;
@@ -15767,7 +15763,7 @@ void Player_8017E50(Player *p)
 
         s = &strc->sprites[i].s;
         s->tiles = tiles;
-        s->frameFlags = 0x1000;
+        s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
         s->anim = ANIM__ID(SA3, HEART);
         s->x = 0;
         s->y = 0;
@@ -15803,7 +15799,7 @@ void sub_8017EF4(Player *p)
 
         s = &strc->sprites[i].s;
         s->tiles = tiles;
-        s->frameFlags = 0x1000;
+        s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
         s->anim = ANIM__ID(SA3, HEART);
         s->x = 0;
         s->y = 0;
@@ -15838,7 +15834,7 @@ void sub_8017F98(Player *p)
 
         s = &strc->sprites[i].s;
         s->tiles = tiles;
-        s->frameFlags = 0x1000;
+        s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
         s->anim = ANIM__ID(SA3, HEART);
         s->x = 0;
         s->y = 0;
@@ -15874,7 +15870,7 @@ void sub_8018034(Player *p)
 
         s = &strc->sprites[i].s;
         s->tiles = tiles;
-        s->frameFlags = 0x1000;
+        s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
         s->anim = ANIM__ID(SA3, HEART);
         s->x = 0;
         s->y = 0;
@@ -15930,7 +15926,7 @@ void sub_801816C(Player *p)
     s16 i;
 
     if (p->unkD4 == NULL) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < (s32)ARRAY_COUNT(gPlayers); i++) {
             if (p == &gPlayers[i]) {
                 break;
             }
@@ -15941,7 +15937,7 @@ void sub_801816C(Player *p)
         s = &strc->s;
         strc->p = p;
         s->tiles = NULL;
-        s->frameFlags = 0x80000;
+        s->frameFlags = SPRITE_FLAG_MASK_19;
         s->anim = gUnknown_08E2EB04[p->charFlags.character][0];
         s->x = 0;
         s->y = 0;
@@ -15960,42 +15956,34 @@ void sub_801816C(Player *p)
 
 void Task_8018238_30(void)
 {
-    Player *p;
-    s16 temp_r0;
-    s16 temp_r2;
-    s16 var_r0_2;
-    u16 var_r0;
-    s32 velocity;
-
     Strc_PlayerStrc30 *strc = TASK_DATA(gCurTask);
+    Player *p = strc->p;
 
-    p = strc->p;
     if (((p->charFlags.stateId != PAS__SPIN_DASH) && (p->charFlags.stateId != PAS__AMY__SPIN_DASH_CHARGE))
         || (p->moveState & MOVESTATE_200)) {
         TaskDestroy(gCurTask);
         return;
-    }
-
-    velocity = p->Spindash_Velocity;
-    if (velocity < Q(1)) {
-        strc->s.anim = ANIM_SPINDASH_DUST_EFFECT;
-        strc->s.variant = 0;
     } else {
-        strc->s.anim = ANIM_SPINDASH_DUST_EFFECT_BIG;
-        strc->s.variant = 0;
+        if (p->Spindash_Velocity < Q(1)) {
+            strc->s.anim = ANIM_SPINDASH_DUST_EFFECT;
+            strc->s.variant = 0;
+        } else {
+            strc->s.anim = ANIM_SPINDASH_DUST_EFFECT_BIG;
+            strc->s.variant = 0;
+        }
+
+        strc->s.x = I(p->qWorldX) - gCamera.x;
+        strc->s.y = I(p->qWorldY) - gCamera.y;
+
+        if (p->moveState & MOVESTATE_GRAVITY_SWITCHED) {
+            strc->s.y -= 9;
+        } else {
+            strc->s.y += 9;
+        }
+
+        UpdateSpriteAnimation(&strc->s);
+        DisplaySprite(&strc->s);
     }
-
-    strc->s.x = I(p->qWorldX) - gCamera.x;
-    strc->s.y = I(p->qWorldY) - gCamera.y;
-
-    if (p->moveState & MOVESTATE_GRAVITY_SWITCHED) {
-        strc->s.y -= 9;
-    } else {
-        strc->s.y += 9;
-    }
-
-    UpdateSpriteAnimation(&strc->s);
-    DisplaySprite(&strc->s);
 }
 
 void Task_80182D4(void)
@@ -16008,7 +15996,8 @@ void Task_80182D4(void)
     s = &strc->s;
     ;
     p = strc->p;
-    if (((0x01041000 & p->moveState) != 0x1000) || ((s16)I(p->qWorldY) < (strc->someY - 8)) || ((s16)I(p->qWorldY) > (strc->someY + 8))) {
+    if ((((MOVESTATE_1000000 | MOVESTATE_40000 | MOVESTATE_1000) & p->moveState) != MOVESTATE_1000)
+        || ((s16)I(p->qWorldY) < (strc->someY - 8)) || ((s16)I(p->qWorldY) > (strc->someY + 8))) {
         Player_StopSong(p, SE_281);
         p->unkD8 = NULL;
         TaskDestroy(*t);
@@ -16017,10 +16006,10 @@ void Task_80182D4(void)
 
     if (p->moveState & MOVESTATE_FACING_LEFT) {
         s->x = I(p->qWorldX) - gCamera.x;
-        s->frameFlags |= 0x400;
+        SPRITE_FLAG_SET(s, X_FLIP);
     } else {
         s->x = I(p->qWorldX) - gCamera.x;
-        s->frameFlags &= ~0x400;
+        SPRITE_FLAG_CLEAR(s, X_FLIP);
     }
 
     s->y = I(p->qWorldY) - gCamera.y + p->spriteOffsetY + 2;
@@ -16190,7 +16179,7 @@ void Task_80186A0_CC()
             s->y = temp_r4_2->worldY - gCamera.y;
 
             if (p->moveState & MOVESTATE_GRAVITY_SWITCHED) {
-                s->frameFlags |= 0x800;
+                SPRITE_FLAG_SET(s, Y_FLIP);
             } else {
                 s->frameFlags &= ~0x800;
             }
@@ -16253,7 +16242,7 @@ void sub_8018814()
             s->y = temp_r4_2->worldY - gCamera.y;
 
             if (p->moveState & MOVESTATE_GRAVITY_SWITCHED) {
-                s->frameFlags |= 0x800;
+                SPRITE_FLAG_SET(s, Y_FLIP);
             } else {
                 s->frameFlags &= ~0x800;
             }
@@ -16315,7 +16304,7 @@ void sub_8018984()
             s->y = temp_r4_2->worldY - gCamera.y;
 
             if (p->moveState & MOVESTATE_GRAVITY_SWITCHED) {
-                s->frameFlags |= 0x800;
+                SPRITE_FLAG_SET(s, Y_FLIP);
             } else {
                 s->frameFlags &= ~0x800;
             }
@@ -16376,7 +16365,7 @@ void Task_8018AF8()
             s->y = temp_r4_2->worldY - gCamera.y;
 
             if (p->moveState & MOVESTATE_GRAVITY_SWITCHED) {
-                s->frameFlags |= 0x800;
+                SPRITE_FLAG_SET(s, Y_FLIP);
             } else {
                 s->frameFlags &= ~0x800;
             }
@@ -16437,7 +16426,7 @@ void sub_8018C6C()
             s->y = temp_r4_2->worldY - gCamera.y;
 
             if (p->moveState & MOVESTATE_GRAVITY_SWITCHED) {
-                s->frameFlags |= 0x800;
+                SPRITE_FLAG_SET(s, Y_FLIP);
             } else {
                 s->frameFlags &= ~0x800;
             }
@@ -16546,7 +16535,7 @@ void Task_TagActionInit(void)
                 s->tiles = OBJ_VRAM0 + (557 * TILE_SIZE_4BPP);
             }
 
-            s->frameFlags = 0x1000;
+            s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
             s->x = 0;
             s->y = 0;
             s->oamFlags = SPRITE_OAM_ORDER(24);
@@ -16639,7 +16628,7 @@ void Task_80191C8(void)
     s->x = I(p->qWorldX) - gCamera.x;
     s->y = I(p->qWorldY) - gCamera.y;
     if (p->moveState & MOVESTATE_GRAVITY_SWITCHED) {
-        s->frameFlags |= 0x800;
+        SPRITE_FLAG_SET(s, Y_FLIP);
     } else {
         s->frameFlags &= ~0x800;
     }
@@ -21592,7 +21581,7 @@ void Task_CheeseInit(void)
     } else if (CURRENT_GAME_MODE == GAME_MODE_MP_MULTI_PACK) {
         s->tiles = VRAM_RESERVED_CHEESE_GAME_MODE_6;
     }
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     s->anim = gCheeseTileInfo[0][0];
     s->x = I(cheese->player->qWorldX);
     s->y = I(cheese->player->qWorldY);
@@ -21923,7 +21912,7 @@ void Task_801F4B4(void)
     cheese->moveState &= 0xFFF9;
 
     s = &cheese->s;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     s->anim = gCheeseTileInfo[9][0];
     s->variant = gCheeseTileInfo[9][1];
     s->qAnimDelay = 0;
@@ -21951,7 +21940,7 @@ void Task_801F534()
     cheese->moveState &= 0xFFF9;
 
     s = &cheese->s;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     s->anim = gCheeseTileInfo[10][0];
     s->variant = gCheeseTileInfo[10][1];
     s->qAnimDelay = 0;

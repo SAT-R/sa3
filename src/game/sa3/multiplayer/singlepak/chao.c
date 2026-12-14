@@ -120,7 +120,7 @@ void sub_80295C0(Sprite *s)
     s->prevVariant = -1;
     s->animSpeed = 0x10;
     s->palId = 0;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     s->hitboxes[0].index = -1;
     UpdateSpriteAnimation(s);
 }

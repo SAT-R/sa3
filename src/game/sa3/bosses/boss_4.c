@@ -238,7 +238,7 @@ Task *CreateEggCube(u8 *bossPhase, s32 worldX, s32 worldY)
     s->palId = 0;
     s->x = 0;
     s->y = 0;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     UpdateSpriteAnimation(s);
 
     vram += 28 * TILE_SIZE_4BPP;
@@ -254,7 +254,7 @@ Task *CreateEggCube(u8 *bossPhase, s32 worldX, s32 worldY)
     s->palId = 0;
     s->x = 0;
     s->y = 0;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     UpdateSpriteAnimation(s);
 
     sub_8070138(boss);
@@ -1003,7 +1003,7 @@ void SpawnGuardEnemy(EggCube *boss, u8 param1)
     temp_r5->animSpeed = 0x10;
     temp_r5->palId = 0;
     temp_r5->hitboxes[0].index = -1;
-    temp_r5->frameFlags = 0x1000;
+    temp_r5->frameFlags = SPRITE_FLAG(PRIORITY, 1);
 
     if (guard->unk34 >= 0) {
         temp_r5->frameFlags |= 0x400;
@@ -1146,7 +1146,7 @@ NONMATCH("asm/non_matching/game/sa3/bosses/boss_4__sub_806FE98.inc", void sub_80
         s->animSpeed = 0x10;
         s->palId = 0;
         s->hitboxes[0].index = -1;
-        s->frameFlags = 0x1000;
+        s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     }
 }
 END_NONMATCH
@@ -1406,7 +1406,7 @@ void sub_8070450(EggCube14 *strc14, u8 index)
             s->animSpeed = 0x10;
             s->palId = 0;
             s->hitboxes[0].index = -1;
-            s->frameFlags = 0x1000;
+            s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
             s->frameFlags |= 0x3F;
             s->x = I(boss->unkA8) - gCamera.x;
             s->y = I(boss->unkAC) - gCamera.y;
@@ -1429,7 +1429,7 @@ void sub_8070450(EggCube14 *strc14, u8 index)
             s->animSpeed = 0x10;
             s->palId = 0;
             s->hitboxes[0].index = -1;
-            s->frameFlags = 0x1000;
+            s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
             s->x = I(boss->unkA8) - gCamera.x;
             s->y = I(boss->unkAC) - gCamera.y;
             UpdateSpriteAnimation(s);
@@ -1450,7 +1450,7 @@ void sub_8070450(EggCube14 *strc14, u8 index)
             s->animSpeed = 0x10;
             s->palId = 0;
             s->hitboxes[0].index = -1;
-            s->frameFlags = 0x1000;
+            s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
             s->x = I(boss->unkA8) - gCamera.x;
             s->y = I(boss->unkAC) - gCamera.y;
             tf->rotation = 0;
@@ -1472,7 +1472,7 @@ void sub_8070450(EggCube14 *strc14, u8 index)
             s->animSpeed = 0x10;
             s->palId = 0;
             s->hitboxes[0].index = -1;
-            s->frameFlags = 0x1000;
+            s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
             s->x = I(boss->unkA8) - gCamera.x;
             s->y = I(boss->unkAC) - gCamera.y;
             UpdateSpriteAnimation(&boss->spr138[0]);
@@ -1489,7 +1489,7 @@ void sub_8070450(EggCube14 *strc14, u8 index)
             s->animSpeed = 0x10;
             s->palId = 0;
             s->hitboxes[0].index = -1;
-            s->frameFlags = 0x1000;
+            s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
             s->x = I(boss->unkA8) - gCamera.x;
             s->y = I(boss->unkAC) - gCamera.y;
             UpdateSpriteAnimation(s);
@@ -1509,7 +1509,7 @@ void sub_8070450(EggCube14 *strc14, u8 index)
             s->animSpeed = 0x10;
             s->palId = 0;
             s->hitboxes[0].index = -1;
-            s->frameFlags = 0x1000;
+            s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
             s->x = I(boss->unkA8) - gCamera.x;
             s->y = I(boss->unkAC) - gCamera.y;
             UpdateSpriteAnimation(s);
@@ -1528,7 +1528,7 @@ void sub_8070450(EggCube14 *strc14, u8 index)
             s->animSpeed = 0x10;
             s->palId = 0;
             s->hitboxes[0].index = -1;
-            s->frameFlags = 0x1000;
+            s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
             s->x = I(boss->unkB8) - gCamera.x;
             s->y = I(boss->unkBC) - gCamera.y;
             UpdateSpriteAnimation(s);
@@ -2411,14 +2411,14 @@ void sub_8071968(EggCube *boss, u8 param1)
 {
     Sprite *s = &boss->sprD0;
 
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     switch (param1) { /* irregular */
         case 0:
             s->anim = 0x4CB;
             s->variant = 0;
-            s->frameFlags = 0x1000;
+            s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
             s->frameFlags |= 0x3E;
-            s->frameFlags |= 0x1000;
+            SPRITE_FLAG_SET_VALUE(s, PRIORITY, 1);
             break;
         case 1:
             s->anim = 0x4CB;

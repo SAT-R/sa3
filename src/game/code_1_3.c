@@ -407,7 +407,7 @@ void sub_80534DC(Strc_220_sub_8053128 *strc220, s16 character1, s16 character2)
     SpriteTransform *tf = &strc220->tf[0];
 
     s->tiles = (u8 *)OBJ_VRAM0;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     s->frameFlags |= 0x20;
     s->anim = gUnknown_080D1C48[character1][0][0];
     s->x = 66;
@@ -435,7 +435,7 @@ void sub_80534DC(Strc_220_sub_8053128 *strc220, s16 character1, s16 character2)
     s = (Sprite *)&strc220->sprite28;
     tf = &strc220->tf[1];
     s->tiles = (u8 *)(OBJ_VRAM0 + 0x800);
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     s->frameFlags |= 0x21;
     s->anim = gUnknown_080D1C48[character2][0][0];
     s->x = 48;
@@ -458,7 +458,7 @@ void sub_80534DC(Strc_220_sub_8053128 *strc220, s16 character1, s16 character2)
     if (strc220->cheeseSpriteIndex != CSI_NONE) {
         s = &strc220->sprCheese;
         s->tiles = (u8 *)OBJ_VRAM1;
-        s->frameFlags = 0x1000;
+        s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
         s->frameFlags |= (strc220->cheeseSpriteIndex - 1) | 0x20;
         s->anim = gUnknown_080D1C48[CINDEX_CHEESE][0][0];
         s->x = (strc220->cheeseSpriteIndex != CSI_PLAYER_IS_CREAM) ? 48 : 66;

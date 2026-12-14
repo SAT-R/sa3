@@ -458,7 +458,7 @@ static void InitSpriteGroundPlate(EggHammerTankIII *boss)
     s->animSpeed = SPRITE_ANIM_SPEED(1.0);
     s->palId = 0;
     s->hitboxes[0].index = -1;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     s->x = I(boss->unkE8) - gCamera.x;
     s->y = I(boss->unkEC) - gCamera.y;
     UpdateSpriteAnimation(s);
@@ -550,7 +550,7 @@ void InitSpriteCockpit(EggHammerTankIII *boss)
     s->animSpeed = 0x10;
     s->palId = 0;
     s->hitboxes[0].index = -1;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     s->frameFlags |= 0x7F;
     s->x = I(boss->unk58) - gCamera.x;
     s->y = I(boss->unk5C) - gCamera.y;
@@ -574,7 +574,7 @@ void InitSpriteCockpit(EggHammerTankIII *boss)
     s->animSpeed = 0x10;
     s->palId = 0;
     s->hitboxes[0].index = -1;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     s->x = I(boss->unk58) - gCamera.x;
     s->y = I(boss->unk5C) - gCamera.y;
     UpdateSpriteAnimation(s);

@@ -116,15 +116,15 @@ void sub_80648EC(Kamaki *enemy)
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
     s->palId = 0;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
 
     if (enemy->dir < 0) {
         s->frameFlags |= 0x400;
-        s->frameFlags |= 0x1000;
+        SPRITE_FLAG_SET_VALUE(s, PRIORITY, 1);
     }
 
     if (enemy->unk4 != 0) {
-        s->frameFlags |= 0x800;
+        SPRITE_FLAG_SET(s, Y_FLIP);
     }
     s->hitboxes[0].index = -1;
     UpdateSpriteAnimation((Sprite *)s);

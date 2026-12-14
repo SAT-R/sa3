@@ -512,7 +512,7 @@ void sub_8036F0C(Sprite *s, Sprite *s2)
     s->prevVariant = -1;
     s->animSpeed = SPRITE_ANIM_SPEED(1.0);
     s->palId = 0;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     s2->tiles = vram + (tilesBall * TILE_SIZE_4BPP);
     s2->oamFlags = SPRITE_OAM_ORDER(23);
     s2->anim = anim;
@@ -521,7 +521,7 @@ void sub_8036F0C(Sprite *s, Sprite *s2)
     s2->prevVariant = -1;
     s2->animSpeed = SPRITE_ANIM_SPEED(1.0);
     s2->palId = 0;
-    s2->frameFlags = 0x1000;
+    s2->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     UpdateSpriteAnimation(s);
     UpdateSpriteAnimation(s2);
 }

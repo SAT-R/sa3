@@ -139,10 +139,10 @@ void sub_8065300(GuruGuru *enemy)
     s->animSpeed = 0x10;
     s->palId = 0;
     s->hitboxes[0].index = -1;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     if (enemy->unk6 != 0) {
         s->frameFlags |= SPRITE_FLAG_MASK_Y_FLIP;
-        s->frameFlags |= 0x1000;
+        SPRITE_FLAG_SET_VALUE(s, PRIORITY, 1);
     }
     UpdateSpriteAnimation((Sprite *)s);
 
@@ -160,10 +160,10 @@ void sub_8065300(GuruGuru *enemy)
     s->animSpeed = 0x10;
     s->palId = 0;
     s->hitboxes[0].index = -1;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     if (enemy->unk6 != 0) {
         s->frameFlags |= SPRITE_FLAG_MASK_Y_FLIP;
-        s->frameFlags |= 0x1000;
+        SPRITE_FLAG_SET_VALUE(s, PRIORITY, 1);
     }
     UpdateSpriteAnimation((Sprite *)s);
 
@@ -180,10 +180,10 @@ void sub_8065300(GuruGuru *enemy)
     s->animSpeed = 0x10;
     s->palId = 0;
     s->hitboxes[0].index = -1;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     if (enemy->unk6 != 0) {
         s->frameFlags |= SPRITE_FLAG_MASK_Y_FLIP;
-        s->frameFlags |= 0x1000;
+        SPRITE_FLAG_SET_VALUE(s, PRIORITY, 1);
     }
     UpdateSpriteAnimation((Sprite *)s);
 }

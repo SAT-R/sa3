@@ -136,7 +136,7 @@ void sub_808A3D8(TitleScreenSA3 *title)
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
         s->palId = 0;
-        s->frameFlags = 0x1000;
+        s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
         s->hitboxes[0].index = -1;
         UpdateSpriteAnimation(s);
     }
@@ -155,7 +155,7 @@ void sub_808A3D8(TitleScreenSA3 *title)
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
         s->palId = 0;
-        s->frameFlags = 0x1000;
+        s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
         s->hitboxes[0].index = -1;
         UpdateSpriteAnimation(s);
     }
@@ -175,7 +175,7 @@ void sub_808A3D8(TitleScreenSA3 *title)
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
         s->palId = 0;
-        s->frameFlags = 0x1000;
+        s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
         s->hitboxes[0].index = -1;
         UpdateSpriteAnimation(s);
     }

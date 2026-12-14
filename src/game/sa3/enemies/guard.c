@@ -135,11 +135,11 @@ void sub_805F398(Guard *guard)
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
     s->palId = 0;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
 
     if (guard->dir < 0) {
         s->frameFlags |= 0x400;
-        s->frameFlags |= 0x1000;
+        SPRITE_FLAG_SET_VALUE(s, PRIORITY, 1);
     }
 
     s->hitboxes[0].index = -1;
@@ -277,7 +277,7 @@ void sub_805F654(GuardProj *proj)
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
     s->palId = 0;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     s->hitboxes[0].index = -1;
     UpdateSpriteAnimation((Sprite *)s);
 }

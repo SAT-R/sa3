@@ -1087,7 +1087,7 @@ void CreateChaserPlatform(s32 x, s32 y, EggChaserBoss *boss)
     s->animSpeed = 0x10;
     s->palId = 0;
     s->hitboxes[0].index = -1;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     UpdateSpriteAnimation(s);
 }
 

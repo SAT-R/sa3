@@ -1626,7 +1626,7 @@ void sub_80936A0(NameEntryScreen *nes)
     if ((s32)(s16)nes->unk12 <= 0xF0) {
         s->x = (s16)((s32)nes->unk6C >> 8);
         s->y = ((s32)nes->unk70 >> 8) + 0x6C;
-        s->frameFlags |= 0x800;
+        SPRITE_FLAG_SET(s, Y_FLIP);
         UpdateSpriteAnimation(s);
         DisplaySprite(s);
         var_r2 = 1;

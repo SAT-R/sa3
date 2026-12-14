@@ -200,7 +200,7 @@ void ChaoMap_InitSprites(ChaoMap *chaomap)
     for (i = 0; i < 7; i++) {
         s = &chaomap->sprites488[i];
         s->tiles = VramMalloc(20);
-        s->frameFlags = 0x1000;
+        s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
         s->anim = ANIM_CHAOS_EMERALD_BIG;
         s->x = 120;
         s->y = 0;

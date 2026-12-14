@@ -212,7 +212,7 @@ struct Task *sub_8079758(u8 stateIndex, s16 x, s16 y, s16 arg3, u16 angle, u8 ar
     s->palId = 0;
     s->x = 0;
     s->y = 0;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
 
     strc38->qWorldX = Q(x);
     strc38->qWorldY = Q(y);

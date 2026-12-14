@@ -186,7 +186,7 @@ void sub_8062800(Muukaden *enemy, u8 type)
     s->animSpeed = 0x10;
     s->palId = 0;
     s->hitboxes[0].index = -1;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     UpdateSpriteAnimation((Sprite *)s);
 
     s = &enemy->sprites[4];
@@ -207,7 +207,7 @@ void sub_8062800(Muukaden *enemy, u8 type)
     s->animSpeed = 0x10;
     s->palId = 0;
     s->hitboxes[0].index = -1;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     UpdateSpriteAnimation((Sprite *)s);
 }
 
@@ -635,7 +635,7 @@ bool32 sub_8063324(Muukaden *enemy)
             s->frameFlags |= 0x400;
             s->x++;
         } else {
-            s->frameFlags |= 0x800;
+            SPRITE_FLAG_SET(s, Y_FLIP);
             s->y++;
         }
         DisplaySprite((Sprite *)s);
@@ -672,10 +672,10 @@ void sub_8063514(Sprite2 *s, SpriteTransform *tf, u8 type, u8 arg3)
     u32 var_r0;
     u8 temp_r0;
 
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     switch (type) {
         case 0:
-            s->frameFlags |= 0x1000;
+            SPRITE_FLAG_SET_VALUE(s, PRIORITY, 1);
             s->frameFlags |= 0x400;
             tf->rotation = type;
             return;

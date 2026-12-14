@@ -888,18 +888,18 @@ void sub_80A490C(CreditsRelated248 *strc248, u8 param1, u8 param2)
             sprOtherChar->qAnimDelay = 0;
             sprOtherChar->animSpeed = 0x10;
             sprOtherChar->palId = 0;
-            sprOtherChar->frameFlags = 0x1000;
+            sprOtherChar->frameFlags = SPRITE_FLAG(PRIORITY, 1);
             if ((u32)*strc248->initArg0 < 20) {
                 if ((u32)(u8)(param1 - 3) > 1) {
                     if ((u32)(u8)(var_r5 - 2) <= 1) {
-                        sprOtherChar->frameFlags = 0x1000;
+                        sprOtherChar->frameFlags = SPRITE_FLAG(PRIORITY, 1);
                         sprOtherChar->frameFlags |= 0x400;
                     } else {
-                        sprOtherChar->frameFlags = 0x1000;
+                        sprOtherChar->frameFlags = SPRITE_FLAG(PRIORITY, 1);
                     }
                 }
             } else {
-                sprOtherChar->frameFlags = 0x1000;
+                sprOtherChar->frameFlags = SPRITE_FLAG(PRIORITY, 1);
             }
             if (var_r5 == 3) {
                 Sprite *s = &strc248->spr48;
@@ -973,7 +973,7 @@ void sub_80A4A88(CreditsRelated248 *strc248, u8 param1, u8 param2)
                 s->frameFlags = matchingMask;
                 if ((*strc248->initArg0 < 20) && (var_r5 == 0 || var_r5 == 1)) {
                     s->frameFlags = 0x400;
-                    s->frameFlags |= 0x1000;
+                    SPRITE_FLAG_SET_VALUE(s, PRIORITY, 1);
                 } else {
                     // TODO(Jace): Maybe there is a way to match this without the variable, but I couldn't find one yet
                     s->frameFlags = matchingMask;
@@ -1056,7 +1056,7 @@ void sub_80A4BF8(CreditsRelated248 *strc248, u8 param1, u8 param2, u8 param3)
             s->frameFlags = matchingMask;
             if ((*strc248->initArg0 < 20) && (param3 == 0 || param3 == 1)) {
                 s->frameFlags = 0x400;
-                s->frameFlags |= 0x1000;
+                SPRITE_FLAG_SET_VALUE(s, PRIORITY, 1);
             } else {
                 // TODO(Jace): Maybe there is a way to match this without the variable, but I couldn't find one yet
                 s->frameFlags = matchingMask;

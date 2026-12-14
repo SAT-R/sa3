@@ -377,7 +377,7 @@ void sub_8061E5C(HariisenProj *enemy)
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
     s->palId = 0;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     s->hitboxes[0].index = -1;
     UpdateSpriteAnimation((Sprite *)s);
 
@@ -393,7 +393,7 @@ void sub_8061E5C(HariisenProj *enemy)
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
     s->palId = 0;
-    s->frameFlags = 0x1000;
+    s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     s->hitboxes[0].index = -1;
     UpdateSpriteAnimation((Sprite *)s);
 }
