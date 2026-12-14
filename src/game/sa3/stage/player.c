@@ -311,7 +311,6 @@ void InitializePlayer(s16 playerId)
     Player *player = &gPlayers[playerId];
     Player *partner = &gPlayers[player->charFlags.partnerIndex];
 
-
     player->unkC4[0] = TaskCreate(Task_80045EC, sizeof(PlayerUnkC4), playerId + 0x3000, 0U, TaskDestructor_8004D2C);
 
     {
@@ -524,8 +523,9 @@ void Task_80045EC(void)
 
     sub_80142CC(p);
     sub_80144B4(p);
-    switch (p->charFlags.someIndex - 1) {
-        case 0:
+
+    switch (p->charFlags.someIndex) {
+        case 1:
             sub_8004B14();
 
             if (gStageData.currentLevel == 11) {
@@ -540,8 +540,8 @@ void Task_80045EC(void)
                 }
             }
             break;
-        case 1:
-        case 4:
+        case 2:
+        case 5:
             partner = GET_SP_PLAYER_V0(PLAYER_2);
 
             if (MOVESTATE_1000000 & p->moveState) {
@@ -607,8 +607,8 @@ void Task_80045EC(void)
                 }
             }
             break;
-        case 2:
-            sub_80268B8((s16)strc->playerId);
+        case 3:
+            sub_80268B8(strc->playerId);
             partner = &gPlayers[p->charFlags.partnerIndex];
 
             if (MOVESTATE_TAG_ACTION_CHARGED & partner->moveState) {
@@ -626,7 +626,7 @@ void Task_80045EC(void)
                 }
             }
             break;
-        case 3:
+        case 4:
             temp_r2_5 = *p->demoplayInput_Current;
             p->demoplayInput_Current++;
 
@@ -802,9 +802,8 @@ void sub_8004BD0(Player *p, s32 qWorldX, s32 qWorldY)
     s32 squaredDistance;
     s32 maxSquaredDistance;
     s16 angle;
-    Player *partner;
+    Player *partner = &gPlayers[p->charFlags.partnerIndex];
 
-    partner = &gPlayers[p->charFlags.partnerIndex];
     if (partner->charFlags.character == CREAM) {
         qPlayerX = p->qWorldX;
         qPlayerY = p->qWorldY;
@@ -857,13 +856,8 @@ void sub_8004BD0(Player *p, s32 qWorldX, s32 qWorldY)
 
 void sub_8004CC8(s16 playerId)
 {
-    Player *p;
-    Task **temp_r0;
-    Task **temp_r0_2;
-    Task **temp_r6;
-    Task **temp_r6_2;
+    Player *p = &gPlayers[playerId];
 
-    p = &gPlayers[playerId];
     TaskDestroy(p->unkC4[0]);
     p->unkC4[0] = NULL;
     TaskDestroy(p->unkC4[1]);
@@ -9000,13 +8994,12 @@ void sub_800F5C8(Player *p)
     sub_8010E94(p);
     sub_800FABC(p);
 
-    
     if (p->unk148.ptr->a.unkC != 0) {
         p->unk148.ptr->a.unkC -= 1;
     } else {
         Player_BoostModeEngage(p);
     }
-    
+
     if (p->framesInvulnerable <= 60) {
         p->unk14C.arr_u8[0] &= ~2;
         SetPlayerCallback(p, sub_800F2B0);
