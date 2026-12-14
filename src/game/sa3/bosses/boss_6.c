@@ -722,7 +722,7 @@ void CreateEggPinballBall(EggPinball *boss)
     s->tiles = boss->vram50;
     s->anim = ANIM_BOSS_6_BALL;
     s->variant = 0;
-    s->oamFlags = 0x400;
+    s->oamFlags = SPRITE_OAM_ORDER(16);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->prevVariant = -1;
@@ -922,7 +922,7 @@ NONMATCH("asm/non_matching/game/sa3/bosses/boss_6__CreateEggPinballOuterPlatform
     s->tiles = VramMalloc(18);
     s->anim = ANIM_PLATFORM_BOSS_6;
     s->variant = 0;
-    s->oamFlags = 0x480;
+    s->oamFlags = SPRITE_OAM_ORDER(18);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->prevVariant = -1;

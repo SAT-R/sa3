@@ -597,6 +597,9 @@ typedef enum {
     ANIM__ID(SA3, ITEM_BOX),
     ANIM__ID(SA3, HEART),
 
+    ANIM__ID(SA3, TAG_ACTION_CHARGE) = 1340,
+    ANIM__ID(SA3, UNUSED_TAG_ACTION_CHARGE),
+
     // TODO: Rename, to not include the Group? This one randomly sits at the end of the list for some reason.
     ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, OUTLIER_SPIN) = 1523,
 } EAnimationsSA3;
@@ -1088,7 +1091,6 @@ typedef enum {
 #define ANIM_RING_COLLECT_EFFECT      1334
 #define ANIM_ITEM_BOX_CLOUD_EFFECT    1338 // Also used for enemies
 #define ANIM_CONDOR_PROJ_EXPLOSION    1339
-#define ANIM_TAG_ACTION_CHARGE        1340
 
 #define ANIM_1343            1343
 #define ANIM_ICE_SHIVER      1344

@@ -203,7 +203,7 @@ Task *CreateEggChaserBoss(u8 *bossPhase, s32 worldX, s32 worldY)
     s->tiles = vram;
     s->anim = ANIM_BOSS_5_MACE;
     s->variant = 0;
-    s->oamFlags = 0x4C0;
+    s->oamFlags = SPRITE_OAM_ORDER(19);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->prevVariant |= ~0;
@@ -220,7 +220,7 @@ Task *CreateEggChaserBoss(u8 *bossPhase, s32 worldX, s32 worldY)
     s->tiles = vram;
     s->anim = ANIM_BOSS_5_MACE_NODE;
     s->variant = 1;
-    s->oamFlags = 0x4C0;
+    s->oamFlags = SPRITE_OAM_ORDER(19);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->prevVariant |= ~0;
@@ -237,7 +237,7 @@ Task *CreateEggChaserBoss(u8 *bossPhase, s32 worldX, s32 worldY)
     s->tiles = vram;
     s->anim = ANIM_BOSS_5_COCKPIT;
     s->variant = 0;
-    s->oamFlags = 0x440;
+    s->oamFlags = SPRITE_OAM_ORDER(17);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->prevVariant |= ~0;
@@ -252,7 +252,7 @@ Task *CreateEggChaserBoss(u8 *bossPhase, s32 worldX, s32 worldY)
     s->tiles = vram;
     s->anim = ANIM_BOSS_5_EGGMAN;
     s->variant = 0;
-    s->oamFlags = 0x400;
+    s->oamFlags = SPRITE_OAM_ORDER(16);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->prevVariant |= ~0;
@@ -267,7 +267,7 @@ Task *CreateEggChaserBoss(u8 *bossPhase, s32 worldX, s32 worldY)
     s->tiles = vram;
     s->anim = ANIM_BOSS_5_RAIL;
     s->variant = 0;
-    s->oamFlags = 0x480;
+    s->oamFlags = SPRITE_OAM_ORDER(18);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->prevVariant |= ~0;
@@ -282,7 +282,7 @@ Task *CreateEggChaserBoss(u8 *bossPhase, s32 worldX, s32 worldY)
     s->tiles = vram;
     s->anim = ANIM_BOSS_5_RAIL;
     s->variant = 1;
-    s->oamFlags = 0x480;
+    s->oamFlags = SPRITE_OAM_ORDER(18);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->prevVariant = -1;
@@ -1080,7 +1080,7 @@ void CreateChaserPlatform(s32 x, s32 y, EggChaserBoss *boss)
     s->tiles = boss->vramPlatformTiles;
     s->anim = ANIM_BOSS_5_FALLING_PLATFORM;
     s->variant = 0;
-    s->oamFlags = 0x600;
+    s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->prevVariant = -1;

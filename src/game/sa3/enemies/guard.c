@@ -130,7 +130,7 @@ void sub_805F398(Guard *guard)
     s->prevVariant = -1;
     s->x = TO_WORLD_POS_RAW(I(guard->unk20.x), guard->region[0]) - gCamera.x;
     s->y = TO_WORLD_POS_RAW(I(guard->unk20.y), guard->region[1]) - gCamera.y;
-    s->oamFlags = 0x480;
+    s->oamFlags = SPRITE_OAM_ORDER(18);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
@@ -272,7 +272,7 @@ void sub_805F654(GuardProj *proj)
     s->prevVariant = 0xFF;
     s->x = I(proj->qPos.x) - gCamera.x;
     s->y = I(proj->qPos.y) - gCamera.y;
-    s->oamFlags = 0x4C0;
+    s->oamFlags = SPRITE_OAM_ORDER(19);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;

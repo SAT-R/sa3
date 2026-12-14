@@ -1584,7 +1584,7 @@ void sub_358_807D6C4(HyperEggRobo *boss)
     s->tiles = VramMalloc(64);
     s->anim = ANIM_BOSS_FINAL_HAND;
     s->variant = 0;
-    s->oamFlags = 0x500;
+    s->oamFlags = SPRITE_OAM_ORDER(20);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->prevVariant = -1;
@@ -1606,7 +1606,7 @@ void sub_358_807D6C4(HyperEggRobo *boss)
     s->tiles = VramMalloc(64);
     s->anim = ANIM_BOSS_FINAL_HAND;
     s->variant = 6;
-    s->oamFlags = 0x500;
+    s->oamFlags = SPRITE_OAM_ORDER(20);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->prevVariant = -1;
@@ -1759,9 +1759,9 @@ NONMATCH("asm/non_matching/game/sa3/bosses/boss_f__sub_807DA34.inc", void sub_80
 
     s2 = &boss->spr278[1];
     if (param1 != 0) {
-        s2->oamFlags = 0x4C0;
+        s2->oamFlags = SPRITE_OAM_ORDER(19);
     } else {
-        s2->oamFlags = 0x500;
+        s2->oamFlags = SPRITE_OAM_ORDER(20);
     }
 }
 END_NONMATCH
@@ -3931,7 +3931,7 @@ Task *CreateAltarEmeraldPostBossCutscene(u8 arg0)
     {
         Sprite *s = (Sprite *)&sceneEggman->sprites[0];
         s->tiles = vram;
-        s->oamFlags = 0x540;
+        s->oamFlags = SPRITE_OAM_ORDER(21);
         s->anim = ANIM_EGGMAN_SIDE;
         s->variant = 4;
         s->qAnimDelay = 0;
@@ -3946,7 +3946,7 @@ Task *CreateAltarEmeraldPostBossCutscene(u8 arg0)
     {
         Sprite *s = (Sprite *)&sceneEggman->sprites[1];
         s->tiles = vram;
-        s->oamFlags = 0x580;
+        s->oamFlags = SPRITE_OAM_ORDER(22);
         s->anim = ANIM_NEO_EGGMOBILE;
         s->variant = 0;
         s->qAnimDelay = 0;
@@ -3970,7 +3970,7 @@ Task *CreateAltarEmeraldPostBossCutscene(u8 arg0)
         vram = VramMalloc(0x24U);
         sceneEggman->vram10 = vram;
         s->tiles = vram;
-        s->oamFlags = 0x500;
+        s->oamFlags = SPRITE_OAM_ORDER(20);
         s->anim = ANIM_GEMERL_HOVER_AWAY;
         s->variant = 0;
         s->qAnimDelay = 0;

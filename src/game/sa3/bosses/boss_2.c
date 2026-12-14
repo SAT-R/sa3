@@ -262,7 +262,7 @@ void sub_806AAA4(EggWheeler *boss)
     s->prevVariant = -1;
     s->x = 40;
     s->y = 40;
-    s->oamFlags = 0x500;
+    s->oamFlags = SPRITE_OAM_ORDER(20);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
@@ -280,7 +280,7 @@ void sub_806AAA4(EggWheeler *boss)
     s2->prevVariant = -1;
     s2->x = I(boss->unk48.x);
     s2->y = I(boss->unk48.y);
-    s2->oamFlags = 0x640;
+    s2->oamFlags = SPRITE_OAM_ORDER(25);
     s2->animCursor = 0;
     s2->qAnimDelay = 0;
     s2->animSpeed = 0x10;
@@ -1273,7 +1273,7 @@ void CreateBoss2Entrance(u8 *out, u8 *vram)
     s->y = gCamera.minY + ((gCamera.maxY - gCamera.minY) >> 1);
     s->y = s->y - gCamera.y;
     s->y += I(temp_r4->unkC);
-    s->oamFlags = 0x580;
+    s->oamFlags = SPRITE_OAM_ORDER(22);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
@@ -1357,7 +1357,7 @@ void CreateBoss2Exit(u8 *out, u8 *vram)
     s->y = gCamera.minY + ((s32)(gCamera.maxY - gCamera.minY) >> 1);
     s->y = s->y - gCamera.y;
     s->y += I(strc->unkC);
-    s->oamFlags = 0x580;
+    s->oamFlags = SPRITE_OAM_ORDER(22);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;

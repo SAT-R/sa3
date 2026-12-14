@@ -324,7 +324,7 @@ void sub_806D404(EggFoot *boss)
         boss->sprites478[i].x = 0;
         boss->sprites478[i].y = 0;
         s->tiles = vram;
-        s->oamFlags = 0x540;
+        s->oamFlags = SPRITE_OAM_ORDER(21);
         s->anim = ANIM_BOSS_3_PROJ;
         s->variant = 0;
         s->qAnimDelay = 0;

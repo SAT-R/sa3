@@ -2057,7 +2057,7 @@ void sub_8068AE4(Gemerl *gemerl)
     s->variant = 0;
     s->prevAnim = -1;
     s->prevVariant = -1;
-    s->oamFlags = 0x480;
+    s->oamFlags = SPRITE_OAM_ORDER(18);
 }
 
 void sub_8068B10(Gemerl *gemerl)
@@ -2068,5 +2068,5 @@ void sub_8068B10(Gemerl *gemerl)
     s->variant = 0;
     s->prevAnim = -1;
     s->prevVariant = -1;
-    s->oamFlags = 0x500;
+    s->oamFlags = SPRITE_OAM_ORDER(20);
 }

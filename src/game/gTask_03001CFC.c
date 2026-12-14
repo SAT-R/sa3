@@ -60,7 +60,7 @@ void Create_gTask_03001CFC(void)
     } else {
         s->tiles = OBJ_VRAM1 + 0x1A0;
     }
-    s->oamFlags = 0x400;
+    s->oamFlags = SPRITE_OAM_ORDER(16);
     s->anim = 0x535;
     s->variant = 0;
     s->animCursor = 0;

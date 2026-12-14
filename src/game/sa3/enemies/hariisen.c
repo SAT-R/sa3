@@ -63,7 +63,7 @@ void sub_806132C(Hariisen *enemy)
     s->prevVariant = -1;
     s->x = TO_WORLD_POS_RAW(I(enemy->qPos.x), enemy->region[0]) - gCamera.x;
     s->y = TO_WORLD_POS_RAW(I(enemy->qPos.y), enemy->region[1]) - gCamera.y;
-    s->oamFlags = 0x480;
+    s->oamFlags = SPRITE_OAM_ORDER(18);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
@@ -80,7 +80,7 @@ void sub_806132C(Hariisen *enemy)
     s->prevVariant = -1;
     s->x = TO_WORLD_POS_RAW(I(enemy->qPos.x), enemy->region[0]) - gCamera.x;
     s->y = TO_WORLD_POS_RAW(I(enemy->qPos.y), enemy->region[1]) - gCamera.y;
-    s->oamFlags = 0x4C0;
+    s->oamFlags = SPRITE_OAM_ORDER(19);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;
@@ -96,7 +96,7 @@ void sub_806132C(Hariisen *enemy)
     s->prevVariant = -1;
     s->x = TO_WORLD_POS_RAW(I(enemy->qPos.x), enemy->region[0]) - gCamera.x;
     s->y = TO_WORLD_POS_RAW(I(enemy->qPos.y), enemy->region[1]) - gCamera.y;
-    s->oamFlags = 0x4C0;
+    s->oamFlags = SPRITE_OAM_ORDER(19);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->animSpeed = 0x10;

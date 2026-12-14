@@ -124,7 +124,7 @@ void sub_8078E34(s32 *param0, VoidFn fn)
 
     s = (Sprite *)&strcC8->sprites[0];
     s->tiles = vram;
-    s->oamFlags = 0x4C0;
+    s->oamFlags = SPRITE_OAM_ORDER(19);
     s->anim = ANIM_EGGMAN_SIDE;
     s->variant = 4;
     s->qAnimDelay = 0;
@@ -138,7 +138,7 @@ void sub_8078E34(s32 *param0, VoidFn fn)
 
     s2 = (Sprite *)&strcC8->sprites[1];
     s2->tiles = vram;
-    s2->oamFlags = 0x500;
+    s2->oamFlags = SPRITE_OAM_ORDER(20);
     s2->anim = ANIM_NEO_EGGMOBILE;
     s2->variant = 0;
     s2->qAnimDelay = 0;
@@ -152,7 +152,7 @@ void sub_8078E34(s32 *param0, VoidFn fn)
 
     s = (Sprite *)&strcC8->sprites[2];
     s->tiles = vram;
-    s->oamFlags = 0x480;
+    s->oamFlags = SPRITE_OAM_ORDER(18);
     s->anim = ANIM_GEMERL_IDLE;
     s->variant = 0;
     s->qAnimDelay = 0;
@@ -283,7 +283,7 @@ void Task_C8_807990C(void)
                 s->frameFlags = 0;
 
                 s = (Sprite *)&strcC8->sprites[1];
-                s->oamFlags = 0x300;
+                s->oamFlags = SPRITE_OAM_ORDER(12);
                 s->frameFlags = 0;
 
                 s = (Sprite *)&strcC8->sprites[2];
@@ -302,7 +302,7 @@ void Task_C8_807990C(void)
                 s->frameFlags = 0;
 
                 s = (Sprite *)&strcC8->sprites[1];
-                s->oamFlags = 0x300;
+                s->oamFlags = SPRITE_OAM_ORDER(12);
                 s->frameFlags = 0;
 
                 s = (Sprite *)&strcC8->sprites[2];

@@ -365,7 +365,7 @@ Task *CreateEggGravity(u8 *bossPhase, s32 worldX, s32 worldY)
     s->tiles = vram;
     s->anim = ANIM_BOSS_7_COCKPIT;
     s->variant = 0;
-    s->oamFlags = 0x540;
+    s->oamFlags = SPRITE_OAM_ORDER(21);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->prevVariant = -1;
@@ -380,7 +380,7 @@ Task *CreateEggGravity(u8 *bossPhase, s32 worldX, s32 worldY)
     s->tiles = vram;
     s->anim = ANIM_BOSS_7_EGGMAN_ROTATED;
     s->variant = 0;
-    s->oamFlags = 0x500;
+    s->oamFlags = SPRITE_OAM_ORDER(20);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->prevVariant = -1;
@@ -395,7 +395,7 @@ Task *CreateEggGravity(u8 *bossPhase, s32 worldX, s32 worldY)
     s->tiles = vram;
     s->anim = ANIM_BOSS_7_GEMERL;
     s->variant = 0;
-    s->oamFlags = 0x580;
+    s->oamFlags = SPRITE_OAM_ORDER(22);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->prevVariant = -1;
@@ -2326,7 +2326,7 @@ void sub_8077A3C(Something *arg0, s16 *arg1, s16 *arg2, u8 *vram, u8 *arg4)
         s->prevVariant = -1;
         s->x = 0;
         s->y = 0;
-        s->oamFlags = 0x480;
+        s->oamFlags = SPRITE_OAM_ORDER(18);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;

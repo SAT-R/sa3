@@ -1031,7 +1031,7 @@ void Task_6C_80ADBA0(void)
         s->prevVariant = -1;
         s->x = I(strc6C->unk4);
         s->y = I(strc6C->unk8);
-        s->oamFlags = 0x480;
+        s->oamFlags = SPRITE_OAM_ORDER(18);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -1048,7 +1048,7 @@ void Task_6C_80ADBA0(void)
         s->prevVariant = -1;
         s->x = I(strc6C->unk4);
         s->y = I(strc6C->unk8);
-        s->oamFlags = 0x480;
+        s->oamFlags = SPRITE_OAM_ORDER(18);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -1105,7 +1105,7 @@ void Task_9C_80ADCF8(void)
         s->prevVariant = -1;
         s->x = (s16)((s32)strc9C->qX >> 8);
         s->y = (s16)((s32)strc9C->qY >> 8);
-        s->oamFlags = 0x480;
+        s->oamFlags = SPRITE_OAM_ORDER(18);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -1122,7 +1122,7 @@ void Task_9C_80ADCF8(void)
         s->prevVariant = -1;
         s->x = (s16)((s32)strc9C->qX >> 8);
         s->y = (s16)((s32)strc9C->qY >> 8);
-        s->oamFlags = 0x440;
+        s->oamFlags = SPRITE_OAM_ORDER(17);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -1139,7 +1139,7 @@ void Task_9C_80ADCF8(void)
         s->prevVariant = -1;
         s->x = (s16)((s32)strc9C->qX >> 8);
         s->y = (s16)((s32)strc9C->qY >> 8);
-        s->oamFlags = 0x480;
+        s->oamFlags = SPRITE_OAM_ORDER(18);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -1222,7 +1222,7 @@ void Task_9C_80ADF10(void)
         s->prevVariant = -1;
         s->x = I(strc9C->qX);
         s->y = I(strc9C->qY);
-        s->oamFlags = 0x480;
+        s->oamFlags = SPRITE_OAM_ORDER(18);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -1239,7 +1239,7 @@ void Task_9C_80ADF10(void)
         s->prevVariant = -1;
         s->x = I(strc9C->qX);
         s->y = I(strc9C->qY);
-        s->oamFlags = 0x440;
+        s->oamFlags = SPRITE_OAM_ORDER(17);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -1256,7 +1256,7 @@ void Task_9C_80ADF10(void)
         s->prevVariant = -1;
         s->x = I(strc9C->qX);
         s->y = I(strc9C->qY);
-        s->oamFlags = 0x480;
+        s->oamFlags = SPRITE_OAM_ORDER(18);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;

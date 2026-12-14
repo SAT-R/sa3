@@ -462,7 +462,7 @@ void Task_70_8057054(void)
     s->tiles = VramMalloc(sTileInfoActNames[zone + var_r1].numTiles);
     s->anim = sTileInfoActNames[zone + var_r1].anim;
     s->variant = sTileInfoActNames[zone + var_r1].variant;
-    s->oamFlags = 0x480;
+    s->oamFlags = SPRITE_OAM_ORDER(18);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->prevVariant = -1;

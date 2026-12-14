@@ -996,7 +996,7 @@ void SpawnGuardEnemy(EggCube *boss, u8 param1)
     temp_r5->tiles = (void *)(boss->vram38 + (param1 << 9));
     temp_r5->anim = 0x49F;
     temp_r5->variant = 0;
-    temp_r5->oamFlags = 0x480;
+    temp_r5->oamFlags = SPRITE_OAM_ORDER(18);
     temp_r5->animCursor = 0;
     temp_r5->qAnimDelay = 0;
     temp_r5->prevVariant = -1;

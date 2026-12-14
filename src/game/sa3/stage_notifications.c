@@ -116,7 +116,7 @@ bool32 sub_8023734(NotificationText *chaoEwramData)
                     break;
             }
 
-            s->oamFlags = 0;
+            s->oamFlags = SPRITE_OAM_ORDER(0);
             s->animCursor = 0;
             s->qAnimDelay = 0;
             s->prevVariant = -1;

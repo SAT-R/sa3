@@ -2777,7 +2777,7 @@ void sub_80A6F34(CreditsRelated12C *strc12C)
         s->prevVariant = -1;
         s->x = I(strc12C->unkC.x);
         s->y = I(strc12C->unkC.y);
-        s->oamFlags = 0x500;
+        s->oamFlags = SPRITE_OAM_ORDER(20);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -2794,7 +2794,7 @@ void sub_80A6F34(CreditsRelated12C *strc12C)
         s->prevVariant = -1;
         s->x = I(strc12C->unkC.x);
         s->y = I(strc12C->unkC.y);
-        s->oamFlags = 0x500;
+        s->oamFlags = SPRITE_OAM_ORDER(20);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -2811,7 +2811,7 @@ void sub_80A6F34(CreditsRelated12C *strc12C)
         s->prevVariant = -1;
         s->x = I(strc12C->unkC.x);
         s->y = I(strc12C->unkC.y);
-        s->oamFlags = 0x500;
+        s->oamFlags = SPRITE_OAM_ORDER(20);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -2828,7 +2828,7 @@ void sub_80A6F34(CreditsRelated12C *strc12C)
         s->prevVariant = -1;
         s->x = I(strc12C->unkC.x);
         s->y = I(strc12C->unkC.y);
-        s->oamFlags = 0x500;
+        s->oamFlags = SPRITE_OAM_ORDER(20);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;
@@ -2845,7 +2845,7 @@ void sub_80A6F34(CreditsRelated12C *strc12C)
         s->prevVariant = -1;
         s->x = I(strc12C->unkC.x);
         s->y = I(strc12C->unkC.y);
-        s->oamFlags = 0x500;
+        s->oamFlags = SPRITE_OAM_ORDER(20);
         s->animCursor = 0;
         s->qAnimDelay = 0;
         s->animSpeed = 0x10;

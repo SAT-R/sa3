@@ -543,7 +543,7 @@ void InitSpriteCockpit(EggHammerTankIII *boss)
     s->tiles = vram;
     s->anim = ANIM_BOSS_1_COCKPIT;
     s->variant = 0;
-    s->oamFlags = 0x4C0;
+    s->oamFlags = SPRITE_OAM_ORDER(19);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->prevVariant = -1;
@@ -567,7 +567,7 @@ void InitSpriteCockpit(EggHammerTankIII *boss)
     s->tiles = vram;
     s->anim = ANIM_BOSS_1_JOINT;
     s->variant = 0;
-    s->oamFlags = 0x540;
+    s->oamFlags = SPRITE_OAM_ORDER(21);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->prevVariant = -1;
@@ -1042,14 +1042,14 @@ void sub_8069DEC(EggHammerTankIII *boss)
                 s = (Sprite *)&boss->sprCockpit;
                 s->anim = ANIM_BOSS_1_COCKPIT;
                 s->variant = 3;
-                s->oamFlags = 0x4C0;
+                s->oamFlags = SPRITE_OAM_ORDER(19);
                 s->frameFlags = 0x2000;
                 s->frameFlags |= 0x7F;
                 s = &boss->sprJoint;
-                s->oamFlags = 0x540;
+                s->oamFlags = SPRITE_OAM_ORDER(21);
                 s->frameFlags = 0x2000;
                 s = &boss->sprGroundPlate;
-                s->oamFlags = 0x500;
+                s->oamFlags = SPRITE_OAM_ORDER(20);
                 s->frameFlags = 0x2000;
                 s = &boss->sprHammerHead;
                 s->frameFlags = 0x11000;

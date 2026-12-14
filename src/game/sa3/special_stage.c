@@ -3087,7 +3087,7 @@ void sub_80B5DF4(s16 arg0, u16 *arg1)
     sprDest->frameFlags = 0x1060 | arg0 | 0xC0000;
     sprDest->x = temp_r8;
     sprDest->y = temp_r4;
-    sprDest->oamFlags = 0x340;
+    sprDest->oamFlags = SPRITE_OAM_ORDER(13);
     temp_r0 = temp_sb->unkAC;
     switch (temp_sb->unkAC) {
         case 19:

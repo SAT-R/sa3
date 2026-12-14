@@ -478,7 +478,7 @@ void sub_878_8082428(UltimateGemerl *boss)
             boss->unk108 = 2;
             s->anim = ANIM_GEMERL_DEFEATED;
             s->variant = 0;
-            s->oamFlags = 0x4C0;
+            s->oamFlags = SPRITE_OAM_ORDER(19);
             s->frameFlags = 0x1000;
             boss->unkEF++;
             break;
@@ -703,7 +703,7 @@ void sub_878_8082A4C(UltimateGemerl *boss)
             s->tiles = vramTilesArmNode;
             s->anim = ANIM_BOSS_EXTRA_ARM_NODE;
             s->variant = 0;
-            s->oamFlags = 0x4C0;
+            s->oamFlags = SPRITE_OAM_ORDER(19);
             s->animCursor = 0;
             s->qAnimDelay = 0;
             s->prevVariant = -1;

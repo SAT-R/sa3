@@ -412,7 +412,7 @@ void sub_80534DC(Strc_220_sub_8053128 *strc220, s16 character1, s16 character2)
     s->anim = gUnknown_080D1C48[character1][0][0];
     s->x = 66;
     s->y = 140;
-    s->oamFlags = 0x400;
+    s->oamFlags = SPRITE_OAM_ORDER(16);
     s->qAnimDelay = 0;
     s->prevAnim = -1;
     s->variant = gUnknown_080D1C48[character1][0][1];
@@ -463,7 +463,7 @@ void sub_80534DC(Strc_220_sub_8053128 *strc220, s16 character1, s16 character2)
         s->anim = gUnknown_080D1C48[CINDEX_CHEESE][0][0];
         s->x = (strc220->cheeseSpriteIndex != CSI_PLAYER_IS_CREAM) ? 48 : 66;
         s->y = 140;
-        s->oamFlags = 0x400;
+        s->oamFlags = SPRITE_OAM_ORDER(16);
         s->qAnimDelay = 0;
         s->prevAnim = -1;
         s->variant = gUnknown_080D1C48[CINDEX_CHEESE][0][1];

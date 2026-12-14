@@ -114,7 +114,7 @@ void sub_80295C0(Sprite *s)
     s->tiles = (OBJ_VRAM0 + 0x2580);
     s->anim = ANIM_CHEESE_IDLE;
     s->variant = 0;
-    s->oamFlags = 0x280;
+    s->oamFlags = SPRITE_OAM_ORDER(10);
     s->animCursor = 0;
     s->qAnimDelay = 0;
     s->prevVariant = -1;

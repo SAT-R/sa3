@@ -15636,7 +15636,7 @@ void sub_8017BFC(Player *p)
     strc->s.anim = CHAR_ANIM_ATK_DOWN_B;
     strc->s.x = 0;
     strc->s.y = 0;
-    strc->s.oamFlags = 0x600;
+    strc->s.oamFlags = SPRITE_OAM_ORDER(24);
     strc->s.qAnimDelay = 0;
     strc->s.prevAnim = 0xFFFF;
     strc->s.variant = 3;
@@ -15667,7 +15667,7 @@ void sub_8017CA8(Player *p)
     s->anim = ANIM_1343;
     s->x = 0;
     s->y = 0;
-    s->oamFlags = 0x3C0;
+    s->oamFlags = SPRITE_OAM_ORDER(15);
     s->qAnimDelay = 0;
     s->prevAnim = -1;
     s->variant = 0;
@@ -15700,7 +15700,7 @@ void Player_8017D18(Player *p)
         s->anim = ANIM__ID(SA3, HEART);
         s->x = 0;
         s->y = 0;
-        s->oamFlags = 0x500;
+        s->oamFlags = SPRITE_OAM_ORDER(20);
         s->qAnimDelay = 0;
         s->prevAnim = 0xFFFF;
         s->variant = 0;
@@ -15735,7 +15735,7 @@ void sub_8017DB4(Player *p)
         s->anim = ANIM__ID(SA3, HEART);
         s->x = 0;
         s->y = 0;
-        s->oamFlags = 0x500;
+        s->oamFlags = SPRITE_OAM_ORDER(20);
         s->qAnimDelay = 0;
         s->prevAnim = 0xFFFF;
         s->variant = 0;
@@ -15771,7 +15771,7 @@ void Player_8017E50(Player *p)
         s->anim = ANIM__ID(SA3, HEART);
         s->x = 0;
         s->y = 0;
-        s->oamFlags = 0x500;
+        s->oamFlags = SPRITE_OAM_ORDER(20);
         s->qAnimDelay = 0;
         s->prevAnim = 0xFFFF;
         s->variant = 0;
@@ -15807,7 +15807,7 @@ void sub_8017EF4(Player *p)
         s->anim = ANIM__ID(SA3, HEART);
         s->x = 0;
         s->y = 0;
-        s->oamFlags = 0x500;
+        s->oamFlags = SPRITE_OAM_ORDER(20);
         s->qAnimDelay = 0;
         s->prevAnim = 0xFFFF;
         s->variant = 0;
@@ -15842,7 +15842,7 @@ void sub_8017F98(Player *p)
         s->anim = ANIM__ID(SA3, HEART);
         s->x = 0;
         s->y = 0;
-        s->oamFlags = 0x500;
+        s->oamFlags = SPRITE_OAM_ORDER(20);
         s->qAnimDelay = 0;
         s->prevAnim = -1;
         s->variant = 0;
@@ -15878,7 +15878,7 @@ void sub_8018034(Player *p)
         s->anim = ANIM__ID(SA3, HEART);
         s->x = 0;
         s->y = 0;
-        s->oamFlags = 0x500;
+        s->oamFlags = SPRITE_OAM_ORDER(20);
         s->qAnimDelay = 0;
         s->prevAnim = 0xFFFF;
         s->variant = 0;
@@ -17285,7 +17285,7 @@ void Player_InitializeAfterImagesTask(Player *p)
                 s->anim = ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, IDLE); // probably gets overwritten
                 s->x = 0;
                 s->y = 0;
-                s->oamFlags = 0x480;
+                s->oamFlags = SPRITE_OAM_ORDER(18);
                 s->qAnimDelay = 0;
                 s->prevAnim = -1;
                 s->variant = 0;
@@ -21596,7 +21596,7 @@ void Task_CheeseInit(void)
     s->anim = gCheeseTileInfo[0][0];
     s->x = I(cheese->player->qWorldX);
     s->y = I(cheese->player->qWorldY);
-    s->oamFlags = 0x540;
+    s->oamFlags = SPRITE_OAM_ORDER(21);
     s->qAnimDelay = 0;
     s->prevAnim = -1;
     s->variant = gCheeseTileInfo[0][1];
