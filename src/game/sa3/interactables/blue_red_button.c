@@ -72,7 +72,7 @@ void CreateBlueOrRedButton(u16 kind, MapEntity *me, u16 regionX, u16 regionY, u8
         button->unk35 = 1;
     }
 
-    GetFirstSetBitIndexExt(me->d.uData[4], 8, i);
+    GetFirstSetBitIndexExt(me->d.uData[4], 0, 8, i);
     button->unk36 = i;
 
     s->x = TO_WORLD_POS(me->x, regionX);

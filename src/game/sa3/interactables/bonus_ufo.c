@@ -51,7 +51,7 @@ void CreateEntity_BonusUfo(MapEntity *me, u16 regionX, u16 regionY, u8 id)
 
 #ifndef NON_MATCHING
     // NOTE: Result is unused, but agbcc always generates loops...
-    i = GetFirstSetBitIndexExt(me->d.uData[4], (s32)ARRAY_COUNT(array), i);
+    i = GetFirstSetBitIndexExt(me->d.uData[4], 0, (s32)ARRAY_COUNT(array), i);
 #endif
 
     t = TaskCreate(Task_BonusUfoMain, sizeof(BonusUfo), 0x2100, 0, TaskDestructor_BonusUfo);
@@ -64,7 +64,7 @@ void CreateEntity_BonusUfo(MapEntity *me, u16 regionX, u16 regionY, u8 id)
     ufo->base.id = id;
 
     // NOTE: 'i' is implicitly incremented here! (does not match otherwise)
-    GetFirstSetBitIndexExt(me->d.uData[4], 3, i);
+    GetFirstSetBitIndexExt(me->d.uData[4], 0, 3, i);
 
     ufo->unkB1 = array[i];
     ufo->unkB2 = TIME(0, 1);

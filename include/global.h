@@ -268,12 +268,12 @@ typedef void (*VoidFn)(void);
 
 // TODO: Use instrinsics for these, on platforms that support it!
 // Like GetFirstSetBitIndex, but an external iterator can be passed.
-#define GetFirstSetBitIndexExt(value, max, it)                                                                                             \
+#define GetFirstSetBitIndexExt(value, startN, count, it)                                                                                   \
     ({                                                                                                                                     \
         s32 res;                                                                                                                           \
                                                                                                                                            \
-        for (it = 0; it < (max); it++) {                                                                                                   \
-            if (GetBit(value, it)) {                                                                                                       \
+        for (it = 0; it < (count); it++) {                                                                                                 \
+            if (GetBit(value, (it + startN))) {                                                                                            \
                 break;                                                                                                                     \
             }                                                                                                                              \
         }                                                                                                                                  \
@@ -286,7 +286,14 @@ typedef void (*VoidFn)(void);
     ({                                                                                                                                     \
         s16 bit;                                                                                                                           \
                                                                                                                                            \
-        bit = GetFirstSetBitIndexExt(value, max, bit);                                                                                     \
+        bit = GetFirstSetBitIndexExt(value, 0, max, bit);                                                                                  \
+    })
+
+#define GetFirstSetBitIndexFromN(value, startN, count)                                                                                     \
+    ({                                                                                                                                     \
+        s16 bit;                                                                                                                           \
+                                                                                                                                           \
+        bit = GetFirstSetBitIndexExt(value, startN, count, bit);                                                                           \
     })
 
 // Like GetFirstSetBitIndex, but expects input value to only have 1 bit set.

@@ -81,7 +81,7 @@ void CreateEntity_PlatformSpiked(MapEntity *me, u16 regionX, u16 regionY, u8 id)
     platform->qWorldX = Q(platform->qWorldX);
     platform->qWorldY = Q(platform->qWorldY);
 
-    GetFirstSetBitIndexExt(me->d.uData[4], 6, i);
+    GetFirstSetBitIndexExt(me->d.uData[4], 0, 6, i);
 
     platform->unk18 = i + 1;
 

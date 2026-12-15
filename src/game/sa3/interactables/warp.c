@@ -145,10 +145,10 @@ void Task_802E6F8(void)
     switch (id) {
         case 0: {
             if (!GAME_MODE_IS_SINGLE_PLAYER(CURRENT_GAME_MODE)) {
-                sub_80275B8(gStageData.zone * 10 + 2, 0, 0);
+                sub_80275B8(LEVEL_INDEX(gStageData.zone, ACT_OVERWORLD), 0, 0);
             }
 
-            WarpToMap(gStageData.zone * 10 + 2, 0);
+            WarpToMap(LEVEL_INDEX(gStageData.zone, ACT_OVERWORLD), 0);
         } break;
 
         case 1: {
@@ -179,7 +179,7 @@ void CreateEntity_Warp(MapEntity *me, u16 regionX, u16 regionY, u8 id)
 {
     u8 i;
 
-    GetFirstSetBitIndexExt(me->d.uData[4], 4, i);
+    GetFirstSetBitIndexExt(me->d.uData[4], 0, 4, i);
 
     if ((i != 1) || (CURRENT_GAME_MODE == GAME_MODE_SINGLE_PLAYER)) {
         struct Task *t = TaskCreate(Task_WarpMain, sizeof(Warp), 0x2000, 0, NULL);
@@ -200,11 +200,11 @@ void sub_802E87C(void)
 {
     switch (CURRENT_GAME_MODE) {
         case GAME_MODE_SINGLE_PLAYER: {
-            WarpToMap(11, 0);
+            WarpToMap(LEVEL_INDEX(ZONE_2, ACT_CHAO_PLAYGROUND), 0);
         } break;
 
         case GAME_MODE_MP_STORY_COOP: {
-            WarpToMap(11, 0);
+            WarpToMap(LEVEL_INDEX(ZONE_2, ACT_CHAO_PLAYGROUND), 0);
         } break;
     }
 }

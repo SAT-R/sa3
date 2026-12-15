@@ -5774,21 +5774,17 @@ void Player_800B628(Player *p)
     temp_r5 = p->qUnk70;
     temp_r6 = p->qUnk74;
     sub_8016F28(p);
-    temp_r0 = p->qWorldX;
-    if (temp_r0 > temp_r5) {
-        p->qWorldX = temp_r0 + 0xFFFFFE00;
+    if (p->qWorldX > temp_r5) {
+        p->qWorldX -= Q(2);
     }
-    temp_r0_2 = p->qWorldX;
-    if (temp_r0_2 < temp_r5) {
-        p->qWorldX = temp_r0_2 + Q(2);
+    if (p->qWorldX < temp_r5) {
+        p->qWorldX += Q(2);
     }
-    temp_r0_3 = p->qWorldY;
-    if (temp_r0_3 > temp_r6) {
-        p->qWorldY = temp_r0_3 - Q(2);
+    if (p->qWorldY > temp_r6) {
+        p->qWorldY -= Q(2);
     }
-    temp_r0_4 = p->qWorldY;
-    if (temp_r0_4 < temp_r6) {
-        p->qWorldY = temp_r0_4 + Q(2);
+    if (p->qWorldY < temp_r6) {
+        p->qWorldY += Q(2);
     }
 
     if (--p->idleAndCamCounter == 0) {

@@ -70,15 +70,16 @@ void CreateEntity_MazeEnter(MapEntity *me, u16 regionX, u16 regionY, u8 id)
     sub_804D08C(s, i);
 }
 
-// (99.64%) https://decomp.me/scratch/ADZew
-// NOTE: Reg-alloc mismatch r9/sl
-NONMATCH("asm/non_matching/game/interactables/maze__CreateEntity_MazeCorner.inc",
-         void CreateEntity_MazeCorner(MapEntity *me, u16 regionX, u16 regionY, u8 id))
+void CreateEntity_MazeCorner(MapEntity *me, u16 regionX, u16 regionY, u8 id)
 {
     struct Task *t = TaskCreate(Task_MazeCorner, sizeof(Maze), 0x2100, 0, TaskDestructor_MazeCorner);
     Maze *maze = TASK_DATA(t);
     Sprite *s;
+    const s32 checkedBitsCount = 4;
     s16 i;
+    const s32 elementTypeStartBit = 0;
+    const s32 directionStartBit = 4;
+    const s32 bitCount = 4;
 
     maze->base.regionX = regionX;
     maze->base.regionY = regionY;
@@ -86,14 +87,11 @@ NONMATCH("asm/non_matching/game/interactables/maze__CreateEntity_MazeCorner.inc"
     maze->base.meX = me->x;
     maze->base.id = id;
 
-    i = GetFirstSetBitIndex(me->d.uData[4], 4);
+    i = GetFirstSetBitIndexFromN(me->d.uData[4], elementTypeStartBit, bitCount);
 
     maze->unk3C = i;
 
-    for (i = 0; i < 4; i++) {
-        if (GetBit(me->d.uData[4], (i + 4)))
-            break;
-    }
+    i = GetFirstSetBitIndexFromN(me->d.uData[4], directionStartBit, bitCount);
 
     maze->unk3D = i;
     maze->unk3E = 0;
@@ -107,7 +105,6 @@ NONMATCH("asm/non_matching/game/interactables/maze__CreateEntity_MazeCorner.inc"
 
     sub_804D360(s, maze->unk3C, maze->unk3D);
 }
-END_NONMATCH
 
 void CreateEntity_MazeExit(MapEntity *me, u16 regionX, u16 regionY, u8 id)
 {
