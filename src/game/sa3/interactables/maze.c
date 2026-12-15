@@ -43,6 +43,8 @@ void CreateEntity_MazeEnter(MapEntity *me, u16 regionX, u16 regionY, u8 id)
 {
     struct Task *t = TaskCreate(Task_MazeEnter, sizeof(Maze), 0x2100, 0, TaskDestructor_Maze);
     Maze *maze = TASK_DATA(t);
+    const s32 directionFirstBitIndex = 0;
+    const s32 bitCount = 4;
     Sprite *s;
     s16 i;
 
@@ -52,7 +54,7 @@ void CreateEntity_MazeEnter(MapEntity *me, u16 regionX, u16 regionY, u8 id)
     maze->base.meX = me->x;
     maze->base.id = id;
 
-    i = GetFirstSetBitIndex(me->d.uData[4], 4);
+    i = GetFirstSetBitIndexFromN(me->d.uData[4], directionFirstBitIndex, bitCount);
 
     maze->unk3C = i;
     maze->unk3D = 0;
@@ -76,24 +78,17 @@ void CreateEntity_MazeCorner(MapEntity *me, u16 regionX, u16 regionY, u8 id)
     Maze *maze = TASK_DATA(t);
     Sprite *s;
     const s32 checkedBitsCount = 4;
-    s16 i;
-    const s32 elementTypeStartBit = 0;
-    const s32 directionStartBit = 4;
-    const s32 bitCount = 4;
+    const s32 elementTypeFirstBitIndex = 0;
+    const s32 directionFirstBitIndex = 4;
+    const s32 bitCount = 4; // uData[4] is u8, an 8 bit value, so the checks below look at 4 bits each.
 
     maze->base.regionX = regionX;
     maze->base.regionY = regionY;
     maze->base.me = me;
     maze->base.meX = me->x;
     maze->base.id = id;
-
-    i = GetFirstSetBitIndexFromN(me->d.uData[4], elementTypeStartBit, bitCount);
-
-    maze->unk3C = i;
-
-    i = GetFirstSetBitIndexFromN(me->d.uData[4], directionStartBit, bitCount);
-
-    maze->unk3D = i;
+    maze->unk3C = GetFirstSetBitIndexFromN(me->d.uData[4], elementTypeFirstBitIndex, bitCount);
+    maze->unk3D = GetFirstSetBitIndexFromN(me->d.uData[4], directionFirstBitIndex, bitCount);
     maze->unk3E = 0;
     maze->worldX = TO_WORLD_POS(me->x, regionX);
     maze->worldY = TO_WORLD_POS(me->y, regionY);
