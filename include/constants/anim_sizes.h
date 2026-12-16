@@ -456,6 +456,10 @@
 #define ANIM_WINDUP_BLOCK_7_VAR3_WIDTH               24
 #define ANIM_WINDUP_BLOCK_7_VAR3_HEIGHT              8
 
+// 973
+#define ANIM_WATER_SURFACE_WIDTH                     16
+#define ANIM_WATER_SURFACE_HEIGHT                    8
+
 // 974
 #define ANIM_PLATFORM_TS_WIDTH                       48
 #define ANIM_PLATFORM_TS_HEIGHT                      48

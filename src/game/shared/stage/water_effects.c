@@ -91,7 +91,6 @@ static inline void MaskPaletteWithUnderwaterColor_inline(u32 *dst, u32 *src, u32
 void CreateStageWaterTask(s32 arg0, u32 flags)
 {
     Water *water;
-    void *temp_r0;
     Sprite *s;
 
     gCamera.taskWater = TaskCreate(Task_StageWaterTask, sizeof(Water), 0xFFFE, 0, &TaskDestructor_8052C18);
@@ -134,16 +133,17 @@ void MaskPaletteWithUnderwaterColor(u32 *dst, u32 *src, u32 mask, s32 size)
 void sub_805274C(ColorRaw *arg0, ColorRaw *arg1, u32 arg2, s32 count)
 {
     while ((count--) != 0) {
-        ColorRaw color = ((*arg1) >> R_SHIFT) & COLOR_MASK;
-        u8 g = ((*arg1) >> G_SHIFT) & COLOR_MASK;
-        u8 b = ((*arg1) >> B_SHIFT) & COLOR_MASK;
+        // c = "color", shortened to look clearer
+        ColorRaw c = R_GET_2(*arg1);
+        u8 g = G_GET_2(*arg1);
+        u8 b = B_GET_2(*arg1);
 
-        color = (color >> 1) & COLOR_MASK;
+        c = (c >> 1) & COLOR_MASK;
         g = (g >> 1) & COLOR_MASK;
-        color |= g << G_SHIFT;
+        c |= g << G_SHIFT;
         b = (b >> 1) & COLOR_MASK;
-        color |= b << B_SHIFT;
-        *arg0 = color;
+        c |= b << B_SHIFT;
+        *arg0 = c;
 
         arg0++;
         arg1++;
@@ -154,40 +154,33 @@ void Task_StageWaterTask(void)
 {
     u16 sp00[6];
     u16 sp0C[16];
-    Vec2_16 surfaceSpritePositions[15];
-    struct Camera *sp68;
+    #define SURFACE_PIXEL_WIDTH (DISPLAY_WIDTH + (ANIM_WATER_SURFACE_WIDTH - 1))
+    Vec2_16 surfaceSpritePositions[(SURFACE_PIXEL_WIDTH / ANIM_WATER_SURFACE_WIDTH)];
+    #undef SURFACE_PIXEL_WIDTH
     Sprite *s;
-    Water *water;
     Vec2_16 *temp_r1_5;
-    Vec2_16 *var_r4;
-    s16 temp_r0_3;
     s16 zone;
-    s16 temp_r4_3;
     s16 var_r5;
     s32 temp_r1_3;
     s8 var_r0_2;
     u16 temp_r1_4;
     u16 temp_r4_2;
     u16 var_r0;
-    u32 temp_r0;
-    u32 temp_r0_4;
-    u32 var_r0_3;
     s16 i;
     s16 line;
     s16 sprIdx;
-    s16 var_sb;
-    u8 temp_r0_2;
+    Water *water = TASK_DATA(gCurTask);
+    struct Camera *cam = &gCamera;
     u16 *var_r2;
+    Vec2_16 *var_r4;
+    s16 var_sb = 0;
 
-    water = TASK_DATA(gCurTask);
-    sp68 = &gCamera;
-    var_sb = 0;
     if (IsWaterVisible(water)) {
         water->isActive = TRUE;
-        sp68->unk69 = 1;
+        cam->unk69 = 1;
     } else {
         water->isActive = FALSE;
-        sp68->unk69 = 0;
+        cam->unk69 = 0;
     }
     if (!water->isActive) {
         gFlags &= ~FLAGS_40;
@@ -218,7 +211,7 @@ void Task_StageWaterTask(void)
     DmaCopy16(3, &gObjPalette[249], sp00, ARRAY_COUNT(sp00) * COLOR_SIZE);
     DmaCopy16(3, &gObjPalette[128], sp0C, ARRAY_COUNT(sp0C) * COLOR_SIZE);
 
-    if (gStageData.zone == 4 && gStageData.act == 9) {
+    if (gStageData.zone == ZONE_5 && gStageData.act == ACT_BONUS_ENEMIES) {
         var_sb++;
     }
     if (CURRENT_GAME_MODE != GAME_MODE_MP_MULTI_PACK) {
@@ -246,10 +239,10 @@ void Task_StageWaterTask(void)
     gVBlankCallbacks[gNumVBlankCallbacks++] = sub_8052C54;
     gFlags |= FLAGS_EXECUTE_VBLANK_CALLBACKS;
 
-    if (water->currentWaterLevel <= sp68->y) {
+    if (water->currentWaterLevel <= cam->y) {
         water->SA2_LABEL(unk2) = 0;
-    } else if (water->currentWaterLevel < (sp68->y + DISPLAY_HEIGHT)) {
-        water->SA2_LABEL(unk2) = water->currentWaterLevel - sp68->y;
+    } else if (water->currentWaterLevel < (cam->y + DISPLAY_HEIGHT)) {
+        water->SA2_LABEL(unk2) = water->currentWaterLevel - cam->y;
     } else {
         water->SA2_LABEL(unk2) = -1;
     }
@@ -259,7 +252,7 @@ void Task_StageWaterTask(void)
         s32 theY;
         s16 baseX;
         s = &water->s;
-        theX = sp68->x;
+        theX = cam->x;
         theX += (gStageData.timer >> 2);
         theX &= 7;
         theX = -theX;
@@ -275,7 +268,7 @@ void Task_StageWaterTask(void)
             DisplaySprite(s);
 
             for (sprIdx = ARRAY_COUNT(surfaceSpritePositions); sprIdx > 0; sprIdx--, var_r4++) {
-                baseX += 16;
+                baseX += ANIM_WATER_SURFACE_WIDTH;
                 var_r4->x = baseX;
                 var_r4->y = theY;
             }
