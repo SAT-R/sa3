@@ -176,18 +176,21 @@ void CreateBigAirBubble(s16 worldX, s16 worldY, u8 variant)
     UpdateSpriteAnimation(s);
 }
 
-// (95.27%) https://decomp.me/scratch/h2YEn
-NONMATCH("asm/non_matching/game/interactables/air_bubbles__Task_BigAirBubble.inc", void Task_BigAirBubble(void))
+void Task_BigAirBubble(void)
 {
     BigAirBubble *bubble = TASK_DATA(gCurTask);
     Sprite *s = &bubble->s;
-    u8 r8 = 0; // TODO: rename to 'variant'
-    Player *p;
-    u8 *ptr;
-    s16 worldX, worldY;
+    u8 pattern = 0;
+    Player *p = NULL;
+    u16 sinValue;
 
-    worldX = I(bubble->qWorldX);
-    worldY = I(bubble->qWorldY);
+#ifndef NON_MATCHING
+    s16 worldX = I(bubble->qWorldX);
+    s16 worldY = I(bubble->qWorldY);
+#else
+    CamCoord worldX = I(bubble->qWorldX);
+    CamCoord worldY = I(bubble->qWorldY);
+#endif
 
     if (s->variant != 1) {
         if (!IsInWater(worldX, worldY - 8, NULL)) {
@@ -197,63 +200,58 @@ NONMATCH("asm/non_matching/game/interactables/air_bubbles__Task_BigAirBubble.inc
         p = bubble->ps[0];
 
         {
-            s8 sp0C[4] = { -p->spriteOffsetX, -p->spriteOffsetY, +p->spriteOffsetX, +p->spriteOffsetY };
+            s8 hitbox[4] = { -p->spriteOffsetX, -p->spriteOffsetY, +p->spriteOffsetX, +p->spriteOffsetY };
 
             if (!sub_802C080(p) && (p->moveState & MOVESTATE_IN_AIR)) {
-                if (sub_8020A58(s, 0, worldX, worldY, (Rect8 *)&sp0C, p, r8)) {
-                    r8 = 1;
-                    sub_8016D04(p);
+                if (sub_8020A58(s, 0, worldX, worldY, (Rect8 *)&hitbox, p, pattern)) {
+                    pattern = 1;
+                    Player_DoBreathe(p);
                 }
             }
         }
-        // _08043C82
 
-        if (r8 == 0) {
+        if (pattern == 0) {
             if (bubble->unk8 < 5) {
                 bubble->unk8++;
 
                 if (bubble->unk8 == 5) {
-                    s->variant = r8;
+                    s->variant = 0;
                     s->prevVariant = -1;
                 }
             }
-            // _08043CA2
 
             if (gStageData.unk4 != 4) {
-                // _08043CA2+0x8
                 s8 timeVal = (gStageData.timer * 3);
-                s32 qWorldY = bubble->qWorldY - Q(0.6875);
-                bubble->qWorldY = qWorldY - timeVal;
+                bubble->qWorldY -= Q(0.6875) + timeVal;
 
-                // goto _08043D14_sine
-                bubble->qWorldX += SIN_24_8((gStageData.timer * 27) % SIN_PERIOD);
+                sinValue = (gStageData.timer * 27) % SIN_PERIOD;
+                bubble->qWorldX += SIN_24_8(sinValue);
             }
         } else {
             TaskDestroy(gCurTask);
             return;
         }
-    } else {
-        // _08043CD4
 
+        worldX = I(bubble->qWorldX);
+        worldY = I(bubble->qWorldY);
+    } else {
         if (!IsInWater(worldX, worldY, NULL)) {
             TaskDestroy(gCurTask);
             return;
         }
-        // _08043CF0
 
         if (gStageData.unk4 != 4) {
-            // _08043CA2+0x8
             s8 timeVal = (gStageData.timer * 7);
-            s32 qWorldY = bubble->qWorldY - Q(0.6875);
-            bubble->qWorldY = qWorldY - timeVal;
+            bubble->qWorldY -= Q(0.6875) + timeVal;
 
-            // goto _08043D14_sine
-            bubble->qWorldX += SIN_24_8((gStageData.timer * 57) % SIN_PERIOD);
+            sinValue = (gStageData.timer * 57) % SIN_PERIOD;
+            bubble->qWorldX += SIN_24_8(sinValue);
         }
+
+        worldX = I(bubble->qWorldX);
+        worldY = I(bubble->qWorldY);
     }
-    // _08043D2A
-    worldX = I(bubble->qWorldX);
-    worldY = I(bubble->qWorldY);
+
     if (!sub_802C140(worldX, worldY, worldX - gCamera.x, worldY - gCamera.y)) {
         TaskDestroy(gCurTask);
         return;
@@ -261,7 +259,6 @@ NONMATCH("asm/non_matching/game/interactables/air_bubbles__Task_BigAirBubble.inc
 
     sub_8043D98();
 }
-END_NONMATCH
 
 void TaskDestructor_AirBubbles(struct Task *t)
 {
