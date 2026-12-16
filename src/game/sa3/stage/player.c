@@ -14681,7 +14681,7 @@ bool32 sub_80167A4(Player *p)
 
             switch (p->unkC & 0x180) {
                 case 0x80:
-                    SetPlayerCallback(p, Player_Amy_801E828);
+                    SetPlayerCallback(p, Player_Amy_UnusedDoubleJump);
                     return 1;
                 case 0x100:
                     SetPlayerCallback(p, Player_Amy_801E038);
@@ -21125,7 +21125,7 @@ void sub_801E7BC(Player *p)
     sub_801E9E0(p);
 }
 
-void Player_Amy_801E828(Player *p)
+void Player_Amy_UnusedDoubleJump(Player *p)
 {
     Player_800D880(p);
     sub_8012FA0(p);

@@ -422,7 +422,7 @@ extern void sub_801E6F4(Player *p);
 extern void sub_801E758(Player *p);
 extern void sub_801E7BC(Player *);
 extern void sub_801E2E4(Player *p);
-extern void Player_Amy_801E828(Player *p);
+extern void Player_Amy_UnusedDoubleJump(Player *p);
 extern void sub_801E358(Player *p);
 extern void sub_801E888(Player *p);
 extern void Player_Amy_InitFloatingFall(Player *p);
