@@ -288,7 +288,7 @@ void sub_802C618(ItemBox *itembox)
                  && (boxPlayer->charFlags.stateId != PAS__AMY__HEAD_SLIDE) && (boxPlayer->charFlags.stateId != PAS__KNUCKLES__ATK_NEUTRAL_B)
                  && (boxPlayer->charFlags.stateId != PAS__TAILS__ATK_PIKO_PIKO_AIR))) {
                 boxPlayer->qSpeedAirY = -Q(3);
-                boxPlayer->charFlags.prevStateId = PAS__RESET;
+                boxPlayer->charFlags.prevStateId = PAS__NONE;
             }
         } else {
             Player_BoostModeDisengage(boxPlayer);

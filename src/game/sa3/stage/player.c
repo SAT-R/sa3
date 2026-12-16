@@ -1383,7 +1383,7 @@ void sub_8005778(Player *p)
 
 void sub_8005800(Player *p)
 {
-    s8 newState = PAS__RESET;
+    s8 newState = PAS__NONE;
 
     if ((p->unk4E == 0) && (DPAD_SIDEWAYS & p->keyInput) != 0) {
         if (p->qSpeedGround > 0) {
@@ -1428,7 +1428,7 @@ void sub_8005800(Player *p)
             }
         }
 
-        if (newState != PAS__RESET) {
+        if (newState != PAS__NONE) {
             p->charFlags.stateId = newState;
         }
     }
@@ -1508,7 +1508,7 @@ void sub_80059A0(Player *p, u16 arg1)
 
 s8 sub_8005A24(Player *p, s32 unused)
 {
-    s8 result = PAS__RESET;
+    s8 result = PAS__NONE;
     s16 qSpeed = ABS(p->qSpeedGround);
     s16 var_r6 = qSpeed - p->unk94;
 
@@ -8783,7 +8783,7 @@ void sub_800F2B0(Player *p)
         if (p->charFlags.animPattern == 0) {
             p->charFlags.stateId = PAS__SUPER_SONIC__MOVE_3;
         } else {
-            p->charFlags.stateId = PAS__RESET;
+            p->charFlags.stateId = PAS__NONE;
         }
     } else {
         keyInput = p->keyInput & gStageData.buttonConfig.trick;
@@ -10280,7 +10280,7 @@ void sub_8010F38(Player *p)
     if (p->charFlags.animPattern == 0) {
         p->charFlags.stateId = PAS__SUPER_SONIC__MOVE_3;
     } else {
-        p->charFlags.stateId = PAS__RESET;
+        p->charFlags.stateId = PAS__NONE;
     }
 }
 
@@ -12358,7 +12358,7 @@ void sub_801320C(Player *p, PlayerSpriteInfo *spriteInfoBody)
                 sub_8014230(p, s);
                 break;
             default:
-                if ((p->charFlags.stateId < PAS_SHARED_COUNT) && (p->charFlags.stateId != PAS__RESET)) {
+                if ((p->charFlags.stateId < PAS_SHARED_COUNT) && (p->charFlags.stateId != PAS__NONE)) {
                     p->charFlags.anim = gUnknown_080CE7E2[p->charFlags.stateId][0] + gPlayerCharacterIdleAnims[p->charFlags.character];
                 }
                 break;
@@ -12876,7 +12876,7 @@ void sub_8013F4C(Player *p)
     p->unk90 = 8;
     p->unk94 = 0x40;
     p->charFlags.stateId = PAS__IDLE;
-    p->charFlags.prevStateId = PAS__RESET;
+    p->charFlags.prevStateId = PAS__NONE;
     p->charFlags.anim = -1;
     p->charFlags.animPattern = -1;
     p->timeSinceTagActionDelay = 0;
@@ -19467,7 +19467,7 @@ void sub_801C4A0(Player *p)
                 if ((p->charFlags.anim != ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, WALL_ATTACH))
                     || SPRITE_FLAG_GET(&p->spriteInfoBody->s, ANIM_OVER)) {
                     p->charFlags.stateId = PAS__KNUCKLES__WALL_CLIMB;
-                    p->charFlags.prevStateId = PAS__RESET;
+                    p->charFlags.prevStateId = PAS__NONE;
                 }
             }
         } else {

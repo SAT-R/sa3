@@ -64,7 +64,7 @@ typedef void (*PlayerCallback)(Player *p);
 #define GET_SP_PLAYER_V1(index) ((index != PLAYER_1) ? &gPlayers[p->charFlags.partnerIndex] : &gPlayers[gStageData.playerIndex])
 
 typedef enum {
-    /*  -1 */ PAS__RESET = -1, // TODO: Better name?
+    /*  -1 */ PAS__NONE = -1,
     /* 000 */ PAS__IDLE = 0,
     /* 001 */ PAS__LOOK_UP,
     /* 002 */ PAS__LOOK_DOWN,

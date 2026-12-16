@@ -2760,7 +2760,7 @@ u16 sub_80268B8(u16 arg0) {
         }
         temp_r4->qWorldX = temp_r7->pat1.unk4 << 8;
         temp_r4->qWorldY = temp_r7->pat1.unk6 << 8;
-        temp_r4->charFlags.stateId = PAS__RESET;
+        temp_r4->charFlags.stateId = PAS__NONE;
         temp_r4->charFlags.anim = (u16) ((u32) (temp_r7->pat0.unk8[2] << 0x15) >> 0x15);
         temp_r4->charFlags.animPattern = (u16) ((u8) temp_r7->pat4.unkD >> 3);
         temp_r4->unk26 = temp_r7->pat4.unk11;
