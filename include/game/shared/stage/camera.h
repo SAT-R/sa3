@@ -58,7 +58,7 @@ struct Camera {
     /* 0x48 */ struct Task *task48;
     /* 0x4C */ struct Task *task4C;
     /* 0x50 */ struct Task *task50;
-    /* 0x54 */ struct Task *task54;
+    /* 0x54 */ struct Task *taskWater;
 
     // 0x4 = spectator
     // mode

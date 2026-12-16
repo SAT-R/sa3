@@ -295,11 +295,11 @@ NONMATCH("asm/non_matching/game/interactables/rocket__Task_8045F48.inc", void Ta
                     p->qSpeedAirY = 0;
                     p->qSpeedAirX = 0;
                     if (p->unkC & 0x40) {
-                        SetPlayerCallback(p, Player_8006250);
+                        SetPlayerCallback(p, Player_Shared_SpinJumpInit);
                         var_sl = temp_r5 >> 8;
                         var_sb = temp_r6 >> 8;
                     } else {
-                        SetPlayerCallback(p, Player_8006310);
+                        SetPlayerCallback(p, Player_Shared_JumpInit);
                         var_sl = temp_r5 >> 8;
                         var_sb = temp_r6 >> 8;
                     }

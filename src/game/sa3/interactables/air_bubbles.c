@@ -203,7 +203,7 @@ void Task_BigAirBubble(void)
             s8 hitbox[4] = { -p->spriteOffsetX, -p->spriteOffsetY, +p->spriteOffsetX, +p->spriteOffsetY };
 
             if (!sub_802C080(p) && (p->moveState & MOVESTATE_IN_AIR)) {
-                if (sub_8020A58(s, 0, worldX, worldY, (Rect8 *)&hitbox, p, pattern)) {
+                if (sub_8020A58(s, 0, worldX, worldY, (Rect8 *)&hitbox, p, 0)) {
                     pattern = 1;
                     Player_DoBreathe(p);
                 }
@@ -227,13 +227,13 @@ void Task_BigAirBubble(void)
                 sinValue = (gStageData.timer * 27) % SIN_PERIOD;
                 bubble->qWorldX += SIN_24_8(sinValue);
             }
+
+            worldX = I(bubble->qWorldX);
+            worldY = I(bubble->qWorldY);
         } else {
             TaskDestroy(gCurTask);
             return;
         }
-
-        worldX = I(bubble->qWorldX);
-        worldY = I(bubble->qWorldY);
     } else {
         if (!IsInWater(worldX, worldY, NULL)) {
             TaskDestroy(gCurTask);

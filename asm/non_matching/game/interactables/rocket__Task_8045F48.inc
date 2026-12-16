@@ -216,7 +216,7 @@ _080460B8:
 	cmp r0, #0
 	beq _08046110
 	adds r0, r4, #0
-	ldr r1, _0804610C @ =Player_8006250
+	ldr r1, _0804610C @ =Player_Shared_SpinJumpInit
 	bl SetPlayerCallback
 	asrs r2, r5, #8
 	mov sl, r2
@@ -226,10 +226,10 @@ _080460B8:
 	.align 2, 0
 _08046104: .4byte gStageData
 _08046108: .4byte 0xEFFFFFD7
-_0804610C: .4byte Player_8006250
+_0804610C: .4byte Player_Shared_SpinJumpInit
 _08046110:
 	adds r0, r4, #0
-	ldr r1, _08046124 @ =Player_8006310
+	ldr r1, _08046124 @ =Player_Shared_JumpInit
 	bl SetPlayerCallback
 	asrs r0, r5, #8
 	mov sl, r0
@@ -237,7 +237,7 @@ _08046110:
 	mov sb, r1
 	b _08046160_continue
 	.align 2, 0
-_08046124: .4byte Player_8006310
+_08046124: .4byte Player_Shared_JumpInit
 _08046128:
 	mov r2, r8          @ r2 = r8 = rocket
 	ldr r0, [r2, #0x14]

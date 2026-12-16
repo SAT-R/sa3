@@ -35,11 +35,11 @@ extern void Player_8005DAC(Player *p);
 extern void Player_8005E80(Player *p); // Goal Ring related
 extern void Player_800613C(Player *p); // Goal Ring touch
 extern void Player_80061D8(Player *p);
-extern void Player_8006250(Player *p); // Rocket
-extern void Player_8006310(Player *p); // Rocket
+extern void Player_Shared_SpinJumpInit(Player *p); // Rocket
+extern void Player_Shared_JumpInit(Player *p); // Rocket
 extern void Player_8007930(Player *p);
 extern void Player_8006424(Player *p);
-extern void Player_80064D4(Player *p);
+extern void Player_Shared_JumpUpdate(Player *p);
 extern void Player_800657C(Player *p);
 extern void Player_8006654(Player *p);
 extern void Player_800673C(Player *p);
@@ -354,7 +354,7 @@ extern void sub_8016E00(Player *p);
 extern void sub_8016E50(Player *p);
 extern void sub_8016E70(Player *);
 extern void sub_8016EB0(Player *p);
-extern bool32 sub_8016FA8(Player *p);
+extern bool16 sub_8016FA8(Player *p);
 extern void sub_8017004(Player *p);
 void sub_80170A0(Player *p);
 extern void sub_80173F0(Player *p);

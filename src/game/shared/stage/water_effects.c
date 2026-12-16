@@ -94,8 +94,8 @@ void CreateStageWaterTask(s32 arg0, u32 flags)
     void *temp_r0;
     Sprite *s;
 
-    gCamera.task54 = TaskCreate(Task_StageWaterTask, sizeof(Water), 0xFFFE, 0, &TaskDestructor_8052C18);
-    water = TASK_DATA(gCamera.task54);
+    gCamera.taskWater = TaskCreate(Task_StageWaterTask, sizeof(Water), 0xFFFE, 0, &TaskDestructor_8052C18);
+    water = TASK_DATA(gCamera.taskWater);
     water->currentWaterLevel = -1;
     water->targetWaterLevel = -1;
     water->SA2_LABEL(unk2) = -1;
@@ -134,15 +134,15 @@ void MaskPaletteWithUnderwaterColor(u32 *dst, u32 *src, u32 mask, s32 size)
 void sub_805274C(ColorRaw *arg0, ColorRaw *arg1, u32 arg2, s32 count)
 {
     while ((count--) != 0) {
-        ColorRaw color = ((*arg1) >> 0x0) & 0x1F;
-        u8 g = ((*arg1) >> 0x5) & 0x1F;
-        u8 b = ((*arg1) >> 0xA) & 0x1F;
+        ColorRaw color = ((*arg1) >> R_SHIFT) & COLOR_MASK;
+        u8 g = ((*arg1) >> G_SHIFT) & COLOR_MASK;
+        u8 b = ((*arg1) >> B_SHIFT) & COLOR_MASK;
 
-        color = (color >> 1) & 0x1F;
-        g = (g >> 1) & 0x1F;
-        color |= g << 5;
-        b = (b >> 1) & 0x1F;
-        color |= b << 10;
+        color = (color >> 1) & COLOR_MASK;
+        g = (g >> 1) & COLOR_MASK;
+        color |= g << G_SHIFT;
+        b = (b >> 1) & COLOR_MASK;
+        color |= b << B_SHIFT;
         *arg0 = color;
 
         arg0++;
@@ -340,19 +340,24 @@ void TaskDestructor_8052C18(Task *t)
     REG_IME = 0;
     gIntrTable[INTR_INDEX_VCOUNT] = gIntrTableTemplate[INTR_INDEX_VCOUNT];
     REG_IME = 1;
-    gCamera.task54 = NULL;
+    gCamera.taskWater = NULL;
 }
 
 void sub_8052C54(void)
 {
-    Water *water = TASK_DATA(gCamera.task54);
-    water->SA2_LABEL(unk1) = water->SA2_LABEL(unk2);
-    water->flags &= ~1;
+#ifdef BUG_FIX
+    if (gCamera.taskWater != NULL)
+#endif
+    {
+        Water *water = TASK_DATA(gCamera.taskWater);
+        water->SA2_LABEL(unk1) = water->SA2_LABEL(unk2);
+        water->flags &= ~1;
 
-    if (water->SA2_LABEL(unk2) == 0) {
-        DmaCopy32(3, &water->wd.pal[16][0], BG_PLTT, BG_COPY_SIZE);
-        DmaCopy32(3, &water->wd.pal[0][0], OBJ_PLTT, OBJ_COPY_SIZE);
-        gFlags |= (FLAGS_UPDATE_BACKGROUND_PALETTES | FLAGS_UPDATE_SPRITE_PALETTES);
+        if (water->SA2_LABEL(unk2) == 0) {
+            DmaCopy32(3, &water->wd.pal[16][0], BG_PLTT, BG_COPY_SIZE);
+            DmaCopy32(3, &water->wd.pal[0][0], OBJ_PLTT, OBJ_COPY_SIZE);
+            gFlags |= (FLAGS_UPDATE_BACKGROUND_PALETTES | FLAGS_UPDATE_SPRITE_PALETTES);
+        }
     }
 }
 
@@ -360,14 +365,19 @@ void sub_8052C54(void)
 // TODO: Find out why it's not the whole thing!
 void VCountCB_WaterEffectCopyPalettes(void)
 {
-    Water *water = TASK_DATA(gCamera.task54);
-    ColorRaw *paletteOBJ = &water->wd.pal[0][0];
+#ifdef BUG_FIX
+    if (gCamera.taskWater != NULL)
+#endif
+    {
+        Water *water = TASK_DATA(gCamera.taskWater);
+        ColorRaw *paletteOBJ = &water->wd.pal[0][0];
 
-    DmaCopy32(3, &water->wd.pal[16][0], BG_PLTT, BG_COPY_SIZE);
-    DmaCopy32(3, paletteOBJ, OBJ_PLTT, OBJ_COPY_SIZE);
-    gFlags |= (FLAGS_UPDATE_BACKGROUND_PALETTES | FLAGS_UPDATE_SPRITE_PALETTES);
+        DmaCopy32(3, &water->wd.pal[16][0], BG_PLTT, BG_COPY_SIZE);
+        DmaCopy32(3, paletteOBJ, OBJ_PLTT, OBJ_COPY_SIZE);
+        gFlags |= (FLAGS_UPDATE_BACKGROUND_PALETTES | FLAGS_UPDATE_SPRITE_PALETTES);
 
-    REG_IF = INTR_FLAG_VCOUNT;
+        REG_IF = INTR_FLAG_VCOUNT;
+    }
 }
 
 void sub_8052D2C(Water *smol) { }
