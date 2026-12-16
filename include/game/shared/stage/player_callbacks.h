@@ -15,7 +15,7 @@ s32 sub_8012550(Player *);
 void Player_8012FE0(Player *);
 
 void Player_80149E4(Player *p);
-void sub_8016D04(Player *p); // Player_RestoreAir? (it's only called by Air Bubbles)
+void Player_DoBreathe(Player *p);
 void sub_8016F28(Player *p);
 void Player_BoostModeEngage(Player *p);
 void Player_BoostModeDisengage(Player *p);

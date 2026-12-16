@@ -14696,10 +14696,10 @@ bool32 sub_80167A4(Player *p)
     return 0;
 }
 
-void sub_8016D04(Player *p)
+void Player_DoBreathe(Player *p)
 {
     SetPlayerCallback(p, Player_Shared_BreatheInit);
-    Player_PlaySong(p, SE_158);
+    Player_PlaySong(p, SE_AIR_BUBBLE);
     p->unk56 = 14;
     p->unk57 = 120;
 }

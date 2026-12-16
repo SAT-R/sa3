@@ -174,7 +174,7 @@
 #define SE_SPEED_BOOSTER              0x9B
 #define SE_156                        0x9C
 #define SE_157                        0x9D
-#define SE_158                        0x9E
+#define SE_AIR_BUBBLE                 0x9E
 
 /* Dummy Entries from 0x9F to 0xA8 */
 
