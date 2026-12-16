@@ -5,7 +5,7 @@
 //#include "tilemap.h"
 #include "constants/zones.h"
 
-#if (GAME == GAME_SA1)
+#if (GAME == GAME_SA1) && !defined(NON_MATCHING)
 typedef s16 CamCoord;
 #else
 typedef s32 CamCoord;

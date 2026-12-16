@@ -70,13 +70,7 @@ static void CreateButtonPlatform(u16 sharedKind, MapEntity *me, u16 regionX, u16
     platform->sharedKind = sharedKind;
 
     // NOTE: If TIMER_ID_COUNT was changed to be > 8, the logic would have to change here.
-    for (i = 0; i < TIMER_ID_COUNT; i++) {
-        if (GetBit(me->d.uData[4], i)) {
-            break;
-        }
-    }
-
-    platform->timerId = i;
+    platform->timerId = GetFirstSetBitIndex(me->d.uData[4], TIMER_ID_COUNT);
 
     if (GetBit(gStageData.platformTimerEnableBits, platform->timerId)) {
         platform->isActive = TRUE;

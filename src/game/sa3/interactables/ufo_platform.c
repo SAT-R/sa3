@@ -86,8 +86,8 @@ void Task_UfoPlatform(void)
         }
 
         if ((p->moveState & MOVESTATE_COLLIDING_ENT) && (p->sprColliding == s)) {
-            if ((p->callback != Player_800B81C) && (p->qSpeedGround != 0)) {
-                SetPlayerCallback(p, Player_800DE64);
+            if ((p->callback != Player_AtopUfoPlatformUpdate) && (p->qSpeedGround != 0)) {
+                SetPlayerCallback(p, Player_AtopUfoPlatformInit);
             }
 
             p->qWorldX = ufo->qWorldX;
@@ -103,8 +103,10 @@ void Task_UfoPlatform(void)
 
                 if (sub_801226C(p) < 0) {
                     Player_HitWithoutRingsUpdate(p);
-                } else if (p->callback != Player_800B81C) {
-                    Player_800DE64(p);
+                } else {
+                    if (p->callback != Player_AtopUfoPlatformUpdate) {
+                        Player_AtopUfoPlatformInit(p);
+                    }
                 }
             } else if (res & 0x20000) {
                 p->qWorldY += Q(1) + Q_8_8(res);

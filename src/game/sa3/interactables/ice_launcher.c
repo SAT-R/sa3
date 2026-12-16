@@ -31,7 +31,7 @@ typedef struct {
     /* 0x08 */ s16 unk8;
     /* 0x0A */ s16 unkA;
     /* 0x0C */ u16 unkC;
-    /* 0x0E */ u8 unkE;
+    /* 0x0E */ u8 timeVisible;
     /* 0x0F */ u8 unkF;
     /* 0x10 */ Sprite s;
 } IceShiver; /* 0x38 */
@@ -213,7 +213,7 @@ void Task_IceShiver(void)
     IceShiver *shiver = TASK_DATA(gCurTask);
     Sprite *s = &shiver->s;
 
-    if (--shiver->unkE == 0) {
+    if (--shiver->timeVisible == 0) {
         TaskDestroy(gCurTask);
         return;
     }
@@ -225,27 +225,27 @@ void Task_IceShiver(void)
     s->x = I(shiver->qWorldX) - gCamera.x;
     s->y = I(shiver->qWorldY) - gCamera.y;
 
-    if (shiver->unkE & 0x1) {
+    if (shiver->timeVisible & 0x1) {
         DisplaySprite(s);
     }
 }
 
-void CreateIceShiver(s16 param0, s16 param1, s16 param2, u16 param3, u8 param4)
+#ifndef NON_MATCHING
+void CreateIceShiver(s16 worldX, s16 worldY, s16 speed, u16 angle, u8 timeVisible)
+#else
+void CreateIceShiver(CamCoord worldX, CamCoord worldY, s16 speed, u16 angle, u8 timeVisible)
+#endif
 {
-    struct Task *t;
-    IceShiver *ice;
-    Sprite *s;
     u8 array[6] = { 0x40, 0x05, 0x00, 0x00, 0x04, 0x00 };
+    struct Task *t = TaskCreate(Task_IceShiver, sizeof(IceShiver), 0x2100, 0, TaskDestructor_IceShiver);
+    IceShiver *shiver = TASK_DATA(t);
+    Sprite *s = &shiver->s;
 
-    t = TaskCreate(Task_IceShiver, sizeof(IceShiver), 0x2100, 0, TaskDestructor_IceShiver);
-    ice = TASK_DATA(t);
-    s = &ice->s;
+    shiver->timeVisible = timeVisible;
+    shiver->unkC = 32;
 
-    ice->unkE = param4;
-    ice->unkC = 32;
-
-    ice->unk8 = ((COS(param3 & ONE_CYCLE) * param2) >> 14);
-    ice->unkA = ((SIN(param3 & ONE_CYCLE) * param2) >> 14);
+    shiver->unk8 = ((COS(angle & ONE_CYCLE) * speed) >> 14);
+    shiver->unkA = ((SIN(angle & ONE_CYCLE) * speed) >> 14);
 
     s->tiles = ALLOC_TILES(ANIM_ICE_SHIVER);
     s->anim = ANIM_ICE_SHIVER;
@@ -259,8 +259,8 @@ void CreateIceShiver(s16 param0, s16 param1, s16 param2, u16 param3, u8 param4)
     s->hitboxes[0].index = HITBOX_STATE_INACTIVE;
     s->frameFlags = 0;
 
-    ice->qWorldX = Q(param0);
-    ice->qWorldY = Q(param1);
+    shiver->qWorldX = Q(worldX);
+    shiver->qWorldY = Q(worldY);
     UpdateSpriteAnimation(s);
 }
 
@@ -274,6 +274,6 @@ void TaskDestructor_IceLauncher(struct Task *t)
 
 void TaskDestructor_IceShiver(struct Task *t)
 {
-    IceShiver *ice = TASK_DATA(t);
-    VramFree(ice->s.tiles);
+    IceShiver *shiver = TASK_DATA(t);
+    VramFree(shiver->s.tiles);
 }

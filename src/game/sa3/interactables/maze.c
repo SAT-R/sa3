@@ -105,6 +105,7 @@ void CreateEntity_MazeExit(MapEntity *me, u16 regionX, u16 regionY, u8 id)
 {
     struct Task *t = TaskCreate(Task_Interactable138Main, sizeof(Maze), 0x2100, 0, TaskDestructor_Interactable138);
     Maze *maze = TASK_DATA(t);
+    const s32 bitCount = 4;
     Sprite *s;
     s16 i;
 
@@ -114,8 +115,7 @@ void CreateEntity_MazeExit(MapEntity *me, u16 regionX, u16 regionY, u8 id)
     maze->base.meX = me->x;
     maze->base.id = id;
 
-    i = GetFirstSetBitIndex(me->d.uData[4], 4);
-
+    i = GetFirstSetBitIndex(me->d.uData[4], bitCount);
     maze->unk3C = i;
     maze->unk3E = 0;
 

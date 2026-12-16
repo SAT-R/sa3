@@ -314,9 +314,9 @@ gSpritePosData_enemies:
 @ Respawn position data
     .global gUnknown_080D1590
 gUnknown_080D1590:
-    .short 0x015A, 0x0101
-    .short 0x020E, 0x0101
-    .short 0x002E, 0x0071
+    .short 346, 257
+    .short 526, 257
+    .short  46, 113
 
     .global gUnknown_080D159C
 gUnknown_080D159C:

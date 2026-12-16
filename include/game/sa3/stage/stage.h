@@ -54,6 +54,24 @@ typedef enum {
     CS_GB_PLAYER = 2,
 } EColorSetting;
 
+// TODO: These need to be stored in a different format and generated for each map.
+typedef enum {
+    // Some people call the SA3 version "Chao Garden", but officially it's known as "Chao Playground".
+    // It does not have minigames, after all, so it cannot be a Chao Garden.
+    //
+    // TODO: Probably this comment should go somewhere else? It's good to navigate the code via grep though, to have "Chao Garden" here,
+    // since people would probably look for that...
+    WARPID_CHAOPG_ENTRANCE = 0,
+    WARPID_CHAOPG_SELECT_MENU,
+    WARPID_CHAOPG_COUNT,
+
+    WARPID_SONIC_FACTORY_CHAR_SELECT = 0,
+    WARPID_SONIC_FACTORY_EXIT,
+    WARPID_SONIC_FACTORY_CHAO_PG,
+    WARPID_SONIC_FACTORY_COUNT,
+
+} EWarpIDs;
+
 /*                0x030008A0                */
 typedef struct {
     /* 0x00 */ u8 language; // @NOTE: unk0 and unk1 referenced as single u16 before; union?
