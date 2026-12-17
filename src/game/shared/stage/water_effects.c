@@ -154,9 +154,9 @@ void Task_StageWaterTask(void)
 {
     u16 sp00[6];
     u16 sp0C[16];
-    #define SURFACE_PIXEL_WIDTH (DISPLAY_WIDTH + (ANIM_WATER_SURFACE_WIDTH - 1))
+#define SURFACE_PIXEL_WIDTH (DISPLAY_WIDTH + (ANIM_WATER_SURFACE_WIDTH - 1))
     Vec2_16 surfaceSpritePositions[(SURFACE_PIXEL_WIDTH / ANIM_WATER_SURFACE_WIDTH)];
-    #undef SURFACE_PIXEL_WIDTH
+#undef SURFACE_PIXEL_WIDTH
     Sprite *s;
     Vec2_16 *temp_r1_5;
     s16 zone;
@@ -377,11 +377,9 @@ void sub_8052D2C(Water *smol) { }
 
 void CopyNColorsFromAnimPalette(u16 *destPalette, AnimId anim, u16 numColors)
 {
-    const ACmd **animData;
-    s32 *animDataPattern0;
+    const ACmd **animData = gAnimations[anim];
+    s32 *animDataPattern0 = (s32 *)*animData;
 
-    animData = gAnimations[anim];
-    animDataPattern0 = (s32 *)*animData;
     if (*animDataPattern0++ == ANIM_CMD__PALETTE) {
         s32 paletteId = *animDataPattern0;
         DmaCopy32(3, &gRefSpriteTables->palettes[paletteId * PALETTE_LEN_4BPP], destPalette, numColors * COLOR_SIZE);
