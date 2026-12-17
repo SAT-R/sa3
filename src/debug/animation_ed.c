@@ -71,7 +71,7 @@ void CreateAnimationEd(void)
 #endif
 
     {
-        AnimId anim = ANIM_ASCII;
+        AnimId anim = ANIM__ID(SA3, ASCII);
         u8 pattern = 0;
         SPRITE_INIT_WITHOUT_VRAM(s, anim, pattern, 0, 2, 0);
         s->tiles = OBJ_VRAM0;

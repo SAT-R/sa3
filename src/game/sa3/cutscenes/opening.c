@@ -318,7 +318,7 @@ void sub_80A22E0(Opening170 *strc170)
     {
         s->tiles = OBJ_VRAM0;
         s->frameFlags = 0x1020;
-        s->anim = (SONIC * 163 + CHAR_ANIM_PERSPECTIVE_RUN); // TODO: 163 : Number of anims per character
+        s->anim = ANIM_GROUP__ID(SA3, CHARACTERS, SONIC, BOSS_CLEAR);
         s->x = 130;
         s->y = 140;
         s->oamFlags = SPRITE_OAM_ORDER(17);
@@ -340,7 +340,7 @@ void sub_80A22E0(Opening170 *strc170)
         tf = &strc170->tf5C;
         s->tiles = OBJ_VRAM0 + (64 * TILE_SIZE_4BPP);
         s->frameFlags = 0x1021;
-        s->anim = (TAILS * 163 + CHAR_ANIM_PERSPECTIVE_RUN); // TODO: 163 : Number of anims per character
+        s->anim = ANIM_GROUP__ID(SA3, CHARACTERS, TAILS, BOSS_CLEAR);
         s->x = 100;
         s->y = 140;
         s->oamFlags = SPRITE_OAM_ORDER(16);

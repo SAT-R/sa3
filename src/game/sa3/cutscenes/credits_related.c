@@ -7085,7 +7085,7 @@ void Task_294_80AC51C(void)
         Sprite *s = &strc294->spr14;
         s->tiles = strc294->vram8;
         strc294->vram8 += 0x580;
-        s->anim = ANIM_CREDITS_CONGRATULATIONS;
+        s->anim = ANIM__ID(SA3, CREDITS_CONGRATULATIONS);
         s->variant = 0;
         s->prevVariant = -1;
         s->x = I(strc294->unkC);

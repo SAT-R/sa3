@@ -248,7 +248,7 @@ void CreateIceShiver(CamCoord worldX, CamCoord worldY, s16 speed, u16 angle, u8 
     shiver->unkA = ((SIN(angle & ONE_CYCLE) * speed) >> 14);
 
     s->tiles = ALLOC_TILES(ANIM_ICE_SHIVER);
-    s->anim = ANIM_ICE_SHIVER;
+    s->anim = ANIM__ID(SA3, ICE_SHIVER);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(8);
     s->animCursor = 0;

@@ -356,7 +356,7 @@ void Task_8039DC0(void)
             s = &cap->spr628[0];
             cap->spr628[0].tiles = fixedTiles;
             fixedTiles += MAX_TILES(ANIM_LIFE_ICONS) * TILE_SIZE_4BPP;
-            s->anim = ANIM_LIFE_ICONS;
+            s->anim = ANIM__ID(SA3, LIFE_ICONS);
             s->variant = arr[p1->charFlags.character];
             s->oamFlags = SPRITE_OAM_ORDER(0);
             s->animCursor = 0;
@@ -373,7 +373,7 @@ void Task_8039DC0(void)
             s = &cap->spr628[1];
             s->tiles = fixedTiles;
             fixedTiles += MAX_TILES(ANIM_LIFE_ICONS) * TILE_SIZE_4BPP;
-            s->anim = ANIM_LIFE_ICONS;
+            s->anim = ANIM__ID(SA3, LIFE_ICONS);
             s->variant = arr[p2->charFlags.character];
             s->oamFlags = SPRITE_OAM_ORDER(1);
             s->animCursor = 0;

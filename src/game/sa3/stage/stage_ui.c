@@ -53,10 +53,12 @@ void TaskDestructor_80227A4(Task *);
 void Task_34C_8022868();
 
 static const TileInfo sAsciiDigits[UI_ASCII_CHARS_COUNT] = {
-    { 2, ANIM_ASCII, ANIM_ASCII_CHAR('0') }, { 2, ANIM_ASCII, ANIM_ASCII_CHAR('1') },  { 2, ANIM_ASCII, ANIM_ASCII_CHAR('2') },
-    { 2, ANIM_ASCII, ANIM_ASCII_CHAR('3') }, { 2, ANIM_ASCII, ANIM_ASCII_CHAR('4') },  { 2, ANIM_ASCII, ANIM_ASCII_CHAR('5') },
-    { 2, ANIM_ASCII, ANIM_ASCII_CHAR('6') }, { 2, ANIM_ASCII, ANIM_ASCII_CHAR('7') },  { 2, ANIM_ASCII, ANIM_ASCII_CHAR('8') },
-    { 2, ANIM_ASCII, ANIM_ASCII_CHAR('9') }, { 1, ANIM_ASCII, ANIM_ASCII_CHAR('\'') }, { 1, ANIM_ASCII, ANIM_ASCII_CHAR('\"') },
+    { 2, ANIM__ID(SA3, ASCII), ANIM_ASCII_CHAR('0') },  { 2, ANIM__ID(SA3, ASCII), ANIM_ASCII_CHAR('1') },
+    { 2, ANIM__ID(SA3, ASCII), ANIM_ASCII_CHAR('2') },  { 2, ANIM__ID(SA3, ASCII), ANIM_ASCII_CHAR('3') },
+    { 2, ANIM__ID(SA3, ASCII), ANIM_ASCII_CHAR('4') },  { 2, ANIM__ID(SA3, ASCII), ANIM_ASCII_CHAR('5') },
+    { 2, ANIM__ID(SA3, ASCII), ANIM_ASCII_CHAR('6') },  { 2, ANIM__ID(SA3, ASCII), ANIM_ASCII_CHAR('7') },
+    { 2, ANIM__ID(SA3, ASCII), ANIM_ASCII_CHAR('8') },  { 2, ANIM__ID(SA3, ASCII), ANIM_ASCII_CHAR('9') },
+    { 1, ANIM__ID(SA3, ASCII), ANIM_ASCII_CHAR('\'') }, { 1, ANIM__ID(SA3, ASCII), ANIM_ASCII_CHAR('\"') },
 };
 static const TileInfo sEmeraldOverviewZoneNums[] = {
     { 2, ANIM_857, 0 }, { 4, ANIM_857, 1 }, { 4, ANIM_857, 2 }, { 4, ANIM_857, 3 },
@@ -210,7 +212,7 @@ Task *sub_80215A0(void)
     partner = GET_SP_PLAYER_V0(PLAYER_2);
     s = &strc->base.sprites1E4[0];
     s->tiles = tiles;
-    s->anim = ANIM_LIFE_ICONS;
+    s->anim = ANIM__ID(SA3, LIFE_ICONS);
     s->variant = patternsLifeIcon[p->charFlags.character];
     s->oamFlags = SPRITE_OAM_ORDER(5);
     s->animCursor = 0;
@@ -229,7 +231,7 @@ Task *sub_80215A0(void)
 
     s = &strc->base.sprites1E4[1];
     s->tiles = tiles;
-    s->anim = ANIM_LIFE_ICONS;
+    s->anim = ANIM__ID(SA3, LIFE_ICONS);
     s->variant = patternsLifeIcon[partner->charFlags.character];
     s->oamFlags = SPRITE_OAM_ORDER(6);
     s->animCursor = 0;
@@ -249,7 +251,7 @@ Task *sub_80215A0(void)
     if (CURRENT_GAME_MODE != GAME_MODE_MP_STORY_COOP) {
         s = &strc->base.sprites1E4[2];
         s->tiles = tiles;
-        s->anim = ANIM_UI_SPECIAL_KEY;
+        s->anim = ANIM__ID(SA3, UI_SPECIAL_KEY);
         s->variant = 0;
         s->oamFlags = SPRITE_OAM_ORDER(6);
         s->animCursor = 0;
@@ -265,7 +267,7 @@ Task *sub_80215A0(void)
 
     s = &strc->base.sprites1E4[3];
     s->tiles = tiles;
-    s->anim = ANIM_UI_CHARACTER_TYPE;
+    s->anim = ANIM__ID(SA3, UI_CHARACTER_TYPE);
     s->variant = patternsCharType[p->charFlags.character][partner->charFlags.character];
     s->oamFlags = SPRITE_OAM_ORDER(6);
     s->animCursor = 0;
@@ -281,7 +283,7 @@ Task *sub_80215A0(void)
 
     s = &strc->base.sprites284[0];
     s->tiles = tiles;
-    s->anim = 0x58D;
+    s->anim = ANIM__ID(SA3, UI_TIME);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(6);
     s->animCursor = 0;
@@ -296,7 +298,7 @@ Task *sub_80215A0(void)
     s = &strc->base.sprites284[1];
     if ((gStageData.act < 3) && (gStageData.zone < 7)) {
         s->tiles = ALLOC_TILES(ANIM_ZONEX_NAME);
-        s->anim = ANIM_ZONEX_NAME;
+        s->anim = ANIM__ID(SA3, ZONEX_NAME);
         s->variant = gStageData.zone;
         s->oamFlags = SPRITE_OAM_ORDER(6);
         s->animCursor = 0;
@@ -706,7 +708,7 @@ Task *sub_8021EE8(void)
         p = &gPlayers[i];
         s = &strc->base.sprites1E4[i];
         s->tiles = tiles;
-        s->anim = ANIM_LIFE_ICONS;
+        s->anim = ANIM__ID(SA3, LIFE_ICONS);
         s->variant = patternsLifeIcon[p->charFlags.character];
         s->oamFlags = SPRITE_OAM_ORDER(5);
         s->animCursor = 0;
@@ -723,7 +725,7 @@ Task *sub_8021EE8(void)
 
     s = &strc->base.sprites284[0];
     s->tiles = tiles;
-    s->anim = ANIM_INDICATOR_SONIC;
+    s->anim = ANIM__ID(SA3, INDICATOR_SONIC);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(5);
     s->animCursor = 0;
@@ -740,7 +742,7 @@ Task *sub_8021EE8(void)
 
     s = &strc->base.sprites284[1];
     s->tiles = tiles;
-    s->anim = ANIM_INDICATOR_SONIC;
+    s->anim = ANIM__ID(SA3, INDICATOR_SONIC);
     s->variant = 1;
     s->oamFlags = SPRITE_OAM_ORDER(6);
     s->animCursor = 0;

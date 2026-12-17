@@ -141,27 +141,29 @@ const s16 sRingRequirements[NUM_COURSE_ZONES][LAP_COUNT] = {
 };
 
 const TileInfo3 sTileInfo_SpStageDigits[11] = {
-    { ANIM_ASCII, ANIM_ASCII_CHAR('0'), 2 }, { ANIM_ASCII, ANIM_ASCII_CHAR('1'), 2 }, { ANIM_ASCII, ANIM_ASCII_CHAR('2'), 2 },
-    { ANIM_ASCII, ANIM_ASCII_CHAR('3'), 2 }, { ANIM_ASCII, ANIM_ASCII_CHAR('4'), 2 }, { ANIM_ASCII, ANIM_ASCII_CHAR('5'), 2 },
-    { ANIM_ASCII, ANIM_ASCII_CHAR('6'), 2 }, { ANIM_ASCII, ANIM_ASCII_CHAR('7'), 2 }, { ANIM_ASCII, ANIM_ASCII_CHAR('8'), 2 },
-    { ANIM_ASCII, ANIM_ASCII_CHAR('9'), 2 }, { ANIM_ASCII, ANIM_ASCII_CHAR(':'), 2 },
+    { ANIM__ID(SA3, ASCII), ANIM_ASCII_CHAR('0'), 2 }, { ANIM__ID(SA3, ASCII), ANIM_ASCII_CHAR('1'), 2 },
+    { ANIM__ID(SA3, ASCII), ANIM_ASCII_CHAR('2'), 2 }, { ANIM__ID(SA3, ASCII), ANIM_ASCII_CHAR('3'), 2 },
+    { ANIM__ID(SA3, ASCII), ANIM_ASCII_CHAR('4'), 2 }, { ANIM__ID(SA3, ASCII), ANIM_ASCII_CHAR('5'), 2 },
+    { ANIM__ID(SA3, ASCII), ANIM_ASCII_CHAR('6'), 2 }, { ANIM__ID(SA3, ASCII), ANIM_ASCII_CHAR('7'), 2 },
+    { ANIM__ID(SA3, ASCII), ANIM_ASCII_CHAR('8'), 2 }, { ANIM__ID(SA3, ASCII), ANIM_ASCII_CHAR('9'), 2 },
+    { ANIM__ID(SA3, ASCII), ANIM_ASCII_CHAR(':'), 2 },
 };
 
 const TileInfo_16_2 gUnknown_080DBEF8[14] = {
-    [0] = { ANIM_SP_STAGE_NOTIF_DIGITS, 9, 4 }, // 0
-    [1] = { ANIM_SP_STAGE_NOTIF_DIGITS, 0, 4 }, // 1
-    [2] = { ANIM_SP_STAGE_NOTIF_DIGITS, 1, 4 }, // 2
-    [3] = { ANIM_SP_STAGE_NOTIF_DIGITS, 2, 4 }, // 3
-    [4] = { ANIM_SP_STAGE_NOTIF_DIGITS, 3, 4 }, // 4
-    [5] = { ANIM_SP_STAGE_NOTIF_DIGITS, 4, 4 }, // 5
-    [6] = { ANIM_SP_STAGE_NOTIF_DIGITS, 5, 4 }, // 6
-    [7] = { ANIM_SP_STAGE_NOTIF_DIGITS, 6, 4 }, // 7
-    [8] = { ANIM_SP_STAGE_NOTIF_DIGITS, 7, 4 }, // 8
-    [9] = { ANIM_SP_STAGE_NOTIF_DIGITS, 8, 4 }, // 9
-    [10] = { ANIM_SP_STAGE_NOTIF, 0, 10 }, // "GET"
-    [11] = { ANIM_SP_STAGE_NOTIF, 1, 14 }, // "RINGS"
-    [12] = { ANIM_SP_STAGE_NOTIF, 2, 14 }, // "GOOD!"
-    [13] = { ANIM_SP_STAGE_NOTIF, 3, 10 }, // "BAD!"
+    [0] = { ANIM__ID(SA3, SP_STAGE_NOTIF_DIGITS), 9, 4 }, // 0
+    [1] = { ANIM__ID(SA3, SP_STAGE_NOTIF_DIGITS), 0, 4 }, // 1
+    [2] = { ANIM__ID(SA3, SP_STAGE_NOTIF_DIGITS), 1, 4 }, // 2
+    [3] = { ANIM__ID(SA3, SP_STAGE_NOTIF_DIGITS), 2, 4 }, // 3
+    [4] = { ANIM__ID(SA3, SP_STAGE_NOTIF_DIGITS), 3, 4 }, // 4
+    [5] = { ANIM__ID(SA3, SP_STAGE_NOTIF_DIGITS), 4, 4 }, // 5
+    [6] = { ANIM__ID(SA3, SP_STAGE_NOTIF_DIGITS), 5, 4 }, // 6
+    [7] = { ANIM__ID(SA3, SP_STAGE_NOTIF_DIGITS), 6, 4 }, // 7
+    [8] = { ANIM__ID(SA3, SP_STAGE_NOTIF_DIGITS), 7, 4 }, // 8
+    [9] = { ANIM__ID(SA3, SP_STAGE_NOTIF_DIGITS), 8, 4 }, // 9
+    [10] = { ANIM__ID(SA3, SP_STAGE_NOTIF), 0, 10 }, // "GET"
+    [11] = { ANIM__ID(SA3, SP_STAGE_NOTIF), 1, 14 }, // "RINGS"
+    [12] = { ANIM__ID(SA3, SP_STAGE_NOTIF), 2, 14 }, // "GOOD!"
+    [13] = { ANIM__ID(SA3, SP_STAGE_NOTIF), 3, 10 }, // "BAD!"
 };
 
 const s16 gUnknown_080DBF68[22] = {
@@ -176,8 +178,8 @@ const s16 gUnknown_080DBF94[2][5] = {
 };
 
 const u16 gUnknown_080DBFA8[6][3] = {
-    { 40, ANIM_PAUSE_MENU, 2 }, { 40, ANIM_PAUSE_MENU, 3 }, { 40, ANIM_PAUSE_MENU, 4 },
-    { 40, ANIM_PAUSE_MENU, 5 }, { 40, ANIM_PAUSE_MENU, 6 }, { 40, ANIM_PAUSE_MENU, 7 },
+    { 40, ANIM__ID(SA3, PAUSE_MENU), 2 }, { 40, ANIM__ID(SA3, PAUSE_MENU), 3 }, { 40, ANIM__ID(SA3, PAUSE_MENU), 4 },
+    { 40, ANIM__ID(SA3, PAUSE_MENU), 5 }, { 40, ANIM__ID(SA3, PAUSE_MENU), 6 }, { 40, ANIM__ID(SA3, PAUSE_MENU), 7 },
 };
 
 const s16 gUnknown_080DBFCC[] = { 60, 80, 80, 80, 100, 0 };
@@ -547,7 +549,7 @@ void Task_InitSpecialStageTxtAndMusic(void)
     SpStgContext *strc = TASK_DATA(gCurTask);
     const u8 pattern = 0; // TODO: Remove magic num!
     const u32 size = 40; // TODO: Remove magic num!
-    const AnimId anim = ANIM_SP_STAGE_TXT_SPECIAL_STAGE;
+    const AnimId anim = ANIM__ID(SA3, SP_STAGE_TXT_SPECIAL_STAGE);
 
     sub_80B1D30();
     sub_80B6BB8(&strc->sprite14, pattern, size, anim, 0, DISPLAY_CENTER_X, DISPLAY_CENTER_Y, 0, 0U, 0);
@@ -754,7 +756,7 @@ void UpdateRingCounterSprites(void)
             temp_r5->unk8D6 = 1;
             temp_r5->unk8D7 = 120;
             s = &strc->sprite7C;
-            s->anim = ANIM_SP_STAGE_RING_COUNTER_BACKDROP;
+            s->anim = ANIM__ID(SA3, SP_STAGE_RING_COUNTER_BACKDROP);
             s->variant = 1;
             UpdateSpriteAnimation(s);
         }
@@ -762,7 +764,7 @@ void UpdateRingCounterSprites(void)
         if (temp_r5->unk8C0 < temp_r5->ringsRequired) {
             temp_r5->unk8D4 = 0;
             s = &strc->sprite7C;
-            s->anim = ANIM_SP_STAGE_RING_COUNTER_BACKDROP;
+            s->anim = ANIM__ID(SA3, SP_STAGE_RING_COUNTER_BACKDROP);
             s->variant = 0;
             UpdateSpriteAnimation(s);
         } else {
@@ -960,7 +962,7 @@ void CreateNotificationText_Start(SpStage2A4 *strc2A4)
 {
     const u8 pattern = 0; // TODO: Remove magic num!
     const u32 size = 20; // TODO: Remove magic num!
-    const AnimId anim = ANIM_SP_STAGE_START;
+    const AnimId anim = ANIM__ID(SA3, SP_STAGE_START);
     Sprite *s = &strc2A4->sprite144;
     strc2A4->unk288 = 1;
     strc2A4->unk284 = gUnknown_03001EA0;
@@ -1296,7 +1298,7 @@ Task *sub_80B33D0(SpStgContext *ctx)
     const SpStagePlayerAnimData *sp18[NUM_CHARACTERS]
         = { &sOnTornadoAnimList_Sonic[0], &sOnTornadoAnimList_Cream[0], &sOnTornadoAnimList_Tails[0], &sOnTornadoAnimList_Knuckles[0],
             &sOnTornadoAnimList_Amy[0] };
-    SpStagePlayerAnimData sp2C = { ANIM_SP_STAGE_MULTIPLIER, 0, 2, 0x10, 0 };
+    SpStagePlayerAnimData sp2C = { ANIM__ID(SA3, SP_STAGE_MULTIPLIER), 0, 2, 0x10, 0 };
 
     temp_r6 = ctx->zone;
     t = TaskCreate(Task_80B3648, sizeof(Arg2Task8), 0x9000U, 0U, NULL);
@@ -2607,16 +2609,16 @@ void Task_80B5038(void)
     temp_r1->unk8DC = 0;
 
     // TODO: Add tile-sizes instead of magic nums!
-    sub_80B6BB8(&temp_r1->sprite4, 0, 16, ANIM_SP_STAGE_RING, 0x3000, 0x14, 0x14, 0xE, 0U, 0);
-    sub_80B6BB8(&temp_r1->sprite2C, 0, 4U, ANIM_SP_STAGE_RING, 0x3000, 0x14, 0x14, 0xE, 5U, 0);
-    sub_80B6BB8(&temp_r1->sprite54, 0, 4U, ANIM_SP_STAGE_IRON_BALL, 0x3000, 0x14, 0x14, 0xE, 0U, 0);
-    sub_80B6BB8(&temp_r1->sprite7C, 0, 4U, ANIM_SP_STAGE_RING_BOOSTER, 0x3000, 0x14, 0x14, 0xE, 0U, 0);
-    sub_80B6BB8(&temp_r1->spriteA4, 0, 16, ANIM_SP_STAGE_MISSILE_BADNIK, 0x3000, 0x14, 0x14, 0xE, 0U, 0);
-    sub_80B6BB8(&temp_r1->spriteCC, 0, 4U, ANIM_SP_STAGE_MISSILE_BADNIK_PROJ, 0x3000, 0x14, 0x14, 0xE, 0U, 0);
-    sub_80B6BB8(&temp_r1->spriteF4, 0, 16, ANIM_SP_STAGE_EXPLOSION, 0x1000, 0x14, 0x14, 0xE, 0U, 0);
-    sub_80B6BB8(&temp_r1->sprite11C, 0, 4U, ANIM_SP_STAGE_EMERALD, 0x1000, 0x14, 0x14, 0xE, 0U, 0);
-    sub_80B6BB8(&temp_r1->sprites144[0], 0, 4U, ANIM_SP_STAGE_RING_COLLECT_EFFECT, 0x1000, 0x14, 0x14, 0xE, 0U, 0);
-    sub_80B6BB8(&temp_r1->sprites144[1], 0, 4U, ANIM_SP_STAGE_RING_COLLECT_EFFECT, 0x1000, 0x14, 0x14, 0xE, 1U, 0);
+    sub_80B6BB8(&temp_r1->sprite4, 0, 16, ANIM__ID(SA3, SP_STAGE_RING), 0x3000, 0x14, 0x14, 0xE, 0U, 0);
+    sub_80B6BB8(&temp_r1->sprite2C, 0, 4U, ANIM__ID(SA3, SP_STAGE_RING), 0x3000, 0x14, 0x14, 0xE, 5U, 0);
+    sub_80B6BB8(&temp_r1->sprite54, 0, 4U, ANIM__ID(SA3, SP_STAGE_IRON_BALL), 0x3000, 0x14, 0x14, 0xE, 0U, 0);
+    sub_80B6BB8(&temp_r1->sprite7C, 0, 4U, ANIM__ID(SA3, SP_STAGE_RING_BOOSTER), 0x3000, 0x14, 0x14, 0xE, 0U, 0);
+    sub_80B6BB8(&temp_r1->spriteA4, 0, 16, ANIM__ID(SA3, SP_STAGE_MISSILE_BADNIK), 0x3000, 0x14, 0x14, 0xE, 0U, 0);
+    sub_80B6BB8(&temp_r1->spriteCC, 0, 4U, ANIM__ID(SA3, SP_STAGE_MISSILE_BADNIK_PROJ), 0x3000, 0x14, 0x14, 0xE, 0U, 0);
+    sub_80B6BB8(&temp_r1->spriteF4, 0, 16, ANIM__ID(SA3, SP_STAGE_EXPLOSION), 0x1000, 0x14, 0x14, 0xE, 0U, 0);
+    sub_80B6BB8(&temp_r1->sprite11C, 0, 4U, ANIM__ID(SA3, SP_STAGE_EMERALD_SHARED), 0x1000, 0x14, 0x14, 0xE, 0U, 0);
+    sub_80B6BB8(&temp_r1->sprites144[0], 0, 4U, ANIM__ID(SA3, SP_STAGE_RING_COLLECT_EFFECT), 0x1000, 0x14, 0x14, 0xE, 0U, 0);
+    sub_80B6BB8(&temp_r1->sprites144[1], 0, 4U, ANIM__ID(SA3, SP_STAGE_RING_COLLECT_EFFECT), 0x1000, 0x14, 0x14, 0xE, 1U, 0);
 
     gCurTask->main = sub_80B524C;
 }
@@ -2624,10 +2626,18 @@ void Task_80B5038(void)
 void sub_80B51F4(SpStgContext *arg0)
 {
     Sprite *s = &arg0->sprite88;
-    const s16 sp[8] = { ANIM_SP_STAGE_EMERALD, 0x047B, 0x047C, 0x047D, 0x047E, 0x047F, 0x0480, 0 };
+    const AnimId emeraldAnims[8]
+        = { [ZONE_1] = ANIM__ID(SA3, SP_STAGE_EMERALD_SHARED), // NOTE: Red not using its own palette for some reason, only the shared anim
+            [ZONE_2] = ANIM__ID(SA3, SP_STAGE_EMERALD_BLUE),
+            [ZONE_3] = ANIM__ID(SA3, SP_STAGE_EMERALD_YELLOW),
+            [ZONE_4] = ANIM__ID(SA3, SP_STAGE_EMERALD_GREEN),
+            [ZONE_5] = ANIM__ID(SA3, SP_STAGE_EMERALD_WHITE),
+            [ZONE_6] = ANIM__ID(SA3, SP_STAGE_EMERALD_CYAN),
+            [ZONE_7] = ANIM__ID(SA3, SP_STAGE_EMERALD_PURPLE),
+            0 };
     s->tiles = NULL;
     s->oamFlags = SPRITE_OAM_ORDER(0);
-    s->anim = sp[arg0->zone];
+    s->anim = emeraldAnims[arg0->zone];
     s->variant = 0;
     s->qAnimDelay = 0;
     s->prevVariant = -1;
@@ -3810,12 +3820,12 @@ void Task_80B6D78(void)
             s = &strc288->sprite4C;
             sub_80B6BB8(s, 1, gUnknown_080E3074[strc288->unk27D].numTiles, gUnknown_080E3074[strc288->unk27D].anim, 0, 0x104, 0x14, 0,
                         gUnknown_080E3074[strc288->unk27D].variant, 0);
-            sub_80B6BB8(&strc288->sprite74, 1, MAX_TILES_VARIANT(ANIM_SP_STAGE_UI_RESULT_MESSAGES, 1), ANIM_SP_STAGE_UI_RESULT_MESSAGES, 0,
-                        0x14A, 0x1C, 0, 1U, 0);
+            sub_80B6BB8(&strc288->sprite74, 1, MAX_TILES_VARIANT(ANIM_SP_STAGE_UI_RESULT_MESSAGES, 1),
+                        ANIM__ID(SA3, SP_STAGE_UI_RESULT_MESSAGES), 0, 0x14A, 0x1C, 0, 1U, 0);
             m4aSongNumStart(MUS_SPECIAL_STAGE_RESULT_GOT_EMERALD);
         } else {
-            sub_80B6BB8(&strc288->sprite9C, 1, MAX_TILES_VARIANT(ANIM_SP_STAGE_UI_RESULT_MESSAGES, 0), ANIM_SP_STAGE_UI_RESULT_MESSAGES, 0,
-                        0x42, 0x1C, 0, 0, 0);
+            sub_80B6BB8(&strc288->sprite9C, 1, MAX_TILES_VARIANT(ANIM_SP_STAGE_UI_RESULT_MESSAGES, 0),
+                        ANIM__ID(SA3, SP_STAGE_UI_RESULT_MESSAGES), 0, 0x42, 0x1C, 0, 0, 0);
             m4aSongNumStart(MUS_SPECIAL_STAGE_RESULT_NO_EMERALD);
         }
     } else {

@@ -463,7 +463,7 @@ void sub_804E530(IAChao *chao)
 
     s2 = &chao->s2;
     s2->tiles = chao->vram + (16 * TILE_SIZE_4BPP);
-    s2->anim = ANIM_UI_PROMPT_BUTTON;
+    s2->anim = ANIM__ID(SA3, UI_PROMPT_BUTTON);
     s2->variant = 0;
     s2->oamFlags = SPRITE_OAM_ORDER(0);
     s2->animCursor = 0;

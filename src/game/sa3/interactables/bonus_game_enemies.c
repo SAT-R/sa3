@@ -546,7 +546,7 @@ void Task_803CA28(void)
                 s = &ui->sprPlayer1Icon;
                 s->tiles = tiles;
                 tiles += MAX_TILES(ANIM_LIFE_ICONS) * TILE_SIZE_4BPP;
-                s->anim = ANIM_LIFE_ICONS;
+                s->anim = ANIM__ID(SA3, LIFE_ICONS);
                 s->variant = arr[p1->charFlags.character];
                 s->oamFlags = SPRITE_OAM_ORDER(0);
                 s->animCursor = 0;
@@ -563,7 +563,7 @@ void Task_803CA28(void)
                 s = &ui->sprPlayer2Icon;
                 s->tiles = tiles;
                 tiles += MAX_TILES(ANIM_LIFE_ICONS) * TILE_SIZE_4BPP;
-                s->anim = ANIM_LIFE_ICONS;
+                s->anim = ANIM__ID(SA3, LIFE_ICONS);
                 s->variant = arr[p2->charFlags.character];
                 s->oamFlags = SPRITE_OAM_ORDER(1);
                 s->animCursor = 0;
@@ -580,7 +580,7 @@ void Task_803CA28(void)
                 s = &ui->spr518;
                 s->tiles = tiles;
                 tiles += MAX_TILES_VARIANT(ANIM_BONUS_UI_X, 1) * TILE_SIZE_4BPP;
-                s->anim = ANIM_BONUS_UI_X;
+                s->anim = ANIM__ID(SA3, BONUS_UI_X);
                 s->variant = 1;
                 s->oamFlags = SPRITE_OAM_ORDER(2);
                 s->animCursor = 0;
@@ -762,7 +762,7 @@ void Task_803CF84(void)
                 s = &ui->sprPlayer1Icon;
                 s->tiles = tiles;
                 tiles += MAX_TILES(ANIM_LIFE_ICONS) * TILE_SIZE_4BPP;
-                s->anim = ANIM_LIFE_ICONS;
+                s->anim = ANIM__ID(SA3, LIFE_ICONS);
                 s->variant = arr[p1->charFlags.character];
                 s->oamFlags = SPRITE_OAM_ORDER(0);
                 s->animCursor = 0;
@@ -779,7 +779,7 @@ void Task_803CF84(void)
                 s = &ui->sprPlayer2Icon;
                 s->tiles = tiles;
                 tiles += MAX_TILES(ANIM_LIFE_ICONS) * TILE_SIZE_4BPP;
-                s->anim = ANIM_LIFE_ICONS;
+                s->anim = ANIM__ID(SA3, LIFE_ICONS);
                 s->variant = arr[p2->charFlags.character];
                 s->oamFlags = SPRITE_OAM_ORDER(1);
                 s->animCursor = 0;

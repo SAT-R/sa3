@@ -150,7 +150,7 @@ void sub_8022B30(StageUiSinglePak *strc)
 
     s++;
     s->tiles = tiles;
-    s->anim = ANIM_ASCII;
+    s->anim = ANIM__ID(SA3, ASCII);
     s->variant = 26;
     s->x = 180;
     s->y = 20;
@@ -158,7 +158,7 @@ void sub_8022B30(StageUiSinglePak *strc)
 
     s++;
     s->tiles = tiles;
-    s->anim = ANIM_ASCII;
+    s->anim = ANIM__ID(SA3, ASCII);
     s->variant = 26;
     s->x = 210;
     s->y = 20;
@@ -166,7 +166,7 @@ void sub_8022B30(StageUiSinglePak *strc)
 
     s++;
     s->tiles = tiles;
-    s->anim = ANIM_ASCII;
+    s->anim = ANIM__ID(SA3, ASCII);
     s->variant = 16;
     s->x = 170;
     s->y = 20;
@@ -174,7 +174,7 @@ void sub_8022B30(StageUiSinglePak *strc)
 
     s++;
     s->tiles = tiles;
-    s->anim = ANIM_ASCII;
+    s->anim = ANIM__ID(SA3, ASCII);
     s->variant = 16;
     s->x = 190;
     s->y = 20;
@@ -182,7 +182,7 @@ void sub_8022B30(StageUiSinglePak *strc)
 
     s++;
     s->tiles = tiles;
-    s->anim = ANIM_ASCII;
+    s->anim = ANIM__ID(SA3, ASCII);
     s->variant = 16;
     s->x = 200;
     s->y = 20;
@@ -190,7 +190,7 @@ void sub_8022B30(StageUiSinglePak *strc)
 
     s++;
     s->tiles = tiles;
-    s->anim = ANIM_ASCII;
+    s->anim = ANIM__ID(SA3, ASCII);
     s->variant = 16;
     s->x = 220;
     s->y = 20;
@@ -198,7 +198,7 @@ void sub_8022B30(StageUiSinglePak *strc)
 
     s++;
     s->tiles = tiles;
-    s->anim = ANIM_ASCII;
+    s->anim = ANIM__ID(SA3, ASCII);
     s->variant = 16;
     s->x = 230;
     s->y = 20;
@@ -206,7 +206,7 @@ void sub_8022B30(StageUiSinglePak *strc)
 
     s++;
     s->tiles = tiles;
-    s->anim = ANIM_VS_CHAO_ICON;
+    s->anim = ANIM__ID(SA3, VS_CHAO_ICON);
     s->variant = 0;
     s->frameFlags |= 0x40000;
     s->palId = 0;
@@ -216,7 +216,7 @@ void sub_8022B30(StageUiSinglePak *strc)
 
     s++;
     s->tiles = tiles;
-    s->anim = ANIM_VS_CHAO_ICON;
+    s->anim = ANIM__ID(SA3, VS_CHAO_ICON);
     s->variant = 0;
     s->frameFlags |= 0x40000;
     s->palId = 1;
@@ -226,7 +226,7 @@ void sub_8022B30(StageUiSinglePak *strc)
 
     s++;
     s->tiles = tiles;
-    s->anim = ANIM_VS_CHAO_ICON;
+    s->anim = ANIM__ID(SA3, VS_CHAO_ICON);
     s->variant = 0;
     s->frameFlags |= 0x40000;
     s->palId = 2;
@@ -236,7 +236,7 @@ void sub_8022B30(StageUiSinglePak *strc)
 
     s++;
     s->tiles = tiles;
-    s->anim = ANIM_VS_CHAO_ICON;
+    s->anim = ANIM__ID(SA3, VS_CHAO_ICON);
     s->variant = 0;
     s->frameFlags |= 0x40000;
     s->palId = 3;
@@ -246,7 +246,7 @@ void sub_8022B30(StageUiSinglePak *strc)
 
     s++;
     s->tiles = tiles;
-    s->anim = ANIM_INDICATOR_SONIC;
+    s->anim = ANIM__ID(SA3, INDICATOR_SONIC);
     s->variant = 0;
     s->frameFlags |= 0x40020 | gNextFreeAffineIndex;
     s->palId = 8;

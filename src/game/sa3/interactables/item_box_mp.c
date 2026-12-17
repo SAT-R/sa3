@@ -295,7 +295,7 @@ void CreateCloudEffect(s16 worldX, s16 worldY)
     cloud->worldY = worldY;
 
     s->tiles = ALLOC_TILES(ANIM_ITEM_BOX_CLOUD_EFFECT);
-    s->anim = ANIM_ITEM_BOX_CLOUD_EFFECT;
+    s->anim = ANIM__ID(SA3, ITEM_BOX_CLOUD_EFFECT);
     s->variant = 0;
     s->prevVariant = -1;
     s->x = worldX - gCamera.x;

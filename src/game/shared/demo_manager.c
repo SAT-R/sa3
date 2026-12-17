@@ -114,7 +114,7 @@ void DemoPlay_InitSprites(void)
 
     s = &demo->sprDemoPlay;
     s->tiles = ALLOC_TILES(ANIM_DEMO_PLAY);
-    s->anim = ANIM_DEMO_PLAY;
+    s->anim = ANIM__ID(SA3, DEMO_PLAY);
     s->x = TXT_POS_DEMO_PLAY_X;
     s->y = TXT_POS_DEMO_PLAY_Y;
     s->oamFlags = SPRITE_OAM_ORDER(0);

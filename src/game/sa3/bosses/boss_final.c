@@ -4492,7 +4492,7 @@ void sub_80811E0(AltarEmeraldCutsceneEggmanEscape *sceneEggman)
 
         case 1090:
             if (--unk14->unk14 == 0) {
-                sprGemerl->anim = ANIM_GEMERL_TRANSFORM_INTO_ULTIMATE;
+                sprGemerl->anim = ANIM__ID(SA3, GEMERL_TRANSFORM_INTO_ULTIMATE);
                 sprGemerl->variant = 0;
                 sprGemerl->prevVariant = -1;
                 unk14->unk14 = 0xB4;
@@ -4501,7 +4501,7 @@ void sub_80811E0(AltarEmeraldCutsceneEggmanEscape *sceneEggman)
             break;
         case 1100:
             if (--unk14->unk14 == 0) {
-                sprGemerl->anim = ANIM_GEMERL_TRANSFORM_INTO_ULTIMATE;
+                sprGemerl->anim = ANIM__ID(SA3, GEMERL_TRANSFORM_INTO_ULTIMATE);
                 sprGemerl->variant = 1;
                 sprGemerl->prevVariant = -1;
                 unk14->unkC = -0x80;

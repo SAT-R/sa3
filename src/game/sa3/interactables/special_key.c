@@ -87,7 +87,7 @@ void Task_SpecialKey(void)
         }
 
         if (sub_8020700(s, worldX, worldY, 0, p, 0)) {
-            s->anim = ANIM_RING_COLLECT_EFFECT;
+            s->anim = ANIM__ID(SA3, RING_COLLECT_EFFECT);
             s->variant = 0;
             gCurTask->main = Task_804E934;
             gStageData.flagSpKey = 1;
@@ -106,7 +106,7 @@ void Task_SpecialKey(void)
         }
     } else {
         if (sub_8020700(s, worldX, worldY, 0, p, 0)) {
-            s->anim = ANIM_RING_COLLECT_EFFECT;
+            s->anim = ANIM__ID(SA3, RING_COLLECT_EFFECT);
             s->variant = 0;
             gCurTask->main = Task_804E934;
             gStageData.flagSpKey = 1;
@@ -122,7 +122,7 @@ void Task_SpecialKey(void)
     }
 
     if (sub_8020700(s, worldX, worldY, 0, p, 0)) {
-        s->anim = ANIM_RING_COLLECT_EFFECT;
+        s->anim = ANIM__ID(SA3, RING_COLLECT_EFFECT);
         s->variant = 0;
         gCurTask->main = Task_804E934;
         gStageData.flagSpKey = 1;
@@ -194,7 +194,7 @@ void Task_804E934(void)
 static void InitSprite(Sprite *s)
 {
     s->tiles = ALLOC_TILES(ANIM_SPECIAL_KEY);
-    s->anim = ANIM_SPECIAL_KEY;
+    s->anim = ANIM__ID(SA3, SPECIAL_KEY);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;

@@ -1024,15 +1024,15 @@ void Task_Guard_806FC2C(void)
     Sprite *s = &guard->s;
 
     if (boss->unk1C == 0) {
-        if (s->anim != ANIM_ITEM_BOX_CLOUD_EFFECT) {
-            s->anim = ANIM_ITEM_BOX_CLOUD_EFFECT;
+        if (s->anim != ANIM__ID(SA3, ITEM_BOX_CLOUD_EFFECT)) {
+            s->anim = ANIM__ID(SA3, ITEM_BOX_CLOUD_EFFECT);
             s->variant = 0;
             s->prevAnim = -1;
             s->prevVariant = -1;
             m4aSongNumStart(SE_POOF);
         }
     }
-    if (s->anim == ANIM_ITEM_BOX_CLOUD_EFFECT) {
+    if (s->anim == ANIM__ID(SA3, ITEM_BOX_CLOUD_EFFECT)) {
         if (--guard->unk39 == 0) {
             TaskDestroy(gCurTask);
             return;
@@ -1050,7 +1050,7 @@ void Task_Guard_806FC2C(void)
         return;
     }
 
-    if ((guard->unk38 == 0) && (s->anim != ANIM_ITEM_BOX_CLOUD_EFFECT)) {
+    if ((guard->unk38 == 0) && (s->anim != ANIM__ID(SA3, ITEM_BOX_CLOUD_EFFECT))) {
         temp_r0_4 = SA2_LABEL(sub_801E4E4)(spC, temp_r0_2, 1, 8, NULL, SA2_LABEL(sub_801EE64));
         if (temp_r0_4 <= 0) {
             guard->unk30 += Q_8_8(temp_r0_4);
@@ -1061,7 +1061,7 @@ void Task_Guard_806FC2C(void)
 
     for (var_sb = 0; var_sb < 2; var_sb++) {
         temp_r4 = boss->players[var_sb];
-        if ((sub_802C080(temp_r4) == 0) && (s->anim != ANIM_ITEM_BOX_CLOUD_EFFECT)) {
+        if ((sub_802C080(temp_r4) == 0) && (s->anim != ANIM__ID(SA3, ITEM_BOX_CLOUD_EFFECT))) {
             s32 screenX = s->x;
             sub_8004D68(Q(gCamera.x + screenX), Q(gCamera.y + s->y));
             if (((gPlayers[gStageData.playerIndex].charFlags.character == CREAM)
@@ -1076,7 +1076,7 @@ void Task_Guard_806FC2C(void)
                         temp_r4->qSpeedAirY = -(temp_r4->qSpeedAirY / 2);
                     }
                 }
-                s->anim = ANIM_ITEM_BOX_CLOUD_EFFECT;
+                s->anim = ANIM__ID(SA3, ITEM_BOX_CLOUD_EFFECT);
                 s->variant = 0;
                 s->prevAnim = -1;
                 s->prevVariant = -1;

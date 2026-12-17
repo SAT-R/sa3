@@ -200,17 +200,18 @@ const u16 gUnknown_080D1C48[CINDEX_COUNT][4][2] = {
         { ANIM_GROUP__ID(SA3, CHARACTERS, AMY, BOSS_CLEAR), 3 },
     },
     [CINDEX_CHEESE] = {
-        { ANIM_CHEESE_BOSS_DEFEAT, 0 },
-        { ANIM_CHEESE_BOSS_DEFEAT, 1 },
-        { ANIM_CHEESE_BOSS_DEFEAT, 2 },
-        { ANIM_CHEESE_BOSS_DEFEAT, 3 },
+        { ANIM__ID(SA3, CHEESE_BOSS_CLEAR), 0 },
+        { ANIM__ID(SA3, CHEESE_BOSS_CLEAR), 1 },
+        { ANIM__ID(SA3, CHEESE_BOSS_CLEAR), 2 },
+        { ANIM__ID(SA3, CHEESE_BOSS_CLEAR), 3 },
     }
 };
 
 const u8 gUnknown_080D1CA8[NUM_CHARACTERS] = { 48, 48, 48, 56, 45 };
 const u16 gUnknown_080D1CAE[NUM_CHARACTERS + 1][3] = {
-    { ANIM_MP_TXT_CHARS_AND_ACTS, 0x00, 12 }, { ANIM_MP_TXT_CHARS_AND_ACTS, 0x04, 12 }, { ANIM_MP_TXT_CHARS_AND_ACTS, 0x01, 12 },
-    { ANIM_MP_TXT_CHARS_AND_ACTS, 0x02, 14 }, { ANIM_MP_TXT_CHARS_AND_ACTS, 0x03, 12 }, { ANIM_MP_TXT_CHARS_AND_ACTS, 0x1A, 14 },
+    { ANIM__ID(SA3, MP_TXT_CHARS_AND_ACTS), 0x00, 12 }, { ANIM__ID(SA3, MP_TXT_CHARS_AND_ACTS), 0x04, 12 },
+    { ANIM__ID(SA3, MP_TXT_CHARS_AND_ACTS), 0x01, 12 }, { ANIM__ID(SA3, MP_TXT_CHARS_AND_ACTS), 0x02, 14 },
+    { ANIM__ID(SA3, MP_TXT_CHARS_AND_ACTS), 0x03, 12 }, { ANIM__ID(SA3, MP_TXT_CHARS_AND_ACTS), 0x1A, 14 },
 };
 const u16 gUnknown_080D1CD2[3][3] = {
     { ANIM_GOAL_RING, 5, 9 },
@@ -219,34 +220,34 @@ const u16 gUnknown_080D1CD2[3][3] = {
 };
 const u16 gUnknown_080D1CE4[NUM_LANGUAGES][3][3] = {
     [JAPANESE] = {
-        { ANIM_MP_RESULT_JP, 0, 0x8 },
-        { ANIM_MP_RESULT_JP, 1, 0x8 },
-        { ANIM_MP_RESULT_JP, 2, 0xC },
+        { ANIM__ID(SA3, MP_RESULT_JP), 0, 0x8 },
+        { ANIM__ID(SA3, MP_RESULT_JP), 1, 0x8 },
+        { ANIM__ID(SA3, MP_RESULT_JP), 2, 0xC },
     },
     [ENGLISH] = {
-        { ANIM_MP_RESULT_EN, 0, 0x6 },
-        { ANIM_MP_RESULT_EN, 1, 0xA },
-        { ANIM_MP_RESULT_EN, 2, 0xA },
+        { ANIM__ID(SA3, MP_RESULT_EN), 0, 0x6 },
+        { ANIM__ID(SA3, MP_RESULT_EN), 1, 0xA },
+        { ANIM__ID(SA3, MP_RESULT_EN), 2, 0xA },
     },
     [GERMAN] = {
-        { ANIM_MP_RESULT_DE, 0, 0x8 },
-        { ANIM_MP_RESULT_DE, 1, 0xA },
-        { ANIM_MP_RESULT_DE, 2, 0xC },
+        { ANIM__ID(SA3, MP_RESULT_DE), 0, 0x8 },
+        { ANIM__ID(SA3, MP_RESULT_DE), 1, 0xA },
+        { ANIM__ID(SA3, MP_RESULT_DE), 2, 0xC },
     },
     [FRENCH] = {
-        { ANIM_MP_RESULT_FR, 0, 0xC },
-        { ANIM_MP_RESULT_FR, 1, 0xC },
-        { ANIM_MP_RESULT_FR, 2, 0x8 },
+        { ANIM__ID(SA3, MP_RESULT_FR), 0, 0xC },
+        { ANIM__ID(SA3, MP_RESULT_FR), 1, 0xC },
+        { ANIM__ID(SA3, MP_RESULT_FR), 2, 0x8 },
     },
     [SPANISH] = {
-        { ANIM_MP_RESULT_ES, 0, 0xC },
-        { ANIM_MP_RESULT_ES, 1, 0xC },
-        { ANIM_MP_RESULT_ES, 2, 0xA },
+        { ANIM__ID(SA3, MP_RESULT_ES), 0, 0xC },
+        { ANIM__ID(SA3, MP_RESULT_ES), 1, 0xC },
+        { ANIM__ID(SA3, MP_RESULT_ES), 2, 0xA },
     },
     [ITALIAN] = {
-        { ANIM_MP_RESULT_IT, 0, 0xA },
-        { ANIM_MP_RESULT_IT, 1, 0xA },
-        { ANIM_MP_RESULT_IT, 2, 0x8 },
+        { ANIM__ID(SA3, MP_RESULT_IT), 0, 0xA },
+        { ANIM__ID(SA3, MP_RESULT_IT), 1, 0xA },
+        { ANIM__ID(SA3, MP_RESULT_IT), 2, 0x8 },
     } };
 
 extern u8 gUnknown_080CE438[][2];
@@ -254,10 +255,7 @@ extern u8 gUnknown_080CE4B2[][2];
 
 void sub_8053128(s16 character1, s16 character2)
 {
-    Strc_220_sub_8053128 *strc220;
-    ScreenFade *fade;
-
-    strc220 = TASK_DATA(TaskCreate(Task_220_8053904, sizeof(Strc_220_sub_8053128), 0x100U, 0U, NULL));
+    Strc_220_sub_8053128 *strc220 = TASK_DATA(TaskCreate(Task_220_8053904, sizeof(Strc_220_sub_8053128), 0x100U, 0U, NULL));
 
     if (character1 == CREAM) {
         strc220->cheeseSpriteIndex = CSI_PLAYER_IS_CREAM;
@@ -518,7 +516,7 @@ void sub_80536F0(Strc_220_sub_8053128 *strc220)
         var_r2->tiles = tiles + (offsets[i] * TILE_SIZE_4BPP);
 #endif
         var_r2->frameFlags |= 0x80000;
-        var_r2->anim = ANIM_DEBUG_CONV_TEXT;
+        var_r2->anim = ANIM__ID(SA3, DEBUG_CONV_TEXT);
         var_r2->x = 0;
         var_r2->y = 0;
         var_r2->oamFlags = SPRITE_OAM_ORDER(0);
@@ -1249,7 +1247,7 @@ void Task_274_80548E0(Strc_274_8053284 *strc)
 
     s = &strc->sprite44;
     s->tiles = VramMalloc(4U);
-    s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
+    s->anim = ANIM__ID(SA3, MP_TXT_CHARS_AND_ACTS);
     s->variant = 5;
     s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = matchingZero;
@@ -1279,7 +1277,7 @@ void Task_274_80548E0(Strc_274_8053284 *strc)
 
     s = &strc->sprite94;
     s->tiles = VramMalloc(14);
-    s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
+    s->anim = ANIM__ID(SA3, MP_TXT_CHARS_AND_ACTS);
     s->variant = 0xA;
     strc->unk17 = 0x3A;
     s->oamFlags = SPRITE_OAM_ORDER(2);
@@ -1295,7 +1293,7 @@ void Task_274_80548E0(Strc_274_8053284 *strc)
 
     s = &strc->spriteBC;
     s->tiles = VramMalloc(12);
-    s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
+    s->anim = ANIM__ID(SA3, MP_TXT_CHARS_AND_ACTS);
     s->variant = 0x17;
     s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = matchingZero;
@@ -1310,7 +1308,7 @@ void Task_274_80548E0(Strc_274_8053284 *strc)
 
     s = &strc->spriteE4;
     s->tiles = VramMalloc(16);
-    s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
+    s->anim = ANIM__ID(SA3, MP_TXT_CHARS_AND_ACTS);
     s->variant = 11;
     s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = matchingZero;
@@ -1335,7 +1333,7 @@ void Task_274_80548E0(Strc_274_8053284 *strc)
 
     s = &strc->sprites10C[0];
     s->tiles = VramMalloc(4U);
-    s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
+    s->anim = ANIM__ID(SA3, MP_TXT_CHARS_AND_ACTS);
     s->variant = sp00[0] + 0xD;
     s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = matchingZero;
@@ -1350,7 +1348,7 @@ void Task_274_80548E0(Strc_274_8053284 *strc)
 
     s = &strc->sprites10C[1];
     s->tiles = VramMalloc(4U);
-    s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
+    s->anim = ANIM__ID(SA3, MP_TXT_CHARS_AND_ACTS);
     s->variant = sp00[1] + 0xD;
     s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = matchingZero;
@@ -1365,7 +1363,7 @@ void Task_274_80548E0(Strc_274_8053284 *strc)
 
     s = &strc->sprites10C[2];
     s->tiles = VramMalloc(2U);
-    s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
+    s->anim = ANIM__ID(SA3, MP_TXT_CHARS_AND_ACTS);
     s->variant = 0xC;
     s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = matchingZero;
@@ -1380,7 +1378,7 @@ void Task_274_80548E0(Strc_274_8053284 *strc)
 
     s = &strc->sprites10C[3];
     s->tiles = VramMalloc(4U);
-    s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
+    s->anim = ANIM__ID(SA3, MP_TXT_CHARS_AND_ACTS);
     s->variant = sp00[2] + 0xD;
     s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = matchingZero;
@@ -1395,7 +1393,7 @@ void Task_274_80548E0(Strc_274_8053284 *strc)
 
     s = &strc->sprites10C[4];
     s->tiles = VramMalloc(4U);
-    s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
+    s->anim = ANIM__ID(SA3, MP_TXT_CHARS_AND_ACTS);
     s->variant = sp00[3] + 0xD;
     s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = matchingZero;
@@ -1410,7 +1408,7 @@ void Task_274_80548E0(Strc_274_8053284 *strc)
 
     s = &strc->sprites10C[5];
     s->tiles = VramMalloc(2U);
-    s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
+    s->anim = ANIM__ID(SA3, MP_TXT_CHARS_AND_ACTS);
     s->variant = 12;
     s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = matchingZero;
@@ -1425,7 +1423,7 @@ void Task_274_80548E0(Strc_274_8053284 *strc)
 
     s = &strc->sprites10C[6];
     s->tiles = VramMalloc(4U);
-    s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
+    s->anim = ANIM__ID(SA3, MP_TXT_CHARS_AND_ACTS);
     s->variant = sp00[4] + 0xD;
     s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = matchingZero;
@@ -1856,7 +1854,7 @@ void sub_8055614(Strc_2A4_8053284 *strc)
 
     s = &strc->spritesC[1];
     s->tiles = VramMalloc(4U);
-    s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
+    s->anim = ANIM__ID(SA3, MP_TXT_CHARS_AND_ACTS);
     s->variant = 5;
     s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = 0;
@@ -1888,7 +1886,7 @@ void sub_8055614(Strc_2A4_8053284 *strc)
 
     s = &strc->sprites84[0];
     s->tiles = VramMalloc(0xEU);
-    s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
+    s->anim = ANIM__ID(SA3, MP_TXT_CHARS_AND_ACTS);
     if (gStageData.zone == 7) {
         s->variant = 9;
         strc->unk29F = 0x3A;
@@ -1914,7 +1912,7 @@ void sub_8055614(Strc_2A4_8053284 *strc)
     s->hitboxes[0].index = -1;
     s = &strc->sprites84[1];
     s->tiles = VramMalloc(0xCU);
-    s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
+    s->anim = ANIM__ID(SA3, MP_TXT_CHARS_AND_ACTS);
     s->variant = 0x17;
     s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = 0;
@@ -1929,7 +1927,7 @@ void sub_8055614(Strc_2A4_8053284 *strc)
 
     s = &strc->spriteD4;
     s->tiles = VramMalloc(0x10U);
-    s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
+    s->anim = ANIM__ID(SA3, MP_TXT_CHARS_AND_ACTS);
     s->variant = 0xB;
     s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = 0;
@@ -1954,7 +1952,7 @@ void sub_8055614(Strc_2A4_8053284 *strc)
 
     s = &strc->spritesFC[0];
     s->tiles = VramMalloc(4U);
-    s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
+    s->anim = ANIM__ID(SA3, MP_TXT_CHARS_AND_ACTS);
     s->variant = sp00[0] + 0xD;
     s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = 0;
@@ -1969,7 +1967,7 @@ void sub_8055614(Strc_2A4_8053284 *strc)
 
     s = &strc->spritesFC[1];
     s->tiles = VramMalloc(4U);
-    s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
+    s->anim = ANIM__ID(SA3, MP_TXT_CHARS_AND_ACTS);
     s->variant = sp00[1] + 0xD;
     s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = 0;
@@ -1984,7 +1982,7 @@ void sub_8055614(Strc_2A4_8053284 *strc)
 
     s = &strc->spritesFC[2];
     s->tiles = VramMalloc(2U);
-    s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
+    s->anim = ANIM__ID(SA3, MP_TXT_CHARS_AND_ACTS);
     s->variant = 0xC;
     s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = 0;
@@ -1999,7 +1997,7 @@ void sub_8055614(Strc_2A4_8053284 *strc)
 
     s = &strc->spritesFC[3];
     s->tiles = VramMalloc(4U);
-    s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
+    s->anim = ANIM__ID(SA3, MP_TXT_CHARS_AND_ACTS);
     s->variant = sp00[2] + 0xD;
     s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = 0;
@@ -2014,7 +2012,7 @@ void sub_8055614(Strc_2A4_8053284 *strc)
 
     s = &strc->spritesFC[4];
     s->tiles = VramMalloc(4U);
-    s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
+    s->anim = ANIM__ID(SA3, MP_TXT_CHARS_AND_ACTS);
     s->variant = sp00[3] + 0xD;
     s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = 0;
@@ -2029,7 +2027,7 @@ void sub_8055614(Strc_2A4_8053284 *strc)
 
     s = &strc->spritesFC[5];
     s->tiles = VramMalloc(2U);
-    s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
+    s->anim = ANIM__ID(SA3, MP_TXT_CHARS_AND_ACTS);
     s->variant = 0xC;
     s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = 0;
@@ -2044,7 +2042,7 @@ void sub_8055614(Strc_2A4_8053284 *strc)
 
     s = &strc->spritesFC[6];
     s->tiles = VramMalloc(4U);
-    s->anim = ANIM_MP_TXT_CHARS_AND_ACTS;
+    s->anim = ANIM__ID(SA3, MP_TXT_CHARS_AND_ACTS);
     s->variant = sp00[4] + 0xD;
     s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = 0;
@@ -2124,7 +2122,7 @@ void sub_8055614(Strc_2A4_8053284 *strc)
         }
         s = &strc->sprite264;
         s->tiles = VramMalloc(8U);
-        s->anim = ANIM_TIME_RECORD_RANKS;
+        s->anim = ANIM__ID(SA3, TIME_RECORD_RANKS);
         s->variant = rank;
         s->oamFlags = SPRITE_OAM_ORDER(1);
         s->frameFlags = 0;

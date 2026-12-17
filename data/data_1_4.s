@@ -233,7 +233,30 @@ gUnknown_080D9668:
 
     .global gUnknown_080D9678
 gUnknown_080D9678:
-    .incbin "baserom_sa3.gba", 0x000D9678, 0xC0
+    .short 1439, 0x0000, 0x0A, 0 @ ANIM_MP_BOLD_MSG_JP
+    .short 1439, 0x0001, 0x0A, 0 @ ANIM_MP_BOLD_MSG_JP
+    .short 1439, 0x0002, 0x10, 0 @ ANIM_MP_BOLD_MSG_JP
+    .short 1439, 0x0003, 0x16, 0 @ ANIM_MP_BOLD_MSG_JP
+    .short 1454, 0x0000, 0x08, 0 @ ANIM_MP_BOLD_MSG_EN
+    .short 1454, 0x0001, 0x0C, 0 @ ANIM_MP_BOLD_MSG_EN
+    .short 1454, 0x0002, 0x0E, 0 @ ANIM_MP_BOLD_MSG_EN
+    .short 1454, 0x0003, 0x1E, 0 @ ANIM_MP_BOLD_MSG_EN
+    .short 1455, 0x0000, 0x0A, 0 @ ANIM_MP_BOLD_MSG_DE
+    .short 1455, 0x0001, 0x0C, 0 @ ANIM_MP_BOLD_MSG_DE
+    .short 1455, 0x0002, 0x10, 0 @ ANIM_MP_BOLD_MSG_DE
+    .short 1455, 0x0003, 0x2A, 0 @ ANIM_MP_BOLD_MSG_DE
+    .short 1456, 0x0000, 0x10, 0 @ ANIM_MP_BOLD_MSG_FR
+    .short 1456, 0x0001, 0x0E, 0 @ ANIM_MP_BOLD_MSG_FR
+    .short 1456, 0x0002, 0x12, 0 @ ANIM_MP_BOLD_MSG_FR
+    .short 1456, 0x0003, 0x24, 0 @ ANIM_MP_BOLD_MSG_FR
+    .short 1457, 0x0000, 0x16, 0 @ ANIM_MP_BOLD_MSG_ES
+    .short 1457, 0x0001, 0x14, 0 @ ANIM_MP_BOLD_MSG_ES
+    .short 1457, 0x0002, 0x12, 0 @ ANIM_MP_BOLD_MSG_ES
+    .short 1457, 0x0003, 0x22, 0 @ ANIM_MP_BOLD_MSG_ES
+    .short 1458, 0x0000, 0x0C, 0 @ ANIM_MP_BOLD_MSG_IT
+    .short 1458, 0x0001, 0x0C, 0 @ ANIM_MP_BOLD_MSG_IT
+    .short 1458, 0x0002, 0x0A, 0 @ ANIM_MP_BOLD_MSG_IT
+    .short 1458, 0x0003, 0x26, 0 @ ANIM_MP_BOLD_MSG_IT
 
     .global gUnknown_080D9738
 gUnknown_080D9738:

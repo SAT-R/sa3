@@ -324,8 +324,8 @@ void sub_80384B0(Sprite *s, Sprite *s2)
     s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
     UpdateSpriteAnimation(s);
 
-    s2->tiles = ALLOC_TILES(ANIM_UI_PROMPT_BUTTON);
-    s2->anim = ANIM_UI_PROMPT_BUTTON;
+    s2->tiles = ALLOC_TILES(ANIM_UI_PROMPT_BUTTON); // TODO: Use ANIM__SIZE()
+    s2->anim = ANIM__ID(SA3, UI_PROMPT_BUTTON);
     s2->variant = 0;
     s2->oamFlags = SPRITE_OAM_ORDER(0);
     s2->animCursor = 0;

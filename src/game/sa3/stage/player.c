@@ -14892,7 +14892,7 @@ void sub_80171C0(Player *p)
     if (p->qSpeedGround > 0) {
         s->frameFlags |= 0x400;
     }
-    s->anim = ANIM_GRINDING;
+    s->anim = ANIM__ID(SA3, GRINDING);
     s->x = 0;
     s->y = 0;
     s->oamFlags = p->spriteInfoBody->s.oamFlags + 0x40;
@@ -14921,7 +14921,7 @@ void sub_8017258(Player *p)
     if (p->qSpeedGround > 0) {
         s->frameFlags |= 0x400;
     }
-    s->anim = ANIM_1347;
+    s->anim = ANIM__ID(SA3, ANIM_1347);
     s->x = 0;
     s->y = 0;
     s->oamFlags = p->spriteInfoBody->s.oamFlags + 0x40;
@@ -15302,7 +15302,7 @@ void sub_80179BC(Player *p)
                 SPRITE_FLAG_SET(s, Y_FLIP);
                 SPRITE_FLAG_SET_VALUE(s, PRIORITY, 1);
             }
-            s->anim = ANIM_STATUS_CONFUSION;
+            s->anim = ANIM__ID(SA3, STATUS_CONFUSION);
             s->x = 0;
             s->y = 0;
             s->oamFlags = SPRITE_OAM_ORDER(0);
@@ -15333,7 +15333,7 @@ void sub_8017A58(Player *p)
             s->tiles = OBJ_VRAM0 + (525 * TILE_SIZE_4BPP);
         }
         s->oamFlags = SPRITE_OAM_ORDER(10);
-        s->anim = ANIM_RING;
+        s->anim = ANIM__ID(SA3, RING);
         s->variant = 0;
         s->animCursor = 0;
         s->qAnimDelay = 0;
@@ -15356,7 +15356,7 @@ void sub_8017AF4(Player *p)
     s = &strc->s;
     s->tiles = VramMalloc(4);
     s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
-    s->anim = ANIM_SMALL_DUST_PARTICLE;
+    s->anim = ANIM__ID(SA3, SMALL_DUST_PARTICLE);
     s->x = 0;
     s->y = 0;
     s->oamFlags = SPRITE_OAM_ORDER(0);
@@ -15418,7 +15418,7 @@ void sub_8017BFC(Player *p)
     strc->p = p;
     strc->s.tiles = VramMalloc(16);
     strc->s.frameFlags = SPRITE_FLAG(PRIORITY, 1);
-    strc->s.anim = CHAR_ANIM_ATK_DOWN_B;
+    strc->s.anim = CHAR_ANIM(SA3, TRICK_DOWN);
     strc->s.x = 0;
     strc->s.y = 0;
     strc->s.oamFlags = SPRITE_OAM_ORDER(24);
@@ -15449,7 +15449,7 @@ void sub_8017CA8(Player *p)
     s = &strc->s;
     s->tiles = VramMalloc(8);
     s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
-    s->anim = ANIM_1343;
+    s->anim = ANIM__ID(SA3, ANIM_1343);
     s->x = 0;
     s->y = 0;
     s->oamFlags = SPRITE_OAM_ORDER(15);
@@ -15754,10 +15754,10 @@ void Task_8018238_30(void)
         return;
     } else {
         if (p->Spindash_Velocity < Q(1)) {
-            strc->s.anim = ANIM_SPINDASH_DUST_EFFECT;
+            strc->s.anim = ANIM__ID(SA3, SPINDASH_DUST_EFFECT);
             strc->s.variant = 0;
         } else {
-            strc->s.anim = ANIM_SPINDASH_DUST_EFFECT_BIG;
+            strc->s.anim = ANIM__ID(SA3, SPINDASH_DUST_EFFECT_BIG);
             strc->s.variant = 0;
         }
 

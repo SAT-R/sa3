@@ -166,7 +166,7 @@ void sub_805C138(EUC_Strc40 *arg0)
     u8 *tiles = ALLOC_TILES(ANIM_ITEM_BOX_CLOUD_EFFECT);
     Sprite *s = &arg0->s;
     s->tiles = tiles;
-    s->anim = ANIM_ITEM_BOX_CLOUD_EFFECT;
+    s->anim = ANIM__ID(SA3, ITEM_BOX_CLOUD_EFFECT);
     s->variant = 0;
     s->prevVariant = -1;
     s->x = I(arg0->qWorldX) - gCamera.x;
