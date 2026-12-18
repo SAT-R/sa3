@@ -394,6 +394,71 @@ typedef enum {
     /* 308 */ PAS_COUNT
 } EPlayerAnimStatesSA3;
 
+typedef enum {
+    PDA_NONE = 0,
+    PDA_1 = 0x1,
+    PDA_2 = 0x2,
+    PDA_4 = 0x4,
+    PDA_8 = 0x8,
+    PDA_10 = 0x10,
+    PDA_20 = 0x20,
+    PDA_SPIN_JUMP = 0x40,
+    PDA_80 = 0x80,
+    PDA_100 = 0x100,
+    PDA_200 = 0x200,
+    PDA_400 = 0x400,
+    PDA_800 = 0x800,
+    PDA_1000 = 0x1000,
+    PDA_2000 = 0x2000,
+    PDA_4000 = 0x4000,
+    PDA_8000 = 0x8000,
+    PDA_10000 = 0x10000,
+    PDA_20000 = 0x20000,
+    PDA_40000 = 0x40000,
+    PDA_80000 = 0x80000,
+    PDA_100000 = 0x100000,
+    PDA_200000 = 0x200000,
+    PDA_400000 = 0x400000,
+    PDA_800000 = 0x800000,
+    PDA_1000000 = 0x1000000,
+    PDA_2000000 = 0x2000000,
+    PDA_4000000 = 0x4000000,
+    PDA_8000000 = 0x8000000,
+    PDA_10000000 = 0x10000000,
+    PDA_20000000 = 0x20000000,
+    PDA_40000000 = 0x40000000,
+    PDA_80000000 = 0x80000000
+} EPartnerDependendActions;
+
+// Default bits for the following Player-Partner combinations:
+// Player: Sonic
+#define PDAS_SONIC_CREAM    (PDA_1 | PDA_2 | PDA_SPIN_JUMP | PDA_100 | PDA_200 | PDA_40000)
+#define PDAS_SONIC_TAILS    (PDA_1 | PDA_2 | PDA_SPIN_JUMP | PDA_800000)
+#define PDAS_SONIC_KNUCKLES (PDA_1 | PDA_2 | PDA_8 | PDA_SPIN_JUMP | PDA_8000 | PDA_10000 | PDA_20000)
+#define PDAS_SONIC_AMY      (PDA_1 | PDA_2 | PDA_8 | PDA_10 | PDA_2000 | PDA_4000)
+// Player: Cream
+#define PDAS_CREAM_SONIC    (PDA_1 | PDA_2 | PDA_8 | PDA_SPIN_JUMP | PDA_100 | PDA_8000 | PDA_80000)
+#define PDAS_CREAM_TAILS    (PDA_2 | PDA_SPIN_JUMP | PDA_80 | PDA_4000)
+#define PDAS_CREAM_KNUCKLES (PDA_2 | PDA_10 | PDA_SPIN_JUMP | PDA_80 | PDA_100 | PDA_4000 | PDA_8000)
+#define PDAS_CREAM_AMY      (PDA_2 | PDA_8 | PDA_10 | PDA_100 | PDA_2000 | PDA_4000 | PDA_20000 | PDA_800000)
+// Player: Tails
+#define PDAS_TAILS_SONIC    (PDA_1 | PDA_2 | PDA_SPIN_JUMP | PDA_200000 | PDA_800000)
+#define PDAS_TAILS_CREAM    (PDA_2 | PDA_SPIN_JUMP | PDA_100 | PDA_200 | PDA_200000)
+#define PDAS_TAILS_KNUCKLES (PDA_2 | PDA_8 | PDA_SPIN_JUMP | PDA_80 | PDA_8000 | PDA_400000)
+#define PDAS_TAILS_AMY      (PDA_2 | PDA_8 | PDA_10 | PDA_80 | PDA_100 | PDA_2000 | PDA_4000 | PDA_200000)
+// Player: Knuckles
+#define PDAS_KNUCKLES_SONIC (PDA_1 | PDA_2 | PDA_SPIN_JUMP | PDA_100 | PDA_800 | PDA_100000)
+#define PDAS_KNUCKLES_CREAM (PDA_2 | PDA_SPIN_JUMP | PDA_80 | PDA_400 | PDA_800 | PDA_100000)
+#define PDAS_KNUCKLES_TAILS (PDA_2 | PDA_8 | PDA_SPIN_JUMP | PDA_80 | PDA_100 | PDA_800 | PDA_100000)
+#define PDAS_KNUCKLES_AMY   (PDA_2 | PDA_8 | PDA_10 | PDA_80 | PDA_1000 | PDA_2000 | PDA_4000 | PDA_20000 | PDA_100000)
+// Player: Amy
+#define PDAS_AMY_SONIC    (PDA_1 | PDA_2 | PDA_8 | PDA_10 | PDA_100 | PDA_2000 | PDA_4000 | PDA_SPIN_JUMP | 0x20000)
+#define PDAS_AMY_CREAM    (PDA_4 | PDA_8 | PDA_10 | PDA_80 | PDA_100 | PDA_2000 | PDA_4000 | PDA_800000)
+#define PDAS_AMY_TAILS    (PDA_4 | PDA_8 | PDA_10 | PDA_80 | PDA_100 | PDA_2000 | PDA_8000)
+#define PDAS_AMY_KNUCKLES (PDA_2 | PDA_4 | PDA_20 | PDA_2000 | PDA_4000 | PDA_20000)
+// Single Pak Multiplayer:
+#define PDAS_MP_SINGLEPAK (PDA_2 | PDA_SPIN_JUMP)
+
 PACKED_UNION(StateNum, {
     u16 raw;
 
@@ -481,9 +546,9 @@ struct Player {
         0x00000006: Jumping (-> 0x7 = Jumping & face left)
     */
     /* 0x04 */ u32 moveState;
-    /* 0x08 */ u32 moveState2; // TODO: More specific name!
+    /* 0x08 */ u32 prevMoveState;
 
-    u32 unkC; // Bitfield
+    EPartnerDependendActions actions;
 
     /* 0x10 */ s32 qWorldX;
     /* 0x14 */ s32 qWorldY;

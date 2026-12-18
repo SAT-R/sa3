@@ -900,7 +900,7 @@ void sub_807C5D0(void)
                     if (p->sprColliding != &boss->sprPlatforms[0]) {
                         if (p->sprColliding != &boss->sprPlatforms[1]) {
                             if ((p->sprColliding != &boss->sprPlatforms[2]) && (p->sprColliding != &boss->sprPlatforms[3])) {
-                                p->moveState &= ~0x20;
+                                p->moveState &= ~MOVESTATE_COLLIDING_ENT;
                                 p->moveState |= 4;
                                 p->sprColliding = NULL;
                                 sub_8016F28(p);
@@ -3294,7 +3294,7 @@ void sub_807FB7C(u8 arg0)
                 player->moveState &= ~1;
                 partner->moveState &= ~MOVESTATE_FACING_LEFT;
                 partner->moveState &= ~MOVESTATE_DEAD;
-                partner->moveState2 &= ~MOVESTATE_DEAD;
+                partner->prevMoveState &= ~MOVESTATE_DEAD;
                 player->qSpeedGround = (s16)0;
                 player->qSpeedAirX = (s16)0;
                 player->qSpeedAirY = (s16)0;
@@ -3338,8 +3338,8 @@ void sub_807FB7C(u8 arg0)
                 if (!(partner->moveState & 0x100) || ((player->charFlags.someIndex) == 2)) {
                     Player_8005380(partner);
                 }
-                player->moveState &= ~0x20;
-                partner->moveState &= -0x21;
+                player->moveState &= ~MOVESTATE_COLLIDING_ENT;
+                partner->moveState &= ~MOVESTATE_COLLIDING_ENT;
                 break;
             case 12:
                 break;
@@ -3492,7 +3492,7 @@ void sub_1C0_807FEB4(AltarEmeraldCutsceneSuperSonic *emeraldsCut)
         case 320: {
             emeraldsCut->unk14 |= 0x10;
             if (--emeraldsCut->unk10 == 0) {
-                gPlayers[PLAYER_1].unkC |= 0x40;
+                gPlayers[PLAYER_1].actions |= PDA_SPIN_JUMP;
                 emeraldsCut->unk14 |= gStageData.buttonConfig.jump;
                 emeraldsCut->unk12 = 0x14A;
             }

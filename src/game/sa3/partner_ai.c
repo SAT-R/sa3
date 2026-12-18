@@ -419,7 +419,8 @@ u32 sub_80B7C1C(Struc_3001150_1C *strc, Player *partner, Player *p)
     u32 var_r1;
     u32 var_r3;
 
-    if ((strc->unk0 == 7) || (partner->moveState & 4) || ((temp_r1 = partner->unkC & 6, (temp_r1 != 2)) && (temp_r1 != 6))) {
+    if ((strc->unk0 == 7) || (partner->moveState & MOVESTATE_IN_AIR)
+        || ((temp_r1 = partner->actions & (PDA_2 | PDA_4), (temp_r1 != 2)) && (temp_r1 != 6))) {
         return 0U;
     }
     temp_r1_2 = strc->unk14;
@@ -469,7 +470,7 @@ u32 sub_80B7CD0(Struc_3001150_1C *strc, Player *partner, Player *p)
     if (strc->unk0 != 9) {
         if (MOVESTATE_IN_AIR & partner->moveState) {
             if (!(partner->moveState & MOVESTATE_80)) {
-                temp_r1_2 = partner->unkC & 0x180;
+                temp_r1_2 = partner->actions & 0x180;
                 if ((((partner->charFlags.character == TAILS) && ((temp_r1_2 == 0) || (temp_r1_2 == 0x180)))
                      || ((partner->charFlags.character == CREAM) && ((temp_r1_2 == 0x100) || (temp_r1_2 == 0x180))))
                     && (strc->unk18 < -Q(16))) {
@@ -508,7 +509,7 @@ u32 sub_80B7D74(Struc_3001150_1C *strc, Player *partner, Player *p)
         return 0U;
     }
     {
-        temp_r2 = partner->unkC & 0x18;
+        temp_r2 = partner->actions & 0x18;
         if (((partner->charFlags.character == SONIC) && ((temp_r2 == 0) || (temp_r2 == 8)))
             || ((partner->charFlags.character == CREAM) && ((temp_r2 == 0) || (temp_r2 == 8) || (temp_r2 == 0x10)))) {
             var_r1_2 = Q(72);
@@ -545,7 +546,7 @@ NONMATCH("asm/non_matching/game/cx__sub_80B7E1C.inc", bool32 sub_80B7E1C(Struc_3
 
     if ((strc->unk0 != 0xF) && (partner->moveState & 4)) {
         if (((0 - ~strc->unk34) | ~strc->unk34) < 0) {
-            temp_r3 = partner->unkC & 0xC000;
+            temp_r3 = partner->actions & 0xC000;
             var_r6 = 0;
             if ((partner->charFlags.character == CREAM) && ((temp_r3 == 0x4000) || (temp_r3 == 0xC000))) {
                 var_r6 = 0x4000;
@@ -616,7 +617,7 @@ bool32 sub_80B7F00(Struc_3001150_1C *strc, Player *partner, Player *p)
     if (strc->unk0 != 18) {
         if (strc->unk0 == 9) {
             if ((partner->moveState & 4) && (((0 - ~strc->unk34) | ~strc->unk34) < 0)) {
-                u32 unkC = (partner->unkC & 0x180);
+                u32 unkC = (partner->actions & 0x180);
                 if (((partner->charFlags.character) == TAILS) && (unkC == 0x180)) {
                     if (ABS(strc->unk14) <= (max = Q(32))) {
                         if (ABS(strc->unk18) <= Q(32)) {
@@ -647,7 +648,7 @@ u32 sub_80B7F90(Struc_3001150_1C *strc, Player *partner, Player *p)
     if ((strc->unk0 != 0x10) && (partner->moveState & 4)) {
         if ((((0 - ~strc->unk34) | ~strc->unk34) < 0) && ((u32)strc->unk1C <= SQUARE(120))) {
             if ((ABS(strc->unk14) <= Q(32)) && (strc->unk18 > 0xFFF)) {
-                u32 unkC = partner->unkC;
+                u32 unkC = partner->actions;
                 if ((((partner->charFlags.character == SONIC)) || (partner->charFlags.character == KNUCKLES)
                      || (partner->charFlags.character == CREAM) || (partner->charFlags.character == AMY))
                     && (unkC & 0x20000)) {
@@ -679,7 +680,7 @@ u32 sub_80B8034(Struc_3001150_1C *strc, Player *partner, Player *p)
         temp_r1 = ~strc->unk34;
         if ((((0 - temp_r1) | temp_r1) < 0) && ((u32)strc->unk1C <= SQUARE(120))) {
             if ((ABS(strc->unk14) <= (max = Q(32))) && (strc->unk18 <= -Q(16))) {
-                s32 unkC = partner->unkC;
+                s32 unkC = partner->actions;
                 if ((partner->charFlags.character == SONIC) && (unkC & 0x10000)) {
                     temp_r0 = PseudoRandom32();
                     var_r1 = 0;
@@ -705,7 +706,7 @@ u32 sub_80B80C8(Struc_3001150_1C *strc, Player *partner, Player *p)
     u32 var_r3;
 
     if ((strc->unk0 != 0xC) && (partner->moveState & 4)) {
-        u32 unkC = partner->unkC;
+        u32 unkC = partner->actions;
         if ((partner->charFlags.character == SONIC) && (unkC & 0x10000) && ((u32)strc->unk1C <= SQUARE(120))) {
             if ((ABS(strc->unk14) <= 0x2000) && (strc->unk18 <= -Q(16))) {
                 temp_r1 = partner->qSpeedAirY;
@@ -740,7 +741,7 @@ u32 sub_80B8168(Struc_3001150_1C *strc, Player *partner, Player *p)
     u32 var_r3;
 
     if ((strc->unk0 != 0xD) && (partner->moveState & 4)) {
-        temp_r2 = partner->unkC & 0x180;
+        temp_r2 = partner->actions & 0x180;
         if ((partner->charFlags.character == KNUCKLES) && ((temp_r2 == 0x80) || (temp_r2 == 0x100) || (temp_r2 == 0x180))) {
             if (ABS(strc->unk14) >= +Q(80)) {
                 if (temp_r2 == 0x180) {
@@ -1531,7 +1532,7 @@ bool32 sub_80B9024(Struc_3001150_1C *strc, Player *partner, Player *p)
     if (strc->unk0 != 10) {
         if (4 & partner->moveState) {
             if (!(partner->moveState & 0x80)) {
-                u32 unkC = (partner->unkC & 0x180);
+                u32 unkC = (partner->actions & 0x180);
 
                 if (((partner->charFlags.character) == CREAM) && (unkC == 0x80) && (strc->unk18 < -Q(8))) {
                     temp_r1_2 = partner->qSpeedAirY;
@@ -1569,7 +1570,7 @@ bool32 sub_80B90B4(Struc_3001150_1C *strc, Player *partner, Player *p)
     if (strc->unk0 != 0xB) {
         if (4 & partner->moveState) {
             if (!(partner->moveState & 0x80)) {
-                u32 unkC = (partner->unkC & 0xC000);
+                u32 unkC = (partner->actions & 0xC000);
 
                 if (((partner->charFlags.character) == 4) && (unkC == 0x4000) && (strc->unk18 < -Q(8))) {
                     temp_r1_2 = partner->qSpeedAirY;

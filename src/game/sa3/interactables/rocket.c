@@ -294,7 +294,7 @@ NONMATCH("asm/non_matching/game/interactables/rocket__Task_8045F48.inc", void Ta
                     p->sprColliding = NULL;
                     p->qSpeedAirY = 0;
                     p->qSpeedAirX = 0;
-                    if (p->unkC & 0x40) {
+                    if (p->actions & PDA_SPIN_JUMP) {
                         SetPlayerCallback(p, Player_Shared_SpinJumpInit);
                         var_sl = temp_r5 >> 8;
                         var_sb = temp_r6 >> 8;

@@ -94,7 +94,8 @@ void Task_Booster(void)
                 p->unk99 = 0;
                 p->qCamOffsetY = Q(0);
 
-                if ((CURRENT_GAME_MODE != GAME_MODE_MP_SINGLE_PACK) && (p->unkC & 0x1) && !(p->moveState & MOVESTATE_TAG_ACTION_CHARGED)) {
+                if ((CURRENT_GAME_MODE != GAME_MODE_MP_SINGLE_PACK) && (p->actions & PDA_1)
+                    && !(p->moveState & MOVESTATE_TAG_ACTION_CHARGED)) {
                     Player_BoostModeEngage(p);
 
                     qGroundSpeed = Q(12);

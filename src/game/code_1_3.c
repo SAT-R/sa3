@@ -22,33 +22,7 @@
 #include "constants/songs.h"
 #include "constants/tilemaps.h"
 
-/* TODO: Cleanup declarations and *possibly* split this module.
-         (but not before documenting what all this is!) */
-
-void TaskDestructor_805332C(Task *t);
-void sub_8053440(Strc_220_sub_8053128 *strc220);
-void Task_220_805374C(void);
-void Task_220_8053B28(void);
-void Task_220_8053BAC(void);
-void Task_220_8053C70(void);
-void Task_220_8053DEC(void);
-void Task_220_8053EA4(void);
-void Task_220_8053FB8(void);
-void Task_220_8054514(void);
-void Task_2A4_8054EB8(void);
-void sub_8055614(Strc_2A4_8053284 *strc);
-void Task_10_8055DA8(void);
-void Task_220_80540EC(void);
-void Task_220_8054208(void);
-void Task_220_805429C(void);
-void Task_220_80543F8(void);
-void Task_220_805448C(void);
-void sub_80545E0(u8 paramA, u8 paramB);
-
-extern s16 sub_802610C(void);
-extern void sub_802613C(void);
-extern void sub_8000414(u16 stageId);
-extern ColorRaw sub_80C4C0C(ColorRaw color);
+/* TODO: Cleanup declarations and *possibly* split this module after documenting proc names. */
 
 typedef struct {
     /* 0x00 */ ScreenFade fade;
@@ -80,12 +54,28 @@ typedef struct {
     /* 0x09 */ int_vcount winMaxY;
 } Strc_sub_80561E8;
 
+extern s16 sub_802610C(void);
+extern void sub_802613C(void);
+extern void sub_8000414(u16 stageId);
+extern ColorRaw sub_80C4C0C(ColorRaw color);
+
 void sub_8053284(s32 unused0, s32 unused1, s32 unused2, s32 unused3);
 void TaskDestructor_805332C(Task *t);
+void sub_8053440(Strc_220_sub_8053128 *strc220);
 void Task_220_805374C(void);
+void Task_220_8053B28(void);
+void Task_220_8053BAC(void);
 void Task_220_8053C70(void);
 void Task_220_8053DEC(void);
-void sub_8054514(void);
+void Task_220_8053EA4(void);
+void Task_220_8053FB8(void);
+void Task_220_80540EC(void);
+void Task_220_8054208(void);
+void Task_220_805429C(void);
+void Task_220_80543F8(void);
+void Task_220_805448C(void);
+void Task_220_8054514(void);
+void sub_80545E0(u8 paramA, u8 paramB);
 void Task_274_8054678(void);
 void Task_274_80546F8(void);
 void Task_274_80547DC(void);
@@ -770,7 +760,7 @@ void Task_220_8053DEC(void)
     Task_220_805448C();
     if ((s32)strc->unk16C > 0xFF) {
         strc->unk16C = 0;
-        gCurTask->main = (void (*)())Task_220_8053EA4;
+        gCurTask->main = Task_220_8053EA4;
     }
 }
 
@@ -840,7 +830,7 @@ void Task_220_8053FB8(void)
             strc->sprCheese.variant = gUnknown_080D1C48[CINDEX_CHEESE][3][1];
             strc->sprCheese.frameFlags |= 0x20 | (strc->cheeseSpriteIndex - 1);
         }
-        gCurTask->main = (void (*)())Task_220_80540EC;
+        gCurTask->main = Task_220_80540EC;
     }
 }
 
@@ -903,7 +893,7 @@ void Task_220_8054208(void)
 
     if (++strc->unk16C > 0x1D) {
         strc->unk16C = 0;
-        gCurTask->main = (void (*)())Task_220_805429C;
+        gCurTask->main = Task_220_805429C;
     }
 }
 
