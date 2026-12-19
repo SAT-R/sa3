@@ -622,7 +622,7 @@ s32 sub_8037144(Player *p, Sprite *s, s16 worldX, s16 worldY, u16 arg4, s16 arg5
     temp_r1 = ((temp_r2 * sinVal * 4) >> 16);
     temp_r3 = worldY + temp_r1;
 
-    if (MOVESTATE_2 & p->moveState) {
+    if (p->moveState & MOVESTATE_2) {
         var_r0 = Q(temp_r3 - 0xB);
     } else {
         var_r0 = Q(temp_r3 - 0x10);

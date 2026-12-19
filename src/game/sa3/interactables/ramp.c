@@ -72,7 +72,7 @@ u8 sub_8031BAC(Player *p)
     if (!(p->moveState & MOVESTATE_COLLIDING_ENT) || (p->sprColliding == NULL) || (p->sprColliding->anim != ANIM_RAMP)
         || (p->sprColliding->variant > 1)) {
         return 0;
-    } else if (p->charFlags.state0_subCount <= 1) {
+    } else if (p->charFlags.runPattern <= 1) {
         return 1;
     } else if (p->sprColliding->frameFlags & SPRITE_FLAG(X_FLIP, 1)) {
         if (p->qSpeedGround > 0) {
@@ -152,7 +152,7 @@ NONMATCH("asm/non_matching/game/interactables/ramp__sub_8031C10.inc", void sub_8
                 }
                 // _08031D8C
 
-                if ((p->charFlags.state0_subCount > 1)
+                if ((p->charFlags.runPattern > 1)
                     && (((I(p->qWorldX) < worldX) && param0 && (p->qSpeedGround < 0))
                         || ((I(p->qWorldX) > worldX) && !param0 && (p->qSpeedGround > 0)))) {
                     // _08031DCC
@@ -245,7 +245,7 @@ NONMATCH("asm/non_matching/game/interactables/ramp__sub_8031C10.inc", void sub_8
             }
             // _08031FB8
 
-            if ((p->keyInput2 & gStageData.buttonConfig.jump) && (p->charFlags.state0_subCount > 1)) {
+            if ((p->keyInput2 & gStageData.buttonConfig.jump) && (p->charFlags.runPattern > 1)) {
                 if (ramp->unk39 == 0) {
                     if (p->qSpeedGround > 0) {
                         if (ramp->worldX >= I(p->qWorldX)) {

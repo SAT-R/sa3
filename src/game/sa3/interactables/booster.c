@@ -94,7 +94,7 @@ void Task_Booster(void)
                 p->unk99 = 0;
                 p->qCamOffsetY = Q(0);
 
-                if ((CURRENT_GAME_MODE != GAME_MODE_MP_SINGLE_PACK) && (p->actions & PDA_1)
+                if ((CURRENT_GAME_MODE != GAME_MODE_MP_SINGLE_PACK) && (p->actions & PDA_RING_SPEED_FACTOR)
                     && !(p->moveState & MOVESTATE_TAG_ACTION_CHARGED)) {
                     Player_BoostModeEngage(p);
 
