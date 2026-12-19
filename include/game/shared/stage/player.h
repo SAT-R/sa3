@@ -394,7 +394,39 @@ typedef enum {
     /* 308 */ PAS_COUNT
 } EPlayerAnimStatesSA3;
 
+// PDA_NONE:              No effects. Only set when Player and Partner are the same Character.
+// PDA_2:                 ???
+// PDA_4:                 ???
+// PDA_8:                 ???
+// PDA_10:                ???
+// PDA_20:                ???
 // PDA_RING_SPEED_FACTOR: Faster acceleration once more rings get collected. (Player_SetRingSpeedFactor() for details)
+// PDA_SPIN_JUMP:         Curl into a ball when jumping
+// PDA_80:                ???
+// PDA_100:               ???
+// PDA_200:               ???
+// PDA_400:               ???
+// PDA_800:               ???
+// PDA_1000:              ???
+// PDA_2000:              ???
+// PDA_4000:              ???
+// PDA_8000:              ???
+// PDA_10000:             ???
+// PDA_20000:             ???
+// PDA_40000:             ???
+// PDA_80000:             ???
+// PDA_100000:            ???
+// PDA_200000:            ???
+// PDA_400000:            ???
+// PDA_800000:            ???
+// PDA_1000000:           ???
+// PDA_2000000:           ???
+// PDA_4000000:           ???
+// PDA_8000000:           ???
+// PDA_10000000:          ???
+// PDA_20000000:          ???
+// PDA_40000000:          ???
+// PDA_80000000:          ???
 typedef enum {
     PDA_NONE = 0,
     PDA_RING_SPEED_FACTOR = 0x1,
@@ -433,30 +465,35 @@ typedef enum {
 
 // Default bits for the following Player-Partner combinations:
 // Player: Sonic
+#define PDAS_SONIC_SONIC    (PDA_NONE)
 #define PDAS_SONIC_CREAM    (PDA_RING_SPEED_FACTOR | PDA_2 | PDA_SPIN_JUMP | PDA_100 | PDA_200 | PDA_40000)
 #define PDAS_SONIC_TAILS    (PDA_RING_SPEED_FACTOR | PDA_2 | PDA_SPIN_JUMP | PDA_800000)
 #define PDAS_SONIC_KNUCKLES (PDA_RING_SPEED_FACTOR | PDA_2 | PDA_8 | PDA_SPIN_JUMP | PDA_8000 | PDA_10000 | PDA_20000)
 #define PDAS_SONIC_AMY      (PDA_RING_SPEED_FACTOR | PDA_2 | PDA_8 | PDA_10 | PDA_2000 | PDA_4000)
 // Player: Cream
 #define PDAS_CREAM_SONIC    (PDA_RING_SPEED_FACTOR | PDA_2 | PDA_8 | PDA_SPIN_JUMP | PDA_100 | PDA_8000 | PDA_80000)
+#define PDAS_CREAM_CREAM    (PDA_NONE)
 #define PDAS_CREAM_TAILS    (PDA_2 | PDA_SPIN_JUMP | PDA_80 | PDA_4000)
 #define PDAS_CREAM_KNUCKLES (PDA_2 | PDA_10 | PDA_SPIN_JUMP | PDA_80 | PDA_100 | PDA_4000 | PDA_8000)
 #define PDAS_CREAM_AMY      (PDA_2 | PDA_8 | PDA_10 | PDA_100 | PDA_2000 | PDA_4000 | PDA_20000 | PDA_800000)
 // Player: Tails
 #define PDAS_TAILS_SONIC    (PDA_RING_SPEED_FACTOR | PDA_2 | PDA_SPIN_JUMP | PDA_200000 | PDA_800000)
 #define PDAS_TAILS_CREAM    (PDA_2 | PDA_SPIN_JUMP | PDA_100 | PDA_200 | PDA_200000)
+#define PDAS_TAILS_TAILS    (PDA_NONE)
 #define PDAS_TAILS_KNUCKLES (PDA_2 | PDA_8 | PDA_SPIN_JUMP | PDA_80 | PDA_8000 | PDA_400000)
 #define PDAS_TAILS_AMY      (PDA_2 | PDA_8 | PDA_10 | PDA_80 | PDA_100 | PDA_2000 | PDA_4000 | PDA_200000)
 // Player: Knuckles
-#define PDAS_KNUCKLES_SONIC (PDA_RING_SPEED_FACTOR | PDA_2 | PDA_SPIN_JUMP | PDA_100 | PDA_800 | PDA_100000)
-#define PDAS_KNUCKLES_CREAM (PDA_2 | PDA_SPIN_JUMP | PDA_80 | PDA_400 | PDA_800 | PDA_100000)
-#define PDAS_KNUCKLES_TAILS (PDA_2 | PDA_8 | PDA_SPIN_JUMP | PDA_80 | PDA_100 | PDA_800 | PDA_100000)
-#define PDAS_KNUCKLES_AMY   (PDA_2 | PDA_8 | PDA_10 | PDA_80 | PDA_1000 | PDA_2000 | PDA_4000 | PDA_20000 | PDA_100000)
+#define PDAS_KNUCKLES_SONIC    (PDA_RING_SPEED_FACTOR | PDA_2 | PDA_SPIN_JUMP | PDA_100 | PDA_800 | PDA_100000)
+#define PDAS_KNUCKLES_CREAM    (PDA_2 | PDA_SPIN_JUMP | PDA_80 | PDA_400 | PDA_800 | PDA_100000)
+#define PDAS_KNUCKLES_TAILS    (PDA_2 | PDA_8 | PDA_SPIN_JUMP | PDA_80 | PDA_100 | PDA_800 | PDA_100000)
+#define PDAS_KNUCKLES_KNUCKLES (PDA_NONE)
+#define PDAS_KNUCKLES_AMY      (PDA_2 | PDA_8 | PDA_10 | PDA_80 | PDA_1000 | PDA_2000 | PDA_4000 | PDA_20000 | PDA_100000)
 // Player: Amy
 #define PDAS_AMY_SONIC    (PDA_RING_SPEED_FACTOR | PDA_2 | PDA_8 | PDA_10 | PDA_100 | PDA_2000 | PDA_4000 | PDA_SPIN_JUMP | 0x20000)
 #define PDAS_AMY_CREAM    (PDA_4 | PDA_8 | PDA_10 | PDA_80 | PDA_100 | PDA_2000 | PDA_4000 | PDA_800000)
 #define PDAS_AMY_TAILS    (PDA_4 | PDA_8 | PDA_10 | PDA_80 | PDA_100 | PDA_2000 | PDA_8000)
 #define PDAS_AMY_KNUCKLES (PDA_2 | PDA_4 | PDA_20 | PDA_2000 | PDA_4000 | PDA_20000)
+#define PDAS_AMY_AMY      (PDA_NONE)
 // Single Pak Multiplayer:
 #define PDAS_MP_SINGLEPAK (PDA_2 | PDA_SPIN_JUMP)
 

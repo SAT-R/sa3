@@ -12914,7 +12914,7 @@ void EnablePartnerDependedActions(Player *p, eCharacter charIndexPlayer, eCharac
 {
     EPartnerDependendActions actions[NUM_CHARACTERS][NUM_CHARACTERS] = {
         [SONIC] = {
-             [SONIC] = PDA_NONE,   
+             [SONIC] = PDAS_SONIC_SONIC,   
              [CREAM] = PDAS_SONIC_CREAM,
              [TAILS] = PDAS_SONIC_TAILS,
              [KNUCKLES] = PDAS_SONIC_KNUCKLES,
@@ -12922,31 +12922,31 @@ void EnablePartnerDependedActions(Player *p, eCharacter charIndexPlayer, eCharac
         },
         [CREAM] = {
             [SONIC] = PDAS_CREAM_SONIC,
-            [CREAM] = PDA_NONE,
+            [CREAM] = PDAS_CREAM_CREAM,
             [TAILS] = PDAS_CREAM_TAILS,
             [KNUCKLES] = PDAS_CREAM_KNUCKLES,
             [AMY] = PDAS_CREAM_AMY,
         },
         [TAILS] = {
-            [SONIC] = PDAS_TAILS_SONIC ,
-            [CREAM] = PDAS_TAILS_CREAM ,
-            [TAILS] = PDA_NONE,
-            [KNUCKLES] = PDAS_TAILS_KNUCKLES ,
-            [AMY] = PDAS_TAILS_AMY ,
+            [SONIC] = PDAS_TAILS_SONIC,
+            [CREAM] = PDAS_TAILS_CREAM,
+            [TAILS] = PDAS_TAILS_TAILS,
+            [KNUCKLES] = PDAS_TAILS_KNUCKLES,
+            [AMY] = PDAS_TAILS_AMY,
         },
         [KNUCKLES] = {
-            [SONIC] = PDAS_KNUCKLES_SONIC ,
-            [CREAM] = PDAS_KNUCKLES_CREAM ,
-            [TAILS] = PDAS_KNUCKLES_TAILS ,
-            [AMY] = PDAS_KNUCKLES_AMY   ,
-            [KNUCKLES] = PDA_NONE,
+            [SONIC] = PDAS_KNUCKLES_SONIC,
+            [CREAM] = PDAS_KNUCKLES_CREAM,
+            [TAILS] = PDAS_KNUCKLES_TAILS,
+            [KNUCKLES] = PDAS_KNUCKLES_KNUCKLES,
+            [AMY] = PDAS_KNUCKLES_AMY,
         },
         [AMY] =  {
-            [SONIC] = PDAS_AMY_SONIC ,
-            [CREAM] = PDAS_AMY_CREAM ,
-            [TAILS] = PDAS_AMY_TAILS ,
-            [KNUCKLES] = PDAS_AMY_KNUCKLES ,
-            [AMY] = PDA_NONE,
+            [SONIC] = PDAS_AMY_SONIC,
+            [CREAM] = PDAS_AMY_CREAM,
+            [TAILS] = PDAS_AMY_TAILS,
+            [KNUCKLES] = PDAS_AMY_KNUCKLES,
+            [AMY] = PDAS_AMY_AMY,
         }
     };
 
