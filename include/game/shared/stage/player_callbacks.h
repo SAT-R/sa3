@@ -416,15 +416,15 @@ extern void sub_801D978(Player *p);
 extern void Player_801DF18(Player *p);
 extern void Player_Amy_LeapInit(Player *p);
 extern void Player_Amy_801E038(Player *p);
-extern void Player_Amy_InitSpinDash(Player *p);
+extern void Player_Amy_SpinDashInit(Player *p);
 extern void sub_801E69C(Player *p);
-extern void sub_801E6F4(Player *p);
-extern void sub_801E758(Player *p);
+extern void Player_Amy_MidAirHammerAttackInit(Player *p);
+extern void Player_Amy_MidAirHammerJumpInit(Player *p);
 extern void Player_Amy_HammerSwirlInit(Player *);
-extern void sub_801E2E4(Player *p);
+extern void Player_Amy_MidAirHammerAttackUpdate(Player *p);
 extern void Player_Amy_UnusedDoubleJump(Player *p);
-extern void sub_801E358(Player *p);
-extern void sub_801E888(Player *p);
+extern void Player_Amy_MidAirHammerJumpUpdate(Player *p);
+extern void Player_Amy_HammerJumpInit(Player *p);
 extern void Player_Amy_InitFloatingFall(Player *p);
 extern void sub_801E980(Player *p);
 extern void Player_Amy_HammerSwirlUpdate(Player *p);
@@ -556,10 +556,10 @@ void sub_801DC34(Player *p); /* static */
 void sub_801EA44(Player *p); /* extern */
 void sub_801EA9C(Player *p); /* extern */
 void sub_801EB94(Player *p); /* extern */
-void sub_801E120(Player *p); /* static */
+void Player_Amy_SpinDashUpdate(Player *p); /* static */
 void sub_801E4C0(Player *p); /* static */
 
-void sub_801E2E4(Player *p);
+void Player_Amy_MidAirHammerAttackUpdate(Player *p);
 
 extern void sub_8019B4C(Player *p);
 

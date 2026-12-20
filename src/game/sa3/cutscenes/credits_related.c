@@ -4268,7 +4268,7 @@ void Task_90_80A8BAC(void)
     u8 temp_r0;
     CreditsRelated90 *strc90 = TASK_DATA(gCurTask);
 
-    switch (strc90->unk1) { /* irregular */
+    switch (strc90->unk1) {
         case 2:
             var_r3 = 0x168;
             break;

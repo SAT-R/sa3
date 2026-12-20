@@ -443,8 +443,8 @@ typedef enum {
     PDA_800 = 0x800,
     PDA_1000 = 0x1000,
     PDA_2000 = 0x2000,
-    PDA_4000 = 0x4000,
-    PDA_8000 = 0x8000,
+    PDA_4000 = 0x4000, // Amy+Knuckles: Mid-Air Hammer Attack
+    PDA_8000 = 0x8000, // Amy+Tails:    Mid-Air Hammer Jump
     PDA_10000 = 0x10000,
     PDA_20000 = 0x20000,
     PDA_40000 = 0x40000,

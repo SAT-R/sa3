@@ -1703,7 +1703,7 @@ u8 sub_807D9B4(HyperEggRobo *boss, u8 param1)
     u8 var_r3;
 
     var_r3 = 0;
-    switch (param1) { /* irregular */
+    switch (param1) {
         case 0:
             if ((boss->pos144[0].unk16 == 0x3E8) && (boss->pos144[1].unk16 == boss->pos144[0].unk16)) {
                 var_r3 = 1;

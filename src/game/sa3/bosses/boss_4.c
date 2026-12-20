@@ -2412,7 +2412,7 @@ void sub_8071968(EggCube *boss, u8 param1)
     Sprite *s = &boss->sprD0;
 
     s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
-    switch (param1) { /* irregular */
+    switch (param1) {
         case 0:
             s->anim = 0x4CB;
             s->variant = 0;
