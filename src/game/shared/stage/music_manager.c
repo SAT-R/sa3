@@ -144,7 +144,7 @@ NONMATCH("asm/non_matching/game/shared/stage/smm__Task_StageMusicManager.inc", v
                 if ((songHeader == gSongTable[MUS_DROWNING].header) && (gMPlayInfo_BGM.status & MUSICPLAYER_STATUS_TRACK)
                     && !(gMPlayInfo_BGM.status & MUSICPLAYER_STATUS_PAUSE)) {
                     // TODO MATCH: the 2nd half gets optimized out, but wasn't in the original :(
-                    if (!(moveState & MOVESTATE_80) || (p->unk56 == 14 && p->unk57 == 60)) {
+                    if (!(moveState & MOVESTATE_UNDERWATER) || (p->unk56 == 14 && p->unk57 == 60)) {
                         m4aSongNumStop(MUS_DROWNING);
                     }
                     gMusicManagerState.unk2 = 0;

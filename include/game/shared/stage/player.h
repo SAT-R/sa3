@@ -564,7 +564,7 @@ typedef struct PlayerUnk148_C {
 typedef struct PlayerUnk148_D {
     u8 unk0[0x8];
     u16 unk8;
-    s16 someAnim0;
+    EPlayerAnimStatesSA3 stateId;
     Sprite s;
 } PlayerUnk148_D;
 typedef union PlayerUnk148 {

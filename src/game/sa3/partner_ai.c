@@ -466,7 +466,7 @@ u32 sub_80B7CD0(Struc_3001150_1C *strc, Player *partner, Player *p)
 
     if (strc->unk0 != 9) {
         if (MOVESTATE_IN_AIR & partner->moveState) {
-            if (!(partner->moveState & MOVESTATE_80)) {
+            if (!(partner->moveState & MOVESTATE_UNDERWATER)) {
                 s32 actions = partner->actions & (PDA_80 | PDA_100);
                 if ((((partner->charFlags.character == TAILS) && ((actions == 0) || (actions == (PDA_80 | PDA_100))))
                      || ((partner->charFlags.character == CREAM) && ((actions == PDA_100) || (actions == (PDA_80 | PDA_100)))))
@@ -1497,7 +1497,7 @@ bool32 sub_80B9024(Struc_3001150_1C *strc, Player *partner, Player *p)
 
     if (strc->unk0 != 10) {
         if (4 & partner->moveState) {
-            if (!(partner->moveState & MOVESTATE_80)) {
+            if (!(partner->moveState & MOVESTATE_UNDERWATER)) {
                 u32 actions = (partner->actions & (PDA_80 | PDA_100));
 
                 if (((partner->charFlags.character) == CREAM) && (actions == PDA_80) && (strc->unk18 < -Q(8))) {
@@ -1532,7 +1532,7 @@ bool32 sub_80B90B4(Struc_3001150_1C *strc, Player *partner, Player *p)
 {
     if (strc->unk0 != 0xB) {
         if (partner->moveState & MOVESTATE_IN_AIR) {
-            if (!(partner->moveState & MOVESTATE_80)) {
+            if (!(partner->moveState & MOVESTATE_UNDERWATER)) {
                 u32 actions = (partner->actions & (PDA_4000 | PDA_8000));
 
                 if (((partner->charFlags.character) == 4) && (actions == PDA_4000) && (strc->unk18 < -Q(8))) {
