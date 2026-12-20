@@ -1748,7 +1748,7 @@ NONMATCH("asm/non_matching/game/sa3/bosses/boss_2__sub_806C6FC.inc", u32 sub_806
         boss->unk3C = 0x600;
     }
     boss->unk4 += boss->unk3C;
-    return 0U;
+    return 0;
 }
 END_NONMATCH
 
@@ -2166,7 +2166,7 @@ bool32 sub_806CF70(EggWheeler *boss)
         boss->unk44 += ((s8)(u8)boss->unk24 * 4);
         boss->unk3C += boss->unk44;
         boss->unk4 += boss->unk3C;
-        return 0U;
+        return 0;
     }
 }
 
@@ -2182,7 +2182,7 @@ NONMATCH("asm/non_matching/game/sa3/bosses/boss_2__sub_806CFD4.inc", bool32 sub_
         return 1U;
     }
     boss->unk4 = Q(gCamera.y) + y;
-    return 0U;
+    return 0;
 }
 END_NONMATCH
 

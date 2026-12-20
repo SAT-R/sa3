@@ -1269,7 +1269,7 @@ NONMATCH("asm/non_matching/game/sa3/options/nes__sub_8092F60.inc", u32 sub_8092F
         goto loop_19;
     }
 block_32:
-    return 0U;
+    return 0;
 }
 END_NONMATCH
 
@@ -1385,7 +1385,7 @@ NONMATCH("asm/non_matching/game/sa3/options/nes__sub_80930B8.inc", u32 sub_80930
             }
         } while (var_r7 == 0);
     }
-    return 0U;
+    return 0;
 }
 END_NONMATCH
 
@@ -1680,7 +1680,7 @@ u32 sub_8093784(NameEntryScreen *nes)
         nes->qUnk4C = 0;
         return 1U;
     }
-    return 0U;
+    return 0;
 }
 
 void sub_80937DC(NameEntryScreen *nes)

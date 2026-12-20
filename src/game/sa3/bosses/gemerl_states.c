@@ -297,7 +297,7 @@ bool32 Gemerl_State_5(Gemerl *gemerl)
     }
 
     sub_8067A64(gemerl);
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_6(Gemerl *gemerl)
@@ -338,7 +338,7 @@ bool32 Gemerl_State_6(Gemerl *gemerl)
     }
 
     sub_8067A64(gemerl);
-    return 0U;
+    return 0;
 }
 
 // TODO: Fake-match
@@ -428,7 +428,7 @@ bool32 Gemerl_State_51(Gemerl *gemerl)
         } break;
     }
 
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_8(Gemerl *gemerl)
@@ -514,7 +514,7 @@ u32 Gemerl_State_20(Gemerl *gemerl)
         m4aSongNumStart(SE_231);
     }
     sub_8067B94(gemerl, 0);
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_21(Gemerl *gemerl)
@@ -557,7 +557,7 @@ bool32 Gemerl_State_21(Gemerl *gemerl)
         }
     }
     sub_8067B94(gemerl, 0);
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_25(Gemerl *gemerl)
@@ -696,7 +696,7 @@ bool32 Gemerl_State_29(Gemerl *gemerl)
             }
         }
     }
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_33(Gemerl *gemerl)
@@ -960,7 +960,7 @@ bool32 Gemerl_State_44(Gemerl *gemerl)
         tf->rotation = 0;
         gemerl->qSomeY += Q(8);
     }
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_47(Gemerl *gemerl)
@@ -1405,7 +1405,7 @@ void sub_8067EA0(u8 *unknown)
 bool32 Gemerl_State_0(Gemerl *gemerl)
 {
     Gemerl_SwitchStateAfterDelay(gemerl, 1);
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_1(Gemerl *gemerl)
@@ -1427,7 +1427,7 @@ bool32 Gemerl_State_1(Gemerl *gemerl)
         }
     }
     sub_8067ACC(gemerl);
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_2(Gemerl *gemerl)
@@ -1449,7 +1449,7 @@ bool32 Gemerl_State_2(Gemerl *gemerl)
         }
     }
     sub_8067ACC(gemerl);
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_49(Gemerl *gemerl)
@@ -1461,7 +1461,7 @@ bool32 Gemerl_State_49(Gemerl *gemerl)
         sub_8067590(gemerl);
     }
     sub_8067ACC(gemerl);
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_3(Gemerl *gemerl)
@@ -1479,7 +1479,7 @@ bool32 Gemerl_State_3(Gemerl *gemerl)
         sub_8068AAC(gemerl);
         sub_8067590(gemerl);
     }
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_4(Gemerl *gemerl)
@@ -1491,7 +1491,7 @@ bool32 Gemerl_State_4(Gemerl *gemerl)
             Gemerl_SwitchState(gemerl, 8);
         }
     }
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_52(Gemerl *gemerl)
@@ -1505,7 +1505,7 @@ bool32 Gemerl_State_52(Gemerl *gemerl)
     if (!(gStageData.timer & 0x3F)) {
         m4aSongNumStart(SE_548);
     }
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_53(Gemerl *gemerl)
@@ -1513,10 +1513,10 @@ bool32 Gemerl_State_53(Gemerl *gemerl)
     if (sub_8068984(gemerl, 0x200) == 1) {
         Gemerl_SwitchState(gemerl, 0x33);
     }
-    return 0U;
+    return 0;
 }
 
-bool32 Gemerl_State_54(Gemerl *gemerl) { return 0U; }
+bool32 Gemerl_State_54(Gemerl *gemerl) { return 0; }
 
 bool32 Gemerl_State_7(Gemerl *gemerl)
 {
@@ -1534,7 +1534,7 @@ bool32 Gemerl_State_7(Gemerl *gemerl)
     } else {
         sub_806773C(gemerl);
     }
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_50(Gemerl *gemerl)
@@ -1545,7 +1545,7 @@ bool32 Gemerl_State_50(Gemerl *gemerl)
     } else {
         sub_806773C(gemerl);
     }
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_9(Gemerl *gemerl)
@@ -1569,7 +1569,7 @@ bool32 Gemerl_State_9(Gemerl *gemerl)
             }
         }
     }
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_10_12_14(Gemerl *gemerl)
@@ -1630,7 +1630,7 @@ bool32 Gemerl_State_18(Gemerl *gemerl)
         sub_8068AAC(gemerl);
         sub_8067590(gemerl);
     }
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_19(Gemerl *gemerl)
@@ -1645,7 +1645,7 @@ bool32 Gemerl_State_19(Gemerl *gemerl)
         sub_8068AAC(gemerl);
         sub_8067590(gemerl);
     }
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_22(Gemerl *gemerl)
@@ -1662,7 +1662,7 @@ bool32 Gemerl_State_22(Gemerl *gemerl)
         sub_8068A38(gemerl, 0, 1);
         m4aSongNumStop(SE_231);
     }
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_23(Gemerl *gemerl)
@@ -1688,7 +1688,7 @@ bool32 Gemerl_State_23(Gemerl *gemerl)
 
     sub_8067B94(gemerl, 0);
     sub_8067A64(gemerl);
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_24(Gemerl *gemerl)
@@ -1705,7 +1705,7 @@ bool32 Gemerl_State_24(Gemerl *gemerl)
         sub_8068AAC(gemerl);
         sub_8067590(gemerl);
     }
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_26(Gemerl *gemerl)
@@ -1729,7 +1729,7 @@ bool32 Gemerl_State_26(Gemerl *gemerl)
         sub_8068AAC(gemerl);
         sub_8067590(gemerl);
     }
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_27(Gemerl *gemerl)
@@ -1762,14 +1762,14 @@ bool32 Gemerl_State_27(Gemerl *gemerl)
             }
         }
     }
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_30(Gemerl *gemerl)
 {
     Gemerl_SwitchStateAfterDelay(gemerl, 0x32);
     sub_8067A64(gemerl);
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_31(Gemerl *gemerl)
@@ -1780,7 +1780,7 @@ bool32 Gemerl_State_31(Gemerl *gemerl)
     } else {
         sub_806773C(gemerl);
     }
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_32(Gemerl *gemerl)
@@ -1797,7 +1797,7 @@ bool32 Gemerl_State_32(Gemerl *gemerl)
         sub_8068AAC(gemerl);
         sub_8067590(gemerl);
     }
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_37(Gemerl *gemerl)
@@ -1812,13 +1812,13 @@ bool32 Gemerl_State_37(Gemerl *gemerl)
         sub_8068AAC(gemerl);
         sub_8067590(gemerl);
     }
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_38(Gemerl *gemerl)
 {
     Gemerl_SwitchStateAfterDelay(gemerl, 0x32);
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_41(Gemerl *gemerl)
@@ -1832,7 +1832,7 @@ bool32 Gemerl_State_41(Gemerl *gemerl)
         gemerl->qSomeY += 0x800;
     }
     sub_8067B94(gemerl, 0);
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_42(Gemerl *gemerl)
@@ -1843,7 +1843,7 @@ bool32 Gemerl_State_42(Gemerl *gemerl)
         gemerl->qSomeX = ((s32)(gCamera.minX + gCamera.maxX) >> 1) << 8;
         Gemerl_SwitchState(gemerl, 0x2B);
     }
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_43(Gemerl *gemerl)
@@ -1856,7 +1856,7 @@ bool32 Gemerl_State_43(Gemerl *gemerl)
             s->variant += 1;
         }
     }
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_45(Gemerl *gemerl)
@@ -1872,7 +1872,7 @@ bool32 Gemerl_State_45(Gemerl *gemerl)
         }
         gemerl->qSomeX = var_r0 << 8;
     }
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_46(Gemerl *gemerl)
@@ -1880,13 +1880,13 @@ bool32 Gemerl_State_46(Gemerl *gemerl)
     if (Gemerl_SwitchStateAfterDelay(gemerl, 0x2F) != 0) {
         gemerl->qSomeY += 0xFFFFF800;
     }
-    return 0U;
+    return 0;
 }
 
 bool32 Gemerl_State_48(Gemerl *gemerl)
 {
     Gemerl_SwitchStateAfterDelay(gemerl, 0x32);
-    return 0U;
+    return 0;
 }
 
 void TaskDestructor_Gemerl(Task *t)

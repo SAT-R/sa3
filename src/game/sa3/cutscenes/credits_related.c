@@ -2166,7 +2166,7 @@ bool32 sub_80A6370(CreditsRelated150 *strc150)
         s->frameFlags |= 0x400;
         strc150->unk14 += Q(2);
         if (strc150->unk14 < Q(r0)) {
-            return 0U;
+            return 0;
         } else {
             strc150->unk14 = Q(r0);
             return 1U;
@@ -2179,7 +2179,7 @@ bool32 sub_80A6370(CreditsRelated150 *strc150)
         s->frameFlags &= ~0x400;
         strc150->unk14 -= Q(2);
         if (strc150->unk14 > Q(r0)) {
-            return 0U;
+            return 0;
         } else {
             strc150->unk14 = Q(r0);
             return 1U;
@@ -2200,7 +2200,7 @@ bool32 sub_80A63FC(CreditsRelated150 *strc150)
         s->frameFlags |= 0x400;
         strc150->unk1C += Q(1);
         if (strc150->unk1C < Q(r0)) {
-            return 0U;
+            return 0;
         } else {
             strc150->unk1C = Q(r0);
             return 1U;
@@ -2213,7 +2213,7 @@ bool32 sub_80A63FC(CreditsRelated150 *strc150)
         s->frameFlags &= ~0x400;
         strc150->unk1C -= Q(1);
         if (strc150->unk1C > Q(r0)) {
-            return 0U;
+            return 0;
         } else {
             strc150->unk1C = Q(r0);
             return 1U;
@@ -2613,7 +2613,7 @@ bool32 sub_80A6BDC(CreditsRelated150 *strc150)
     }
 
     if (var_r7 == 2) {
-        return 0U;
+        return 0;
     } else {
 
         return 1U;
@@ -2672,7 +2672,7 @@ bool32 sub_80A6CE0(CreditsRelated150 *strc150)
     }
 
     if (var_r7 == 2) {
-        return 0U;
+        return 0;
     } else {
 
         return 1U;
@@ -2731,7 +2731,7 @@ bool32 sub_80A6DD0(CreditsRelated150 *strc150)
     }
 
     if (var_r7 == 2) {
-        return 0U;
+        return 0;
     } else {
 
         return 1U;
@@ -3866,7 +3866,7 @@ bool32 sub_80A8524(CreditsRelated28 *strc28)
         strc28->unk20 -= 0x10;
         if (strc28->unk20 >= 0x5E00) {
             strc28->unk1C = ((0x7300 - strc28->unk20) * 2) + 0x200;
-            return 0U;
+            return 0;
         } else {
             strc28->unk20 = 0x5E00;
             return 1U;
@@ -6466,7 +6466,7 @@ bool32 sub_80AB8B0(CreditsRelated40_B *strc40_B)
         strc40_B->unk14 = 0x2800;
         return 1U;
     }
-    return 0U;
+    return 0;
 }
 
 void TaskDestructor_40_B_80AB8F8(Task *t) { }
@@ -6634,7 +6634,7 @@ bool32 sub_80ABBC8(CreditsRelated14C *strc14C)
         }
     }
 
-    return 0U;
+    return 0;
 }
 
 bool32 sub_80ABBEC(CreditsRelated14C *strc14C)
@@ -6649,7 +6649,7 @@ bool32 sub_80ABBEC(CreditsRelated14C *strc14C)
             return 1U;
         }
     }
-    return 0U;
+    return 0;
 }
 
 void TaskDestructor_D4_80ABC1C(Task *arg0) { }
@@ -7309,7 +7309,7 @@ bool32 sub_80ACBA8(CreditsRelated294 *strc294)
         strc294->unk10 -= Q(2);
 
         if (strc294->unk10 > Q(20)) {
-            return 0U;
+            return 0;
         } else {
             strc294->unk10 = Q(20);
             return 1U;

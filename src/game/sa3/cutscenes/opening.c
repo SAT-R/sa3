@@ -1550,7 +1550,7 @@ u32 sub_80A3E3C(OpeningEggman *opEggman)
             return 1U;
         }
     }
-    return 0U;
+    return 0;
 }
 
 u32 sub_80A3E60(OpeningEggman *opEggman)
@@ -1563,7 +1563,7 @@ u32 sub_80A3E60(OpeningEggman *opEggman)
             return 1U;
         }
     }
-    return 0U;
+    return 0;
 }
 
 void sub_80A3E90(OpeningEggman *opEggman)
@@ -1880,7 +1880,7 @@ bool32 sub_80A43E0(Opening94_B *strc94_B)
         }
     }
 
-    return 0U;
+    return 0;
 }
 
 u32 sub_80A4440(Opening94_B *strc94_B)
@@ -1903,7 +1903,7 @@ u32 sub_80A4440(Opening94_B *strc94_B)
         }
     }
 
-    return 0U;
+    return 0;
 }
 
 u32 sub_80A4494(Opening94_B *strc94_B)
@@ -1926,7 +1926,7 @@ u32 sub_80A4494(Opening94_B *strc94_B)
         }
     }
 
-    return 0U;
+    return 0;
 }
 
 bool32 sub_80A44E8(Opening94_B *strc94_B)
@@ -1949,7 +1949,7 @@ bool32 sub_80A44E8(Opening94_B *strc94_B)
         }
     }
 
-    return 0U;
+    return 0;
 }
 
 bool32 sub_80A453C(Opening94_B *strc94_B)
@@ -1972,7 +1972,7 @@ bool32 sub_80A453C(Opening94_B *strc94_B)
         }
     }
 
-    return 0U;
+    return 0;
 }
 
 void sub_80A4598(Opening94_B *strc94_B)

@@ -339,7 +339,7 @@ u8 sub_8068E5C(Player *inPlayer)
     EggHammerTankIII *boss = TASK_DATA(gCurTask);
     Sprite *sprCockpit = (Sprite *)&boss->sprCockpit;
     if (sub_802C080(inPlayer) != 0) {
-        return 0U;
+        return 0;
     }
     sub_8004D68(boss->unk58, boss->unk5C);
     chara = gPlayers[gStageData.playerIndex].charFlags.character;

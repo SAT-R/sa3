@@ -395,12 +395,12 @@ typedef enum {
 } EPlayerAnimStatesSA3;
 
 // PDA_NONE:              No effects. Only set when Player and Partner are the same Character.
+// PDA_RING_SPEED_FACTOR: Faster acceleration once more rings get collected. (Player_SetRingSpeedFactor() for details)
 // PDA_2:                 ???
 // PDA_4:                 ???
 // PDA_8:                 ???
 // PDA_10:                ???
 // PDA_20:                ???
-// PDA_RING_SPEED_FACTOR: Faster acceleration once more rings get collected. (Player_SetRingSpeedFactor() for details)
 // PDA_SPIN_JUMP:         Curl into a ball when jumping
 // PDA_80:                ???
 // PDA_100:               ???

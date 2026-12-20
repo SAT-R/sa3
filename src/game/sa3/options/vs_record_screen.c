@@ -835,7 +835,7 @@ u32 sub_809789C(OptionsVsRecordScreen *vsRecScreen, u8 arg1)
     }
 
     if (var_r3 != 2) {
-        return 0U;
+        return 0;
     }
 
     return 1U;
@@ -930,14 +930,14 @@ u32 sub_8097B54(OptionsVsRecordScreen *vsRecScreen, u8 unused)
             if (vsRecScreen->qUnk11C < 0x3B00) {
                 vsRecScreen->qUnk11C = 0x4B00;
             } else {
-                return 0U;
+                return 0;
             }
         }
     } else if (unk1 == 2) {
         if (vsRecScreen->unk2 <= 6U) {
             vsRecScreen->qUnk11C += Q(unk1);
             if (vsRecScreen->qUnk11C <= 0x5B00) {
-                return 0U;
+                return 0;
             }
             vsRecScreen->qUnk11C = 0x4B00;
         }

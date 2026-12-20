@@ -3013,7 +3013,7 @@ u8 sub_878_80863FC(UltimateGemerl *boss, Player *player)
     Sprite *sprPlayer = (Sprite *)&psi->s;
 
     if ((player->moveState & 0x100) || (sprPlayer->hitboxes[0].index == -1)) {
-        return 0U;
+        return 0;
     }
     if (1 & boss->unk34) {
         s32 twelve;
@@ -3057,7 +3057,7 @@ u8 sub_878_80865B0(UltimateGemerl *boss, Player *player)
     Sprite *sprPlayer = (Sprite *)&psi->s;
 
     if ((player->moveState & 0x100) || (sprBoss->hitboxes[0].index == -1)) {
-        return 0U;
+        return 0;
     }
 
     if (sprPlayer->hitboxes[0].index != -1) {

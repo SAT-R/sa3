@@ -1312,7 +1312,7 @@ bool32 sub_80AE09C(NewGameOpening9C *strc9C)
         return 1U;
     }
 
-    return 0U;
+    return 0;
 }
 
 s32 sub_80AE110(NewGameOpening9C *strc9C)
@@ -1717,7 +1717,7 @@ u32 sub_80AE814(NewGameOpening6C *strc6C)
         return 1U;
     }
 
-    return 0U;
+    return 0;
 }
 
 AnimCmdResult sub_80AE850(NewGameOpening6C *arg0)

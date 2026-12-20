@@ -2912,7 +2912,7 @@ bool32 sub_80787D8(EggGravity68 *strc68)
         }
     }
 
-    return 0U;
+    return 0;
 }
 
 void sub_80788A4(Something *sth, s32 *screenX, s32 *screenY, u8 *vram, u8 *arg4)

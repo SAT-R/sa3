@@ -581,7 +581,7 @@ u8 sub_8079FFC(void)
         gStageData.unkB6 = 0;
         return 1U;
     }
-    return 0U;
+    return 0;
 }
 
 u8 sub_807A074(void)
@@ -589,7 +589,7 @@ u8 sub_807A074(void)
     u8 var_r5 = 0;
 
     if ((u32)(u8)(gStageData.unk4 - 6) <= 2U) {
-        return 0U;
+        return 0;
     }
     if (gStageData.playerIndex == 0) {
         switch (gStageData.unkB6) {

@@ -93,7 +93,7 @@ s16 sub_8023A88()
 
     gStageData.playerIndex = SIO_MULTI_CNT->id;
     if (gStageData.playerIndex != 0) {
-        return 0U;
+        return 0;
     }
     var_r0 = sub_802610C();
     if (var_r0 >= 0) {
@@ -727,7 +727,7 @@ s16 sub_802440C(void) {
     u32 playerIndex = gStageData.playerIndex = SIO_MULTI_CNT->id;
 
     if (playerIndex != 0) {
-        return 0U;
+        return 0;
     }
     var_r0 = sub_802610C();
     if (var_r0 < 0) {

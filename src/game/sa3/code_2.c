@@ -663,7 +663,7 @@ NONMATCH("asm/non_matching/game/sa3/c21__sub_809BA58.inc", bool32 sub_809BA58(Co
             if ((u32)(u8)(temp_r1_4 - 25) > 2U) {
                 if (((u32)temp_r1_4 > 19) && (gameMode == 5)) {
                     sub_802613C();
-                    return 0U;
+                    return 0;
                 }
                 if (FLAGS_20000 & gFlags) {
                     CopyObjPaletteMasked(gUnknown_080D9448, gUnknown_080D9468[var_r8] * 0x10, 0x10U);
@@ -1066,7 +1066,7 @@ u32 sub_809C810(Code_2_0__570 *strc)
     if (count == 4) {
         return 1U;
     }
-    return 0U;
+    return 0;
 }
 
 void sub_809C8C4(Code_2_0__570 *strc)
@@ -1346,7 +1346,7 @@ bool32 sub_809CDC8(Code_2_0__F4 *strc)
         return 1U;
     }
 
-    return 0U;
+    return 0;
 }
 
 void sub_809CE58(Code_2_0__F4 *strc)

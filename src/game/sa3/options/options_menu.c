@@ -897,7 +897,7 @@ u32 sub_808BFA0(OptionsMenu *options)
         return 1U;
     }
 
-    return 0U;
+    return 0;
 }
 
 u8 sub_808C008(OptionsMenu *options)
