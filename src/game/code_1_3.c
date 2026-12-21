@@ -2083,7 +2083,7 @@ void sub_8055614(Strc_2A4_8053284 *strc)
 
     s = &strc->sprite23C;
     s->tiles = VramMalloc(6U);
-    s->anim = 0x3B4;
+    s->anim = ANIM_GOAL_RING;
     s->variant = 8;
     s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = 0x40000;
@@ -2099,10 +2099,10 @@ void sub_8055614(Strc_2A4_8053284 *strc)
     if (CURRENT_GAME_MODE == GAME_MODE_TIME_ATTACK || CURRENT_GAME_MODE == GAME_MODE_BOSS_TIME_ATTACK) {
         u8 zone = gStageData.zone;
         u8 act = gStageData.act;
-        if (act == 7) {
+        if (act == ACT_BOSS) {
             act = 3;
         } else {
-            act = (u8)(act - 3);
+            act = (u8)(act - ACT_1);
         }
 
         for (rank = 0; rank < 5; rank++) {

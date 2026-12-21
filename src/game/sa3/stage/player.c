@@ -369,11 +369,11 @@ void InitializePlayer(s16 playerId)
 
 void sub_80042F4(Player *p, s32 spriteOffsetY)
 {
-    s32 var_r0;
-    u8 var_r2;
 
     if (p->spriteOffsetY != spriteOffsetY) {
-        var_r2 = p->unk26;
+        u8 var_r2 = p->unk26;
+        s32 var_r0;
+
         if (p->moveState & MOVESTATE_GRAVITY_SWITCHED) {
             var_r2 += 0x40;
             var_r2 = -var_r2;
@@ -465,7 +465,7 @@ void sub_80044CC(Player *p)
 {
     p->moveState |= MOVESTATE_4000;
 
-    if (gStageData.act == 7) {
+    if (gStageData.act == ACT_BOSS) {
         if (p->moveState & MOVESTATE_IN_AIR) {
             p->qSpeedAirX = 0;
 
@@ -727,7 +727,7 @@ void Task_80045EC(void)
 
         if (p->moveState & MOVESTATE_200) {
             if ((p->unk5C != 0) && (--p->unk5C == 0)) {
-                if (gStageData.act == 7) {
+                if (gStageData.act == ACT_BOSS) {
                     Player_800613C(p);
                     return;
                 }
@@ -1806,7 +1806,7 @@ void Player_8005E80(Player *p)
     sub_80299FC();
     if (CURRENT_GAME_MODE == GAME_MODE_TIME_ATTACK || CURRENT_GAME_MODE == GAME_MODE_BOSS_TIME_ATTACK) {
         u8 zone = gStageData.zone;
-        if (gStageData.act == 7) {
+        if (gStageData.act == ACT_BOSS) {
             var_r0 = 3;
         } else {
             var_r0 = gStageData.act - 3;
@@ -2112,9 +2112,6 @@ void Player_800673C(Player *p)
 void Player_8006824(Player *p)
 {
     PlayerSpriteInfo *playerSprite;
-    s16 var_r0;
-    s16 var_r1;
-    s32 var_r1_2;
 
     SongStopCheck_inline(p, SE_281);
 
@@ -2134,7 +2131,7 @@ void Player_8006824(Player *p)
     playerSprite = p->spriteInfoBody;
     SPRITE_FLAG_CLEAR(&playerSprite->s, ANIM_OVER);
 
-    if (p->qSpeedAirX < Q(0.00)) {
+    if (p->qSpeedAirX < Q(0)) {
         p->qSpeedAirX = -Q(5);
     } else {
         p->qSpeedAirX = +Q(5);
@@ -2151,11 +2148,8 @@ void Player_8006824(Player *p)
 void Player_80068EC(Player *p)
 {
     PlayerSpriteInfo *playerSprite;
-    s16 var_r0;
-    s16 var_r1;
-    s32 var_r1_2;
     s32 var_r3;
-    u8 v;
+    u8 jumpAngle;
 
     SongStopCheck_inline(p, SE_281);
 
@@ -2184,9 +2178,9 @@ void Player_80068EC(Player *p)
 
     playerSprite = p->spriteInfoBody;
     SPRITE_FLAG_CLEAR(&playerSprite->s, ANIM_OVER);
-    v = p->unk26 - 0x40;
-    p->qSpeedAirX += ((COS_24_8(v * 4) * var_r3) >> 8);
-    p->qSpeedAirY += ((SIN_24_8(v * 4) * var_r3) >> 8);
+    jumpAngle = p->unk26 - 0x40;
+    p->qSpeedAirX += Q_MUL(COS_24_8(jumpAngle * 4), var_r3);
+    p->qSpeedAirY += Q_MUL(SIN_24_8(jumpAngle * 4), var_r3);
     p->callback = sub_800DF10;
     sub_800DF10(p);
 }
@@ -2194,11 +2188,8 @@ void Player_80068EC(Player *p)
 void Player_80069E4(Player *p)
 {
     PlayerSpriteInfo *playerSprite;
-    s16 var_r0;
-    s16 var_r1;
-    s32 var_r1_2;
     s32 var_r3;
-    u8 v;
+    u8 jumpAngle;
     s32 qSpeed;
 
     SongStopCheck_inline(p, SE_281);
@@ -2228,15 +2219,16 @@ void Player_80069E4(Player *p)
 
     playerSprite = p->spriteInfoBody;
     SPRITE_FLAG_CLEAR(&playerSprite->s, ANIM_OVER);
-    v = p->unk26 - 0x40;
-    p->qSpeedAirX += ((COS_24_8(v * 4) * var_r3) >> 8);
-    p->qSpeedAirY += ((SIN_24_8(v * 4) * var_r3) >> 8);
+    jumpAngle = p->unk26 - 0x40;
+    p->qSpeedAirX += Q_MUL(COS_24_8(jumpAngle * 4), var_r3);
+    p->qSpeedAirY += Q_MUL(SIN_24_8(jumpAngle * 4), var_r3);
     p->qSpeedAirY >>= 2;
     p->qSpeedAirY += p->qSpeedAirY >> 2;
     p->callback = sub_800DF10;
     sub_800DF10(p);
 }
 
+// TODO: Unused?
 void Player_8006AE4(Player *p)
 {
     SongStopCheck_inline(p, SE_281);
@@ -2267,15 +2259,12 @@ void Player_8006AE4(Player *p)
     sub_800DF5C(p);
 }
 
+// TODO: Unused? Inline?
 void Player_8006B8C(Player *p)
 {
     PlayerSpriteInfo *playerSprite;
-    s16 var_r0;
-    s16 var_r1;
-    s32 var_r1_2;
     s32 var_r3;
     u8 v;
-    s32 qSpeed;
 
     SongStopCheck_inline(p, SE_281);
 
@@ -2287,7 +2276,7 @@ void Player_8006B8C(Player *p)
     p->unk99 = 0;
     p->unk9A = 0;
     p->qCamOffsetY = 0;
-    p->moveState &= ~0x20;
+    p->moveState &= ~MOVESTATE_COLLIDING_ENT;
     p->moveState |= MOVESTATE_IN_AIR;
     sub_8012FA0(p);
 
@@ -2300,8 +2289,8 @@ void Player_8006B8C(Player *p)
     }
 
     v = p->unk26 - 0x40;
-    p->qSpeedAirX += ((COS_24_8(v * 4) * var_r3) >> 8);
-    p->qSpeedAirY += ((SIN_24_8(v * 4) * var_r3) >> 8);
+    p->qSpeedAirX += Q_MUL(COS_24_8(v * 4), var_r3);
+    p->qSpeedAirY += Q_MUL(SIN_24_8(v * 4), var_r3);
     playerSprite = p->spriteInfoBody;
     SPRITE_FLAG_CLEAR(&playerSprite->s, ANIM_OVER);
     p->callback = Player_8006C70;
@@ -2310,16 +2299,11 @@ void Player_8006B8C(Player *p)
 
 void Player_8006C70(Player *p)
 {
-    PlayerSpriteInfo *temp_r2;
-    u16 temp_r0;
-    u16 var_r0;
-
     if (!sub_8014BC4(p)) {
         if ((p->charFlags.animPattern == 0) && ((s32)p->qSpeedAirY >= 0)) {
-            var_r0 = 1;
             p->charFlags.animPattern = 1;
         } else if (p->charFlags.animPattern == 1) {
-            if (0x4000 & p->spriteInfoBody->s.frameFlags) {
+            if (SPRITE_FLAG_GET(&p->spriteInfoBody->s, ANIM_OVER)) {
                 SPRITE_FLAG_CLEAR(&p->spriteInfoBody->s, ANIM_OVER);
                 p->charFlags.animPattern = 2;
             }
@@ -2339,7 +2323,6 @@ void Player_8006C70(Player *p)
 void Player_8006CF0(Player *p)
 {
     PlayerSpriteInfo *playerSprite;
-    s16 var_r0;
     s16 var_r1;
     s32 var_r1_2;
     s32 var_r3;
@@ -2363,10 +2346,10 @@ void Player_8006CF0(Player *p)
 
     p->charFlags.stateId = PAS__SPIN_NEUTRAL;
 
-    theta = 768;
-    var_r3 = 0x4E0;
-    p->qSpeedAirX += ((COS_24_8(theta) * var_r3) >> 8);
-    p->qSpeedAirY += ((SIN_24_8(theta) * var_r3) >> 8);
+    theta = (0.75 * SIN_PERIOD);
+    var_r3 = Q(4.875);
+    p->qSpeedAirX += Q_MUL(COS_24_8(theta), var_r3);
+    p->qSpeedAirY += Q_MUL(SIN_24_8(theta), var_r3);
     playerSprite = p->spriteInfoBody;
     SPRITE_FLAG_CLEAR(&playerSprite->s, ANIM_OVER);
     p->callback = Player_800EB5C;
@@ -2376,7 +2359,6 @@ void Player_8006CF0(Player *p)
 void Player_8006DB8(Player *p)
 {
     PlayerSpriteInfo *playerSprite;
-    s16 var_r0;
     s16 var_r1;
     s32 var_r1_2;
     s32 var_r3;
@@ -2443,7 +2425,6 @@ void Player_8006E70(Player *p)
 void Player_8006F08(Player *p)
 {
     PlayerSpriteInfo *playerSprite;
-    s16 var_r0;
     s16 var_r1;
     s32 var_r1_2;
     s32 var_r3;
@@ -2656,7 +2637,6 @@ void Player_80072D8(Player *p)
 
 void Player_Speed_UpTrickInit(Player *p)
 {
-    s16 var_r0;
     s32 var_r1;
     u32 temp_r0;
     u8 *temp_r1;
@@ -3002,7 +2982,8 @@ void Player_8007B00(Player *p)
 
     partner = GET_SP_PLAYER_V0(PLAYER_2);
     p->layer = partner->layer;
-    p->moveState = (p->moveState & 0xFFFEFFFE) | (partner->moveState & 0x10001);
+    p->moveState = (p->moveState & ~(MOVESTATE_GRAVITY_SWITCHED | MOVESTATE_FACING_LEFT))
+        | (partner->moveState & (MOVESTATE_GRAVITY_SWITCHED | MOVESTATE_FACING_LEFT));
     if (!(partner->moveState & MOVESTATE_1000000)) {
         p->qUnk38 = partner->qWorldX;
         p->qUnk3C = partner->qWorldY;
@@ -9553,11 +9534,11 @@ void sub_801038C(Player *p, u8 arg1)
             PlayerUnk148 *unk148 = p->unk148.ptr;
 
             if (arg1 == 1) {
-                if (8 & p->unk14C.arr_u8[0]) {
+                if (p->unk14C.arr_u8[0] & 8) {
                     unk148->a.unk8 = 0;
                     return;
                 }
-                p->framesInvulnerable = 120;
+                p->framesInvulnerable = TIME(0, 2);
 
                 SetPlayerCallback(p, sub_8010BBC);
             } else {
@@ -15030,7 +15011,7 @@ void sub_8017618(Player *p)
         p->unk13D = 0;
         return;
     }
-    if (gStageData.act == 7) {
+    if (gStageData.act == ACT_BOSS) {
         return;
     }
 

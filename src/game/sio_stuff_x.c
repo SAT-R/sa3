@@ -2624,7 +2624,7 @@ block_39:
             } else {
                 gStageData.levelTimer = (u16) temp_r4->patU.levelTimer;
                 temp_r5->qSpeedGround = 0;
-                if (gStageData.act == 7) {
+                if (gStageData.act == ACT_BOSS) {
                     Player_800613C(temp_r5);
                 } else {
                     Player_8005DAC(temp_r5);
