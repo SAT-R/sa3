@@ -15753,7 +15753,7 @@ void Task_80184F8(void)
     Sprite *s = &strc->s;
     Player *p = strc->p;
 
-    if (++strc->someY > 0x27) {
+    if (++strc->someY >= 40) {
         TaskDestroy(gCurTask);
         return;
     }
@@ -15801,8 +15801,8 @@ void sub_801862C(void)
     Sprite *s = &strc->s;
     Player *p = strc->p;
 
-    if (p->charFlags.stateId != (ANIM_CREAM_IDLE + 77) && p->charFlags.stateId != (ANIM_CREAM_IDLE + 78)
-        && p->charFlags.stateId != (ANIM_CREAM_IDLE + 79) && p->charFlags.stateId != (ANIM_CREAM_IDLE + 80)) {
+    if (p->charFlags.stateId != PAS__KNUCKLES__SWIM_FLOAT && p->charFlags.stateId != PAS__KNUCKLES__SWIM_FLOAT_TURN
+        && p->charFlags.stateId != PAS__KNUCKLES__SWIM_FLOAT_LOOK_UP && p->charFlags.stateId != PAS__KNUCKLES__SWIM_MOVE) {
         TaskDestroy(gCurTask);
         return;
     }
@@ -15811,9 +15811,9 @@ void sub_801862C(void)
     s->y = I(p->qWorldY) - gCamera.y;
 
     if (p->moveState & MOVESTATE_FACING_LEFT) {
-        s->frameFlags &= ~0x400;
+        SPRITE_FLAG_CLEAR(s, X_FLIP);
     } else {
-        s->frameFlags |= 0x400;
+        SPRITE_FLAG_SET(s, X_FLIP);
     }
 
     UpdateSpriteAnimation(s);

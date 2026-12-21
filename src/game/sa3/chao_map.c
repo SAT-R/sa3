@@ -201,12 +201,12 @@ void ChaoMap_InitSprites(ChaoMap *chaomap)
         s = &chaomap->sprites488[i];
         s->tiles = VramMalloc(20);
         s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
-        s->anim = ANIM_CHAOS_EMERALD_BIG;
-        s->x = 120;
+        s->anim = ANIM__ID(SA3, CHAOS_EMERALD_BIG);
+        s->x = DISPLAY_CENTER_X;
         s->y = 0;
         s->oamFlags = SPRITE_OAM_ORDER(0);
         s->qAnimDelay = 0;
-        s->prevAnim = 0xFFFF;
+        s->prevAnim = -1;
         s->variant = (u8)i;
         s->prevVariant = -1;
         s->animSpeed = 0x10;

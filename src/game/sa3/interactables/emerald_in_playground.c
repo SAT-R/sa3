@@ -80,7 +80,7 @@ void sub_804F6F0(PlaygroundEmerald *emerald)
 {
     Sprite *s = &emerald->s;
     s->tiles = ALLOC_TILES(ANIM_CHAOMAP_EMERALD);
-    s->anim = ANIM_CHAOMAP_EMERALD;
+    s->anim = ANIM__ID(SA3, CHAOMAP_EMERALD);
     s->variant = gStageData.zone;
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;

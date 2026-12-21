@@ -112,7 +112,7 @@ void CreateNewMPChao(Player *p, s16 worldX, s16 worldY)
 void sub_80295C0(Sprite *s)
 {
     s->tiles = (OBJ_VRAM0 + 0x2580);
-    s->anim = ANIM_CHEESE_IDLE;
+    s->anim = ANIM_SA3_CHEESE_IDLE;
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(10);
     s->animCursor = 0;

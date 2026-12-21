@@ -61,17 +61,21 @@ static const TileInfo sAsciiDigits[UI_ASCII_CHARS_COUNT] = {
     { 1, ANIM__ID(SA3, ASCII), ANIM_ASCII_CHAR('\'') }, { 1, ANIM__ID(SA3, ASCII), ANIM_ASCII_CHAR('\"') },
 };
 static const TileInfo sEmeraldOverviewZoneNums[] = {
-    { 2, ANIM_857, 0 }, { 4, ANIM_857, 1 }, { 4, ANIM_857, 2 }, { 4, ANIM_857, 3 },
-    { 4, ANIM_857, 4 }, { 4, ANIM_857, 5 }, { 4, ANIM_857, 6 },
+    { 2, ANIM__ID(SA3, ANIM_857), 0 }, { 4, ANIM__ID(SA3, ANIM_857), 1 }, { 4, ANIM__ID(SA3, ANIM_857), 2 },
+    { 4, ANIM__ID(SA3, ANIM_857), 3 }, { 4, ANIM__ID(SA3, ANIM_857), 4 }, { 4, ANIM__ID(SA3, ANIM_857), 5 },
+    { 4, ANIM__ID(SA3, ANIM_857), 6 },
 };
 static const TileInfo sEmeraldOverviewEmeraldNums[] = {
-    { 2, ANIM_857, 0x07 }, { 2, ANIM_857, 0x08 }, { 2, ANIM_857, 0x09 }, { 2, ANIM_857, 0x0A },
-    { 4, ANIM_857, 0x0B }, { 2, ANIM_857, 0x0C }, { 2, ANIM_857, 0x0D }, { 2, ANIM_857, 0x0E },
-    { 4, ANIM_857, 0x0F }, { 2, ANIM_857, 0x10 }, { 8, ANIM_857, 0x11 },
+    { 2, ANIM__ID(SA3, ANIM_857), 7 },  { 2, ANIM__ID(SA3, ANIM_857), 8 },    { 2, ANIM__ID(SA3, ANIM_857), 9 },
+    { 2, ANIM__ID(SA3, ANIM_857), 10 }, { 4, ANIM__ID(SA3, ANIM_857), 11 },   { 2, ANIM__ID(SA3, ANIM_857), 12 },
+    { 2, ANIM__ID(SA3, ANIM_857), 13 }, { 2, ANIM__ID(SA3, ANIM_857), 14 },   { 4, ANIM__ID(SA3, ANIM_857), 15 },
+    { 2, ANIM__ID(SA3, ANIM_857), 16 }, { 8, ANIM__ID(SA3, ANIM_857), 0x11 },
 };
 static const TileInfo sEmeraldOverviewEmeraldGotIcons[] = {
-    { 4, ANIM_856, 0 }, { 4, ANIM_856, 1 }, { 4, ANIM_856, 2 }, { 4, ANIM_856, 3 },
-    { 4, ANIM_856, 4 }, { 4, ANIM_856, 5 }, { 4, ANIM_856, 6 },
+    { 4, ANIM__ID(SA3, CHAOS_EMERALD_SMALL), 0 }, { 4, ANIM__ID(SA3, CHAOS_EMERALD_SMALL), 1 },
+    { 4, ANIM__ID(SA3, CHAOS_EMERALD_SMALL), 2 }, { 4, ANIM__ID(SA3, CHAOS_EMERALD_SMALL), 3 },
+    { 4, ANIM__ID(SA3, CHAOS_EMERALD_SMALL), 4 }, { 4, ANIM__ID(SA3, CHAOS_EMERALD_SMALL), 5 },
+    { 4, ANIM__ID(SA3, CHAOS_EMERALD_SMALL), 6 },
 };
 
 extern const u8 gUnknown_080CF8BC[61][2];
