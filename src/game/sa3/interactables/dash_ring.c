@@ -395,7 +395,7 @@ void sub_803598C(u8 type, Sprite *s, Sprite *s2)
         } break;
     }
 
-    s->anim = ANIM_DASH_RING;
+    s->anim = ANIM__ID(SA3, DASH_RING);
     s->oamFlags = SPRITE_OAM_ORDER(12);
     s->animCursor = 0;
     s->qAnimDelay = Q(0);
@@ -404,7 +404,7 @@ void sub_803598C(u8 type, Sprite *s, Sprite *s2)
     s->palId = 0;
     s->hitboxes[0].index = HITBOX_STATE_INACTIVE;
 
-    s2->anim = ANIM_DASH_RING;
+    s2->anim = ANIM__ID(SA3, DASH_RING);
     s2->oamFlags = SPRITE_OAM_ORDER(24);
     s2->animCursor = 0;
     s2->qAnimDelay = Q(0);

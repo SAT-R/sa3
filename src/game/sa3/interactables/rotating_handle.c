@@ -281,7 +281,7 @@ NONMATCH("asm/non_matching/game/interactables/rotating_handle__Task_80326D8.inc"
                 if ((u32)pattern > 0xBU) {
                     pattern = 0xB;
                 }
-                s->anim = ANIM_ROTATING_HANDLE;
+                s->anim = ANIM__ID(SA3, ROTATING_HANDLE);
                 s->variant = pattern;
                 s->prevVariant = -1;
                 p->charFlags.animPattern = (u16)pattern;
@@ -315,7 +315,7 @@ void Task_8032A8C(void)
         newVariant = 11;
     }
 
-    s->anim = ANIM_ROTATING_HANDLE;
+    s->anim = ANIM__ID(SA3, ROTATING_HANDLE);
     s->variant = newVariant;
     s->prevVariant = -1;
 
@@ -337,7 +337,7 @@ void TaskDestructor_RotatingHandle(struct Task *t)
 void sub_8032B18(Sprite *s)
 {
     s->tiles = ALLOC_TILES(ANIM_ROTATING_HANDLE);
-    s->anim = ANIM_ROTATING_HANDLE;
+    s->anim = ANIM__ID(SA3, ROTATING_HANDLE);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;

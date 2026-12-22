@@ -670,7 +670,7 @@ static void InitSprite(u16 kindA, u16 kindA2MakeWoodPlatform, Sprite *s)
 {
     u32 flagEnableMosaic = 0;
     const u16 animsDefault[8][3] = {
-        { ANIM_PLATFORM_1_1, 1, MAX_TILES_VARIANT(ANIM_PLATFORM_1_1, 1) },
+        { ANIM__ID(SA3, PLATFORM_1_1), 1, MAX_TILES_VARIANT(ANIM_PLATFORM_1_1, 1) },
         { ANIM_PLATFORM_WIDE_2_1, 0, MAX_TILES(ANIM_PLATFORM_WIDE_2_1) },
         { ANIM_PLATFORM_SQUARE_3, 0, MAX_TILES(ANIM_PLATFORM_SQUARE_3) },
         { ANIM_PLATFORM_SQUARE_4, 0, MAX_TILES(ANIM_PLATFORM_SQUARE_4) },
@@ -684,7 +684,7 @@ static void InitSprite(u16 kindA, u16 kindA2MakeWoodPlatform, Sprite *s)
         { ANIM_965, ZONE_5, 10 }, { ANIM_965, ZONE_6, 10 }, { ANIM_965, ZONE_7, 10 },
     };
     const u16 array2[7][3] = {
-        { ANIM_PLATFORM_1_1, 0, MAX_TILES_VARIANT(ANIM_PLATFORM_1_1, 0) },
+        { ANIM__ID(SA3, PLATFORM_1_1), 0, MAX_TILES_VARIANT(ANIM_PLATFORM_1_1, 0) },
         { ANIM_PLATFORM_2, 0, MAX_TILES_VARIANT(ANIM_PLATFORM_2, 0) },
         { ANIM_PLATFORM_CRUMBLING_3_IDLE, 0, 18 },
         { ANIM_PLATFORM_4_1, 0, 18 },

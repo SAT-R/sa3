@@ -109,7 +109,7 @@ static bool32 UpdatePlayerSpeed(void)
             }
         }
 
-        s->anim = ANIM_TRAMPOLINE;
+        s->anim = ANIM__ID(SA3, TRAMPOLINE);
         s->variant = 1;
         s->prevAnim = -1;
         s->prevVariant = -1;
@@ -182,7 +182,7 @@ static void UpdateAnimation(void)
     } else if (UpdateSpriteAnimation(s) == ACMD_RESULT__ENDED) {
         if (s->variant != 0) {
             DisplaySprite(s);
-            s->anim = ANIM_TRAMPOLINE;
+            s->anim = ANIM__ID(SA3, TRAMPOLINE);
             s->variant = 0;
             s->prevAnim = -1;
             s->prevVariant = -1;
@@ -212,7 +212,7 @@ void Task_Trampoline(void)
 static void InitSprite(Sprite *s)
 {
     s->tiles = ALLOC_TILES(ANIM_TRAMPOLINE);
-    s->anim = ANIM_TRAMPOLINE;
+    s->anim = ANIM__ID(SA3, TRAMPOLINE);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;

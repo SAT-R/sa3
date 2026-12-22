@@ -204,7 +204,7 @@ static void TaskDestructor_BouncyBar(struct Task *t)
 static void InitSprite(Sprite *s, u8 param1)
 {
     s->tiles = ALLOC_TILES(ANIM_BOUNCY_BAR);
-    s->anim = ANIM_BOUNCY_BAR;
+    s->anim = ANIM__ID(SA3, BOUNCY_BAR);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;

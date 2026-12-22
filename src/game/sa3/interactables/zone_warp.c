@@ -265,7 +265,7 @@ static void InitSprite(s16 in_zoneId, Sprite *s)
     u16 zoneId = in_zoneId;
 
     s->tiles = ALLOC_TILES(ANIM_ZONE_WARP);
-    s->anim = ANIM_ZONE_WARP;
+    s->anim = ANIM__ID(SA3, ZONE_WARP);
     s->variant = (zoneId * 2 + 1);
     s->oamFlags = SPRITE_OAM_ORDER(8);
     s->animCursor = 0;

@@ -601,6 +601,20 @@ typedef enum {
     /* 863 */ ANIM__ID(SA3, ZONE_NAMES_JP),
     /* 864 */ ANIM__ID(SA3, ZONE_NAMES_BACKDROP),
     /* 865 */ ANIM__ID(SA3, ZONE_NAMES_EN),
+    /* 866 */ ANIM__ID(SA3, SPRING),
+    /* 867 */ ANIM__ID(SA3, DASH_RING),
+    /* 868 */ ANIM__ID(SA3, BOOSTER),
+    /* 869 */ ANIM__ID(SA3, SPIKES),
+    /* 870 */ ANIM__ID(SA3, RAMP),
+    /* 871 */ ANIM__ID(SA3, PLATFORM_1_1),
+    /* 872 */ ANIM__ID(SA3, ZONE_WARP),
+    /* 873 */ ANIM__ID(SA3, BOUNCY_BAR),
+    /* 874 */ ANIM__ID(SA3, ROTATING_HANDLE),
+    /* 875 */ ANIM__ID(SA3, CHECKPOINT),
+    /* 876 */ ANIM__ID(SA3, LIFT),
+    /* 877 */ ANIM__ID(SA3, PLATFORM_CRUMBLING_1),
+    /* 878 */ ANIM__ID(SA3, TRAMPOLINE),
+    /* 879 */ ANIM__ID(SA3, BUTTON_BLUE),
 
     /* 1028 */ ANIM__ID(SA3, STAGE_NOTIF_TEXT_A) = 1028,
     /* 1029 */ ANIM__ID(SA3, STAGE_NOTIF_TEXT_B),
@@ -889,7 +903,7 @@ typedef enum {
     ANIM_GROUP__PATTERN(SA3, CHARACTERS, AMY, SPIN_NEUTRAL, BALL) = 0,
     ANIM_GROUP__PATTERN_COUNT(SA3, CHARACTERS, AMY, SPIN_NEUTRAL),
 
-    // 011
+    // 044
     ANIM_GROUP__PATTERN(SA3, CHARACTERS, TAILS, ATK_PIKO_PIKO_AIR, IDLE) = 0,
     ANIM_GROUP__PATTERN(SA3, CHARACTERS, TAILS, ATK_PIKO_PIKO_AIR, HIT),
     ANIM_GROUP__PATTERN_COUNT(SA3, CHARACTERS, AMY, ATK_PIKO_PIKO_AIR),
@@ -949,25 +963,7 @@ typedef enum {
 
 } EAnimPatternSA3;
 
-#define ANIM_ZONE_NAMES_JP       863
-#define ANIM_ZONE_NAMES_BACKDROP 864
-#define ANIM_ZONE_NAMES_ENG      865
-
 // Interactables
-#define ANIM_SPRING                    866
-#define ANIM_DASH_RING                 867
-#define ANIM_BOOSTER                   868
-#define ANIM_SPIKES                    869
-#define ANIM_RAMP                      870
-#define ANIM_PLATFORM_1_1              871
-#define ANIM_ZONE_WARP                 872
-#define ANIM_BOUNCY_BAR                873
-#define ANIM_ROTATING_HANDLE           874
-#define ANIM_CHECKPOINT                875
-#define ANIM_LIFT                      876
-#define ANIM_PLATFORM_CRUMBLING_1      877
-#define ANIM_TRAMPOLINE                878
-#define ANIM_BUTTON_BLUE               879
 #define ANIM_BUTTON_SPRING_1           880 // Has both the spring and the Red Button GFX
 #define ANIM_BREAKABLE_WALL_1          881
 #define ANIM_DECO_ROCK                 882

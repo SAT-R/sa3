@@ -227,7 +227,7 @@ void sub_80302A0(s16 kind, s16 param1, s16 param2, Sprite *s)
         }
 
         s->tiles = ALLOC_TILES(ANIM_BUTTON_BLUE);
-        s->anim = ANIM_BUTTON_BLUE;
+        s->anim = ANIM__ID(SA3, BUTTON_BLUE);
 
         if (GetBit(gStageData.platformTimerEnableBits, param2)) {
             if (param1 & 0x2) {

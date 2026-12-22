@@ -906,15 +906,15 @@ void sub_8004D68(s32 x, s32 y)
             sub_80B8E24(&gUnknown_03001150.unk1C, p, x, y);
         }
     }
+
     sub_8004428(x, y);
 }
 
 void sub_8004DD8(s32 qWorldX, s32 qWorldY)
 {
-    Player *p;
+    Player *p = &gPlayers[PLAYER_1];
     s16 i;
 
-    p = &gPlayers[PLAYER_1];
     for (i = 0; i < 4; i++, p++) {
         if ((p->charFlags.someIndex == 1) || (p->charFlags.someIndex == 4)) {
             sub_8005130(p, qWorldX, qWorldY);
@@ -1018,19 +1018,16 @@ void DemoPlayFree(Player *p)
 
 void Player_8004FC4(Player *p)
 {
-    u16 prevInput;
-    u16 newInput;
-    u16 *temp_r0;
+    u16 *demoCursor = p->demoplayInput_Current;
+    u16 newInput = *p->demoplayInput_Current;
 
-    temp_r0 = p->demoplayInput_Current;
-    newInput = *p->demoplayInput_Current;
-    p->demoplayInput_Current = temp_r0 += 1;
+    p->demoplayInput_Current = demoCursor += 1;
 
     if (p->moveState & MOVESTATE_IGNORE_INPUT) {
         p->keyInput = 0;
         p->keyInput2 = 0;
     } else {
-        prevInput = p->keyInput;
+        u16 prevInput = p->keyInput;
         p->keyInput = newInput;
         p->keyInput2 = newInput & ~prevInput;
     }
@@ -1039,17 +1036,17 @@ void Player_8004FC4(Player *p)
 void Player_Flyer_SoundStop(Player *p)
 {
     switch (p->charFlags.character) {
-        case TAILS:
+        case TAILS: {
             if ((&gPlayers[gStageData.playerIndex] == p) && (CURRENT_GAME_MODE != GAME_MODE_CREDITS_DEMO)) {
                 m4aSongNumStop(SE_TAILS__FLYING);
-                return;
             }
-            return;
-        case CREAM:
+        } break;
+
+        case CREAM: {
             if ((&gPlayers[gStageData.playerIndex] == p) && (CURRENT_GAME_MODE != GAME_MODE_CREDITS_DEMO)) {
                 m4aSongNumStop(SE_CREAM__FLYING);
             }
-            break;
+        } break;
     }
 }
 
@@ -1061,10 +1058,13 @@ void Task_8005068(void)
     if (p->charFlags.someIndex != 5) {
         sub_801320C(p, p->spriteInfoBody);
         Player_AnimateAndDisplay(temp_r1->playerId);
+
         if (CURRENT_GAME_MODE != GAME_MODE_MP_SINGLE_PACK) {
             Player_RollingAnimateAndDisplayLimbs(temp_r1->playerId);
         }
+
         sub_8014670(p);
+
         if (CURRENT_GAME_MODE != GAME_MODE_MP_SINGLE_PACK) {
             sub_8017618(p);
         }
@@ -1186,11 +1186,12 @@ void Player_80052C8(Player *p)
             sub_8016EB0(p);
             Player_80149E4(p);
         }
+
         if ((gStageData.unk4 == 1) || (gStageData.unk4 == 8) || (gStageData.unk4 == 2)) {
             p->callback = Player_80052C8;
         } else {
             if (CURRENT_GAME_MODE == GAME_MODE_MP_MULTI_PACK) {
-                p->framesInvulnerable = 120;
+                p->framesInvulnerable = TIME(0, 2);
             } else {
                 p->framesInvulnerable = 0;
             }
@@ -4307,7 +4308,7 @@ void Player_Shared_InitPikoPikoAttack(Player *p)
     p->qSpeedGround = 0;
     p->moveState |= MOVESTATE_8000;
     p->charFlags.stateId = stateIds[p->charFlags.character];
-    p->unk5B = 0xA;
+    p->unk5B = 10;
 
     if (p->charFlags.character == AMY) {
         Player_8017D18(p);
@@ -4319,8 +4320,6 @@ void Player_Shared_InitPikoPikoAttack(Player *p)
 
 void Player_8009850(Player *p)
 {
-    u8 *temp_r0;
-
     SongStopCheck_inline(p, SE_281);
 
     p->moveState &= ~(MOVESTATE_20000000 | MOVESTATE_2000000 | MOVESTATE_1000000 | MOVESTATE_TAG_ACTION_CHARGED | MOVESTATE_200000
@@ -10468,7 +10467,7 @@ s16 sub_8011434(Player *p)
 
 u16 sub_80114CC(Player *p)
 {
-    s16 outYPos;
+    s16 outY;
     s16 temp_r6;
     u32 mask;
 
@@ -10476,23 +10475,23 @@ u16 sub_80114CC(Player *p)
         return 0;
     }
     temp_r6 = I(p->qWorldY);
-    IsInWater(I(p->qWorldX), (p->spriteOffsetY + I(p->qWorldY)), &outYPos);
+    IsInWater(I(p->qWorldX), (p->spriteOffsetY + I(p->qWorldY)), &outY);
     mask = ~3;
     temp_r6 = (u16)temp_r6 & mask;
-    outYPos = (outYPos - p->spriteOffsetY) & mask;
-    if ((temp_r6 == outYPos) && (p->qSpeedAirY >= 0)) {
+    outY = (outY - p->spriteOffsetY) & mask;
+    if ((temp_r6 == outY) && (p->qSpeedAirY >= 0)) {
         if ((u8)(p->unk26 + 24) <= 48) {
             if ((!(p->moveState & MOVESTATE_IN_AIR) && (ABS(p->qSpeedGround) >= Q(4)))
                 || ((p->moveState & MOVESTATE_IN_AIR) && ((ABS(p->qSpeedAirX) >= Q(4)) && (ABS(p->qSpeedAirY) <= Q(1.5))))) {
                 sub_80116A4(0, p);
-                if (p->qWorldY >= Q(outYPos)) {
+                if (p->qWorldY >= Q(outY)) {
                     if (!(p->moveState & MOVESTATE_1000)) {
                         p->moveState |= MOVESTATE_1000;
                         Player_8017364(p);
                         Player_PlaySong(p, SE_281);
                     }
                     Player_PlayOrContinueSong(p, SE_281);
-                    p->qWorldY = Q(outYPos);
+                    p->qWorldY = Q(outY);
                     p->unk26 = 0;
                     p->moveState &= ~MOVESTATE_IN_AIR;
                     return 1U;
@@ -10507,7 +10506,7 @@ u16 sub_80114CC(Player *p)
         }
     }
 
-    if ((temp_r6 >= outYPos) && (temp_r6 <= (outYPos + 8)) && ((PDA_80000 | PDA_100000) & p->actions)) {
+    if ((temp_r6 >= outY) && (temp_r6 <= (outY + 8)) && ((PDA_80000 | PDA_100000) & p->actions)) {
         if (p->moveState & MOVESTATE_IN_AIR) {
             if (p->actions & PDA_80000) {
                 SetPlayerCallback(p, sub_801A504);
@@ -13804,28 +13803,21 @@ void sub_80153BC(Player *p)
 
 s32 sub_8015460(Player *p)
 {
-    s16 sp00;
-    s32 temp_r1;
-    s32 var_r5;
-    u16 temp_r1_2;
-    u16 var_r0;
-    u16 var_r0_2;
-    u32 temp_r1_4;
+    s16 outY;
+    s32 var_r5 = 0;
 
-    var_r5 = 0;
-    IsInWater(I(p->qWorldX), I(p->qWorldY) + p->spriteOffsetY, &sp00);
-    if ((p->qWorldY > Q(sp00)) || (p->qSpeedAirY > 0)) {
+    IsInWater(I(p->qWorldX), I(p->qWorldY) + p->spriteOffsetY, &outY);
+    if ((p->qWorldY > Q(outY)) || (p->qSpeedAirY > 0)) {
         p->qSpeedAirY -= Q(16. / 256.);
     } else {
-        p->qWorldY = Q(sp00);
+        p->qWorldY = Q(outY);
         p->qSpeedAirY = 0;
     }
 
     if (DPAD_RIGHT & p->keyInput) {
         if (p->moveState & MOVESTATE_FACING_LEFT) {
             p->moveState &= ~MOVESTATE_FACING_LEFT;
-            var_r0 = 0;
-            p->qSpeedAirX = var_r0;
+            p->qSpeedAirX = 0;
             var_r5 = 3;
         } else if (p->qSpeedAirX < +Q(1)) {
             p->qSpeedAirX += 8;
@@ -19069,15 +19061,7 @@ void sub_801C2D8(Player *p)
 
 void sub_801C348(Player *p)
 {
-    PlayerSpriteInfo *temp_r2;
-    s16 temp_r0;
-    s16 temp_r0_2;
-    s16 temp_r0_3;
-    s16 temp_r1;
-    s16 var_r0;
-
     Player_800D880(p);
-    temp_r2 = p->spriteInfoBody;
     SPRITE_FLAG_CLEAR(&p->spriteInfoBody->s, ANIM_OVER);
     p->moveState |= 6;
     Player_8012FF0(p);
@@ -19157,10 +19141,10 @@ void sub_801C4A0(Player *p)
             p->charFlags.stateId = PAS__KNUCKLES__WALL_CLIMB;
         }
 
-        if ((DPAD_UP & p->keyInput) && (p->charFlags.anim == 0x23C)) {
+        if ((DPAD_UP & p->keyInput) && (p->charFlags.anim == ANIM_GROUP__ID(SA3, CHARACTERS, KNUCKLES, WALL_CLIMB))) {
             p->moveState &= ~MOVESTATE_20000000;
-            p->unk5B = (p->unk5B + 1) & 0xF;
-            var_r6_2 = (s8)(u8)p->spriteOffsetY << 8;
+            p->unk5B = (p->unk5B + 1) % 16u;
+            var_r6_2 = Q(p->spriteOffsetY);
             if (p->moveState & MOVESTATE_GRAVITY_SWITCHED) {
                 var_r6_2 = -var_r6_2;
             }
@@ -19206,9 +19190,9 @@ void sub_801C4A0(Player *p)
             }
             if (var_r4 < 0) {
                 if (p->moveState & MOVESTATE_GRAVITY_SWITCHED) {
-                    p->qWorldY += (var_r4 + 1) << 8;
+                    p->qWorldY += Q(var_r4 + 1);
                 } else {
-                    p->qWorldY -= (var_r4 + 1) << 8;
+                    p->qWorldY -= Q(var_r4 + 1);
                 }
                 var_r4 = 0;
             } else {
@@ -19223,7 +19207,7 @@ void sub_801C4A0(Player *p)
             }
         } else if ((p->keyInput & DPAD_DOWN) && (p->charFlags.anim == 0x23C)) {
             p->moveState &= ~MOVESTATE_20000000;
-            p->unk5B = (p->unk5B + 1) & 0xF;
+            p->unk5B = (p->unk5B + 1) % 16u;
             var_r6_2 = Q(p->spriteOffsetY);
             if (p->moveState & MOVESTATE_GRAVITY_SWITCHED) {
                 var_r6_2 = -var_r6_2;
@@ -20906,7 +20890,7 @@ void sub_801E69C(Player *p)
     p->qSpeedGround = 0;
     p->qSpeedAirX = 0;
     p->qSpeedAirY = 0;
-    p->unk5B = 0x1E;
+    p->unk5B = 30;
     p->moveState |= MOVESTATE_8000;
     p->charFlags.stateId = PAS__AMY__BIG_HAMMER_ATTACK;
     SetPlayerCallback(p, sub_801E980);
@@ -20924,7 +20908,7 @@ void Player_Amy_MidAirHammerAttackInit(Player *p)
     p->moveState |= MOVESTATE_IN_AIR | MOVESTATE_8000;
     p->charFlags.stateId = PAS__AMY__MIDAIR_HAMMER_JUMP;
     p->unk148.arr_s16[0] = 0x10;
-    p->unk5B = 0xA;
+    p->unk5B = 10;
     Player_8017E50(p);
     SetPlayerCallback(p, Player_Amy_MidAirHammerAttackUpdate);
     Player_Amy_MidAirHammerAttackUpdate(p);
@@ -20942,7 +20926,7 @@ void Player_Amy_MidAirHammerJumpInit(Player *p)
     p->moveState |= MOVESTATE_8000 | MOVESTATE_IN_AIR;
     p->charFlags.stateId = PAS__AMY__HAMMER_JUMP;
     p->unk148.arr_s16[0] = 0x10;
-    p->unk5B = 0xA;
+    p->unk5B = 10;
     sub_8017EF4(p);
     SetPlayerCallback(p, Player_Amy_MidAirHammerJumpUpdate);
     Player_Amy_MidAirHammerJumpUpdate(p);

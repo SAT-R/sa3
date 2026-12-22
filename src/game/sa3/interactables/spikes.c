@@ -318,14 +318,14 @@ void sub_8030D30(s16 kind, Sprite *s)
 
     if (CURRENT_GAME_MODE != GAME_MODE_MP_SINGLE_PACK) {
         if (kind < 2) {
-            s->anim = (gStageData.zone == ZONE_4) ? ANIM_SPIKES_4 : ANIM_SPIKES;
+            s->anim = (gStageData.zone == ZONE_4) ? ANIM_SPIKES_4 : ANIM__ID(SA3, SPIKES);
             s->variant = 0;
         } else {
-            s->anim = (gStageData.zone == ZONE_4) ? ANIM_SPIKES_4 : ANIM_SPIKES;
+            s->anim = (gStageData.zone == ZONE_4) ? ANIM_SPIKES_4 : ANIM__ID(SA3, SPIKES);
             s->variant = 3;
         }
     } else {
-        s->anim = ANIM_SPIKES;
+        s->anim = ANIM__ID(SA3, SPIKES);
         s->variant = 0;
         mask = SPRITE_FLAG(MOSAIC, 1);
     }
@@ -385,7 +385,7 @@ void sub_8030EC8(s16 kind, Sprite *s)
     s->palId = 0;
     s->hitboxes[0].index = HITBOX_STATE_INACTIVE;
 
-    s->anim = (gStageData.zone == ZONE_4) ? ANIM_SPIKES_4 : ANIM_SPIKES;
+    s->anim = (gStageData.zone == ZONE_4) ? ANIM_SPIKES_4 : ANIM__ID(SA3, SPIKES);
 
     if (timer < 62) {
         s->variant = 1;

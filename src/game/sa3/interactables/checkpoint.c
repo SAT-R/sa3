@@ -103,7 +103,7 @@ void sub_8033C0C(Sprite *s, s16 variant)
     }
     s->tiles = VramMalloc(tileCount);
 
-    s->anim = ANIM_CHECKPOINT;
+    s->anim = ANIM__ID(SA3, CHECKPOINT);
     s->variant = ((variant == 0) ? 0 : 2);
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;

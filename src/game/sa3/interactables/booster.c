@@ -163,7 +163,7 @@ static void InitSprite(u8 kind, u8 xFlip, u8 yFlip, Sprite *s)
 
     // TODO: s->tiles = ALLOC_TILES(ANIM_BOOSTER);
     s->tiles = VramMalloc(20);
-    s->anim = ANIM_BOOSTER;
+    s->anim = ANIM__ID(SA3, BOOSTER);
 
     if (CURRENT_GAME_MODE != GAME_MODE_MP_SINGLE_PACK) {
         s->variant = kind;

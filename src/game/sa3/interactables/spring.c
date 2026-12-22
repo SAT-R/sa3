@@ -140,7 +140,7 @@ void Task_SpringMain(void)
 
             if (sb != 0) {
                 if (shouldSwapVerticalAcceleration == FALSE) {
-                    if (p->qSpeedAirX > 640) {
+                    if (p->qSpeedAirX > Q(2.5)) {
                         SetPlayerCallback(p, Player_8009C94);
                     } else {
                         SetPlayerCallback(p, Player_800EA74);
@@ -148,14 +148,16 @@ void Task_SpringMain(void)
                 } else {
                     SetPlayerCallback(p, Player_8009D04);
                 }
-            } else if (shouldSwapVerticalAcceleration == FALSE) {
-                if (p->qSpeedAirX > 640) {
-                    SetPlayerCallback(p, Player_8009B4C);
-                } else {
-                    SetPlayerCallback(p, Player_800EA0C);
-                }
             } else {
-                SetPlayerCallback(p, Player_8009BF0);
+                if (shouldSwapVerticalAcceleration == FALSE) {
+                    if (p->qSpeedAirX > Q(2.5)) {
+                        SetPlayerCallback(p, Player_8009B4C);
+                    } else {
+                        SetPlayerCallback(p, Player_800EA0C);
+                    }
+                } else {
+                    SetPlayerCallback(p, Player_8009BF0);
+                }
             }
 
             {
@@ -215,15 +217,15 @@ void sub_802DFC8(s16 direction, Sprite *s)
                 s->anim = ANIM_SPRING_4;
             } else {
                 s->tiles = ALLOC_TILES(ANIM_SPRING);
-                s->anim = ANIM_SPRING;
+                s->anim = ANIM__ID(SA3, SPRING);
             }
         } else {
             s->tiles = ALLOC_TILES(ANIM_SPRING);
-            s->anim = ANIM_SPRING;
+            s->anim = ANIM__ID(SA3, SPRING);
         }
     } else {
         s->tiles = ALLOC_TILES(ANIM_SPRING);
-        s->anim = ANIM_SPRING;
+        s->anim = ANIM__ID(SA3, SPRING);
         mask |= SPRITE_FLAG_MASK_MOSAIC;
     }
 

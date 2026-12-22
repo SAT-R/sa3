@@ -157,7 +157,7 @@ void sub_8038F28(Sprite *s)
     switch (gStageData.zone) {
         case ZONE_1: {
             s->tiles = ALLOC_TILES(ANIM_PLATFORM_CRUMBLING_1);
-            s->anim = ANIM_PLATFORM_CRUMBLING_1;
+            s->anim = ANIM__ID(SA3, PLATFORM_CRUMBLING_1);
             s->variant = 0;
         } break;
         case ZONE_2: {

@@ -227,7 +227,7 @@ void Lift_InitSprites(Sprite *spritePlatform, Sprite *spriteChainLink, Sprite *s
 
     spritePlatform->tiles = tiles;
     spritePlatform->oamFlags = SPRITE_OAM_ORDER(24);
-    spritePlatform->anim = ANIM_LIFT;
+    spritePlatform->anim = ANIM__ID(SA3, LIFT);
     spritePlatform->variant = 2;
     spritePlatform->qAnimDelay = Q(0);
     spritePlatform->prevVariant = -1;
@@ -240,7 +240,7 @@ void Lift_InitSprites(Sprite *spritePlatform, Sprite *spriteChainLink, Sprite *s
     tiles += MAX_TILES_VARIANT(ANIM_LIFT, 2) * TILE_SIZE_4BPP;
     spriteChainLink->tiles = tiles;
     spriteChainLink->oamFlags = SPRITE_OAM_ORDER(25);
-    spriteChainLink->anim = ANIM_LIFT;
+    spriteChainLink->anim = ANIM__ID(SA3, LIFT);
     spriteChainLink->variant = 1;
     spriteChainLink->qAnimDelay = Q(0);
     spriteChainLink->prevVariant = -1;
@@ -253,7 +253,7 @@ void Lift_InitSprites(Sprite *spritePlatform, Sprite *spriteChainLink, Sprite *s
     tiles += MAX_TILES_VARIANT(ANIM_LIFT, 1) * TILE_SIZE_4BPP;
     spriteHandle->tiles = tiles;
     spriteHandle->oamFlags = SPRITE_OAM_ORDER(24);
-    spriteHandle->anim = ANIM_LIFT;
+    spriteHandle->anim = ANIM__ID(SA3, LIFT);
     spriteHandle->variant = 0;
     spriteHandle->qAnimDelay = Q(0);
     spriteHandle->prevVariant = -1;

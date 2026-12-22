@@ -69,7 +69,7 @@ void CreateEntity_Ramp(MapEntity *me, u16 regionX, u16 regionY, u8 id)
 // Used by player.c
 u8 sub_8031BAC(Player *p)
 {
-    if (!(p->moveState & MOVESTATE_COLLIDING_ENT) || (p->sprColliding == NULL) || (p->sprColliding->anim != ANIM_RAMP)
+    if (!(p->moveState & MOVESTATE_COLLIDING_ENT) || (p->sprColliding == NULL) || (p->sprColliding->anim != ANIM__ID(SA3, RAMP))
         || (p->sprColliding->variant > 1)) {
         return 0;
     } else if (p->charFlags.runPattern <= 1) {
@@ -343,16 +343,16 @@ void sub_803213C(u8 unk38, u8 unk39, Sprite *s)
     if (CURRENT_GAME_MODE != GAME_MODE_MP_SINGLE_PACK) {
         if (unk38 != 0) {
             s->tiles = ALLOC_TILES(ANIM_RAMP);
-            s->anim = ANIM_RAMP;
+            s->anim = ANIM__ID(SA3, RAMP);
             s->variant = 0;
         } else {
             s->tiles = ALLOC_TILES_VARIANT(ANIM_RAMP, 1);
-            s->anim = ANIM_RAMP;
+            s->anim = ANIM__ID(SA3, RAMP);
             s->variant = 1;
         }
     } else {
         s->tiles = ALLOC_TILES_VARIANT(ANIM_RAMP, 1);
-        s->anim = ANIM_RAMP;
+        s->anim = ANIM__ID(SA3, RAMP);
         s->variant = 1;
         mask |= SPRITE_FLAG(MOSAIC, 1);
     }
