@@ -169,7 +169,7 @@ void TaskDestructor_PlatformRaisingWheel(struct Task *t)
 static void InitSprite(Sprite *s)
 {
     s->tiles = ALLOC_TILES(ANIM_PLATFORM_RAISING_WHEEL);
-    s->anim = ANIM_PLATFORM_RAISING_WHEEL;
+    s->anim = ANIM__ID(SA3, PLATFORM_RAISING_WHEEL);
     s->variant = 1;
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;

@@ -99,7 +99,7 @@ void Task_WaggleCoil(void)
 void WaggleCoil_InitSprite(Sprite *s)
 {
     s->tiles = ALLOC_TILES(ANIM_WAGGLE_COIL);
-    s->anim = ANIM_WAGGLE_COIL;
+    s->anim = ANIM__ID(SA3, WAGGLE_COIL);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->x = 0;

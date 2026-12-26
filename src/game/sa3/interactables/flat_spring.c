@@ -114,8 +114,8 @@ void FlatSpringTaskA(void)
 void sub_8037CA4(u8 param0, Sprite *s)
 {
     s->tiles = ALLOC_TILES(ANIM_FLAT_SPRING);
-    s->anim = ANIM_FLAT_SPRING;
-    s->variant = ((param0 & 0x1) == 0) ? 0 : 4;
+    s->anim = ANIM__ID(SA3, FLAT_SPRING);
+    s->variant = ((param0 & 0x1) == 0) ? ANIM__PATTERN(SA3, FLAT_SPRING, LEFT) : ANIM__PATTERN(SA3, FLAT_SPRING, UP);
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;
     s->qAnimDelay = 0;

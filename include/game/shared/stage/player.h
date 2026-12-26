@@ -523,11 +523,23 @@ typedef struct PlayerUnkC4 {
     s16 playerId;
 } PlayerUnkC4;
 
+typedef enum {
+    /* 0x00 */ SS_DIR_RIGHT,
+    /* 0x01 */ SS_DIR_DOWN_RIGHT,
+    /* 0x02 */ SS_DIR_DOWN,
+    /* 0x03 */ SS_DIR_DOWN_LEFT,
+    /* 0x04 */ SS_DIR_LEFT,
+    /* 0x05 */ SS_DIR_UP_LEFT,
+    /* 0x06 */ SS_DIR_UP,
+    /* 0x07 */ SS_DIR_UP_RIGHT,
+    /* 0x08 */ SS_DIR_COUNT,
+} ESuperSonicDirections;
+
 // TODO: Could these be the character flags in SA3?
 typedef struct PlayerUnk148_A {
     s16 unk0;
     s16 unk2;
-    u8 unk4;
+    ESuperSonicDirections dir;
     u8 unk5;
     u8 unk6;
     u8 unk7;

@@ -342,6 +342,7 @@ SECTIONS {
         data/data_1_2_2.o(.rodata);
         src/game/sa3/bosses/gemerl_states_data.o(.rodata);
         data/data_bosses_0.o(.rodata);
+        src/game/sa3/bosses/boss_2.o(.rodata);
         src/game/sa3/bosses/boss_3.o(.rodata);
         src/game/sa3/bosses/boss_4.o(.rodata);
         src/game/sa3/bosses/boss_5.o(.rodata);

@@ -177,8 +177,8 @@ void sub_803765C(Sprite *s, Sprite *s2, Sprite *s3)
     void *tiles = ALLOC_TILES(ANIM_DECO_ROCK);
 
     s->tiles = tiles;
-    s->anim = ANIM_DECO_ROCK;
-    s->variant = 0;
+    s->anim = ANIM__ID(SA3, DECO_ROCK);
+    s->variant = ANIM__PATTERN(SA3, DECO_ROCK, ROCK);
     s->oamFlags = SPRITE_OAM_ORDER(23);
     s->animCursor = 0;
     s->qAnimDelay = Q(0);
@@ -189,8 +189,8 @@ void sub_803765C(Sprite *s, Sprite *s2, Sprite *s3)
     s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
 
     s2->tiles = tiles;
-    s2->anim = ANIM_DECO_ROCK;
-    s2->variant = 1;
+    s2->anim = ANIM__ID(SA3, DECO_ROCK);
+    s2->variant = ANIM__PATTERN(SA3, DECO_ROCK, BIG_FRAGMENT);
     s2->oamFlags = SPRITE_OAM_ORDER(8);
     s2->animCursor = 0;
     s2->qAnimDelay = Q(0);
@@ -201,8 +201,8 @@ void sub_803765C(Sprite *s, Sprite *s2, Sprite *s3)
     s2->frameFlags = SPRITE_FLAG(PRIORITY, 0);
 
     s3->tiles = tiles + 4 * TILE_SIZE_4BPP;
-    s3->anim = ANIM_DECO_ROCK;
-    s3->variant = 2;
+    s3->anim = ANIM__ID(SA3, DECO_ROCK);
+    s3->variant = ANIM__PATTERN(SA3, DECO_ROCK, SMALL_FRAGMENT);
     s3->oamFlags = SPRITE_OAM_ORDER(8);
     s3->animCursor = 0;
     s3->qAnimDelay = Q(0);

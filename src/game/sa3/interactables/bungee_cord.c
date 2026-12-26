@@ -72,8 +72,8 @@ static void InitSprite(Sprite *s, Vec2_16 *inPositions)
     s16 i;
 
     s->tiles = ALLOC_TILES(ANIM_BUNGEE_CORD);
-    s->anim = ANIM_BUNGEE_CORD;
-    s->variant = 0;
+    s->anim = ANIM__ID(SA3, BUNGEE_CORD);
+    s->variant = ANIM__PATTERN(SA3, BUNGEE_CORD, NODE);
     s->oamFlags = SPRITE_OAM_ORDER(12);
     s->x = 0;
     s->y = 0;

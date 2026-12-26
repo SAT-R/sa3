@@ -37,15 +37,3 @@ gUnknown_080D574C:
     .global gUnknown_080D575C
 gUnknown_080D575C:
     .incbin "baserom_sa3.gba", 0x000D575C, 0x24
-
-    .global gUnknown_080D5780
-gUnknown_080D5780:
-    .incbin "baserom_sa3.gba", 0x000D5780, 0x40
-
-    .global gUnknown_080D57C0
-gUnknown_080D57C0:
-    .incbin "baserom_sa3.gba", 0x000D57C0, 0x5
-
-    .global gUnknown_080D57C5
-gUnknown_080D57C5:
-    .incbin "baserom_sa3.gba", 0x000D57C5, 0x7

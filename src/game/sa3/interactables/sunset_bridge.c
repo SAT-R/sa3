@@ -103,7 +103,7 @@ NONMATCH("asm/non_matching/game/interactables/sunset_bridge__CreateEntity_Sunset
 
     s->tiles = ALLOC_TILES(ANIM_SUNSET_BRIDGE);
     s->oamFlags = SPRITE_OAM_ORDER(24);
-    s->anim = ANIM_SUNSET_BRIDGE;
+    s->anim = ANIM__ID(SA3, SUNSET_BRIDGE);
     s->variant = 0;
     s->qAnimDelay = 0;
     s->prevVariant = -1;

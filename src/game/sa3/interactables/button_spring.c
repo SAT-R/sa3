@@ -275,9 +275,9 @@ void sub_80336A0(u8 direction, Sprite *s)
     }
 
     if ((gStageData.zone == ZONE_6) && (gStageData.act != ACT_BONUS_ENEMIES)) {
-        s->anim = ANIM_BUTTON_SPRING_6;
+        s->anim = ANIM__ID(SA3, BUTTON_SPRING_6);
     } else {
-        s->anim = ANIM_BUTTON_SPRING_1;
+        s->anim = ANIM__ID(SA3, BUTTON_SPRING_1);
     }
 
     s->oamFlags = SPRITE_OAM_ORDER(24);

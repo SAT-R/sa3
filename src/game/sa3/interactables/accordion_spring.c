@@ -20,8 +20,13 @@ typedef struct {
     /* 0x14 */ Sprite s;
     /* 0x3C */ u8 unk3C;
     /* 0x3D */ u8 unk3D;
+#ifndef BUG_FIX
     /* 0x3E */ s16 worldX;
     /* 0x40 */ s16 worldY;
+#else
+    /* 0x40 */ CamCoord worldX;
+    /* 0x44 */ CamCoord worldY;
+#endif
 } AccordionSpring; /* 0x44 */
 
 void Task_AccordionSpringMain(void);
@@ -232,10 +237,10 @@ void sub_803F9F0(Sprite *s)
         s->anim = ANIM_ACCORDION_SPRING_6;
         s->variant = 0;
     } else {
-        // s->tiles = ALLOC_TILES(ANIM_ACCORDION_SPRING_2);
+        // s->tiles = ALLOC_TILES(ANIM__ID(SA3, ACCORDION_SPRING_2));
         s->tiles = VramMalloc(0x2A);
-        s->anim = ANIM_ACCORDION_SPRING_2;
-        s->variant = 0;
+        s->anim = ANIM__ID(SA3, ACCORDION_SPRING_2);
+        s->variant = ANIM__PATTERN(SA3, ACCORDION_SPRING_2, IDLE);
     }
 
     s->oamFlags = SPRITE_OAM_ORDER(24);
@@ -255,10 +260,13 @@ bool32 sub_803FA5C(void)
     AccordionSpring *spring = TASK_DATA(gCurTask);
     MapEntity *me = spring->base.me;
     Sprite *s = &spring->s;
-    s16 worldX, worldY;
-
-    worldX = spring->worldX;
-    worldY = spring->worldY;
+#ifndef BUG_FIX
+    s16 worldX = spring->worldX;
+    s16 worldY = spring->worldY;
+#else
+    CamCoord worldX = spring->worldX;
+    CamCoord worldY = spring->worldY;
+#endif
 
     if (!IsWorldPtActive(worldX, worldY)) {
         SET_MAP_ENTITY_NOT_INITIALIZED(me, spring->base.meX);

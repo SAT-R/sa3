@@ -162,7 +162,7 @@ void sub_8038F28(Sprite *s)
         } break;
         case ZONE_2: {
             s->tiles = ALLOC_TILES(ANIM_PLATFORM_CRUMBLING_2);
-            s->anim = ANIM_PLATFORM_CRUMBLING_2;
+            s->anim = ANIM__ID(SA3, PLATFORM_CRUMBLING_2);
             s->variant = 0;
         } break;
         case ZONE_3: {

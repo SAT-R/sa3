@@ -250,7 +250,7 @@ void sub_80302A0(s16 kind, s16 param1, s16 param2, Sprite *s)
         }
 
         s->tiles = ALLOC_TILES_VARIANT(ANIM_BUTTON_SPRING_1, 15);
-        s->anim = ANIM_BUTTON_SPRING_1;
+        s->anim = ANIM__ID(SA3, BUTTON_SPRING_1);
 
         if (GetBit(gStageData.springTimerEnableBits, param2)) {
             if (param1 & 0x2) {

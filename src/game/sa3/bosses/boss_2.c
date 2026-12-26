@@ -156,8 +156,14 @@ void sub_806C8BC(void);
 bool8 sub_807A074(void);
 bool32 sub_806CF70(EggWheeler *boss);
 
-extern const u8 gUnknown_080D57C0[];
-extern const u8 gUnknown_080D57C5[];
+const TileInfo2 gUnknown_080D5780[8] = {
+    [0] = { ANIM_BOSS_2_BODY, 0, 100 },    [1] = { ANIM_BOSS_2_EGGMAN, 0, 16 },
+    [2] = { ANIM_BOSS_2_EGGMAN, 1, 16 },   [3] = { ANIM_BOSS_2_EGGMAN, 2, 16 },
+    [4] = { ANIM_BOSS_2_EGGMAN, 3, 16 },   [5] = { ANIM_PALETTE_BOSS_2_A, 0, 0 },
+    [6] = { ANIM_PALETTE_BOSS_2_B, 0, 0 }, [7] = { ANIM__ID(SA3, BREAKABLE_WALL_2), 3, 18 },
+};
+const u8 gUnknown_080D57C0[] = { 6, 4, 3, 2, 0 };
+const u8 gUnknown_080D57C5[] = { 20, 10, 30, 5, 0, 0, 0 };
 extern void sub_80781C0(Vec2_32 *, s8 *);
 extern void sub_8078920(Sprite *s, Vec2_32 *vec, s8 *param2);
 extern void sub_80789EC(Sprite *, Vec2_32 *vec, s8 *);
@@ -165,7 +171,6 @@ extern void sub_8078E34(s32 *, VoidFn);
 extern bool8 sub_8079FFC(void);
 extern void EnablePlayerMovement(void);
 extern void sub_807A4A8(void);
-extern const TileInfo2 gUnknown_080D5780[8];
 extern void sub_80BE46C(Sprite *);
 
 typedef struct {
@@ -252,9 +257,8 @@ void sub_806AAA4(EggWheeler *boss)
     Sprite *s2;
     Sprite *s3;
     SpriteTransform *tf;
-    void *temp_r8_2;
 
-    u8 *vram = VramMalloc(0x84);
+    u8 *vram = VramMalloc(132);
     s = &boss->sprBody;
     s->tiles = (void *)(BG_VRAM + 0x4040);
     s->anim = gUnknown_080D5780[0].anim;
@@ -1265,7 +1269,7 @@ void CreateBoss2Entrance(u8 *out, u8 *vram)
     temp_r4->dx = (gCamera.maxX - gCamera.minX);
     s = (Sprite *)&temp_r4->s;
     s->tiles = VramMalloc(18);
-    s->anim = ANIM_BREAKABLE_WALL_2;
+    s->anim = ANIM__ID(SA3, BREAKABLE_WALL_2);
     s->variant = 3;
     s->prevVariant = -1;
     s->x = gCamera.minX - gCamera.x;
@@ -1316,13 +1320,9 @@ void Task_Boss2Entrance(void)
 
 void sub_806BE5C(void)
 {
-    Sprite *s;
-    s16 temp_r2;
-    s16 temp_r2_2;
-    s16 temp_r2_3;
     Boss2Entrance *temp_r0 = TASK_DATA(gCurTask);
+    Sprite *s = (Sprite *)&temp_r0->s;
 
-    s = (Sprite *)&temp_r0->s;
     s->x = gCamera.minX - gCamera.x;
     s->x += I(temp_r0->unk8);
     s->y = gCamera.minY + ((s32)(gCamera.maxY - gCamera.minY) >> 1);
@@ -1349,7 +1349,7 @@ void CreateBoss2Exit(u8 *out, u8 *vram)
     strc->unkC = -Q(50);
     s = (Sprite *)&strc->s;
     s->tiles = VramMalloc(18);
-    s->anim = ANIM_BREAKABLE_WALL_2;
+    s->anim = ANIM__ID(SA3, BREAKABLE_WALL_2);
     s->variant = 3;
     s->prevVariant = -1;
     s->x = gCamera.minX - gCamera.x;

@@ -200,7 +200,7 @@ static void InitSprite(Sprite *s)
     switch (gStageData.zone) {
         case ZONE_3: {
             s->tiles = ALLOC_TILES(ANIM_PLATFORM_ON_A_PATH_3);
-            s->anim = ANIM_PLATFORM_ON_A_PATH_3;
+            s->anim = ANIM__ID(SA3, PLATFORM_ON_A_PATH_3);
             s->variant = 0;
         } break;
 

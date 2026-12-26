@@ -671,13 +671,13 @@ static void InitSprite(u16 kindA, u16 kindA2MakeWoodPlatform, Sprite *s)
     u32 flagEnableMosaic = 0;
     const u16 animsDefault[8][3] = {
         { ANIM__ID(SA3, PLATFORM_1_1), 1, MAX_TILES_VARIANT(ANIM_PLATFORM_1_1, 1) },
-        { ANIM_PLATFORM_WIDE_2_1, 0, MAX_TILES(ANIM_PLATFORM_WIDE_2_1) },
+        { ANIM__ID(SA3, PLATFORM_WIDE_2_1), 0, MAX_TILES(ANIM_PLATFORM_WIDE_2_1) },
         { ANIM_PLATFORM_SQUARE_3, 0, MAX_TILES(ANIM_PLATFORM_SQUARE_3) },
         { ANIM_PLATFORM_SQUARE_4, 0, MAX_TILES(ANIM_PLATFORM_SQUARE_4) },
         { ANIM_PLATFORM_TS, 0, MAX_TILES(ANIM_PLATFORM_TS) },
         { ANIM_PLATFORM_BOSS_6, 1, MAX_TILES_VARIANT(ANIM_PLATFORM_BOSS_6, 1) },
         { ANIM_PLATFORM_CA, 1, MAX_TILES_VARIANT(ANIM_PLATFORM_CA, 1) },
-        { ANIM_PLATFORM_TALL_2_1, 0, MAX_TILES(ANIM_PLATFORM_TALL_2_1) },
+        { ANIM__ID(SA3, PLATFORM_TALL_2_1), 0, MAX_TILES(ANIM_PLATFORM_TALL_2_1) },
     };
     const u16 animsHubworld[NUM_COURSE_ZONES][3] = {
         { ANIM_965, ZONE_1, 10 }, { ANIM_965, ZONE_2, 10 }, { ANIM_965, ZONE_3, 10 }, { ANIM_965, ZONE_4, 10 },
@@ -685,7 +685,7 @@ static void InitSprite(u16 kindA, u16 kindA2MakeWoodPlatform, Sprite *s)
     };
     const u16 array2[7][3] = {
         { ANIM__ID(SA3, PLATFORM_1_1), 0, MAX_TILES_VARIANT(ANIM_PLATFORM_1_1, 0) },
-        { ANIM_PLATFORM_2, 0, MAX_TILES_VARIANT(ANIM_PLATFORM_2, 0) },
+        { ANIM__ID(SA3, PLATFORM_2), 0, MAX_TILES_VARIANT(ANIM_PLATFORM_2, 0) },
         { ANIM_PLATFORM_CRUMBLING_3_IDLE, 0, 18 },
         { ANIM_PLATFORM_4_1, 0, 18 },
         { ANIM_PLATFORM_5_1, 0, 18 },
@@ -727,7 +727,7 @@ static void InitSprite(u16 kindA, u16 kindA2MakeWoodPlatform, Sprite *s)
             }
         }
     } else {
-        anim = ANIM_PLATFORM_2;
+        anim = ANIM__ID(SA3, PLATFORM_2);
         variant = 0;
         tileCount = MAX_TILES_VARIANT(ANIM_PLATFORM_2, 0);
         flagEnableMosaic = SPRITE_FLAG_MASK_MOSAIC;
