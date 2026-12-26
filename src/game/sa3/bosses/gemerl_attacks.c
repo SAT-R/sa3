@@ -73,7 +73,7 @@ void sub_807A6D4(GemerlAttacks *strc10C, u8 *vram)
     Sprite *s = &strc10C->spr38;
 
     s->tiles = vram;
-    s->anim = ANIM_GEMERL_TINY_MISSILE;
+    s->anim = ANIM__ID(SA3, GEMERL_TINY_MISSILE);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(18);
     s->animCursor = 0;
@@ -91,7 +91,7 @@ void sub_807A6D4(GemerlAttacks *strc10C, u8 *vram)
     for (i = 0; i < (s32)ARRAY_COUNT(strc10C->sprites6C); i++) {
         s = &strc10C->sprites6C[i];
         s->tiles = vram;
-        s->anim = ANIM_EXPLOSION_1273;
+        s->anim = ANIM__ID(SA3, EXPLOSION_1273);
         s->variant = 1;
         s->oamFlags = SPRITE_OAM_ORDER(10);
         s->animCursor = 0;

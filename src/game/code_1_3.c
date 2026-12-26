@@ -204,9 +204,9 @@ const u16 gUnknown_080D1CAE[NUM_CHARACTERS + 1][3] = {
     { ANIM__ID(SA3, MP_TXT_CHARS_AND_ACTS), 0x03, 12 }, { ANIM__ID(SA3, MP_TXT_CHARS_AND_ACTS), 0x1A, 14 },
 };
 const u16 gUnknown_080D1CD2[3][3] = {
-    { ANIM_GOAL_RING, 5, 9 },
-    { ANIM_GOAL_RING, 6, 9 },
-    { ANIM_GOAL_RING, 7, 9 },
+    { ANIM__ID(SA3, GOAL_RING), 5, 9 },
+    { ANIM__ID(SA3, GOAL_RING), 6, 9 },
+    { ANIM__ID(SA3, GOAL_RING), 7, 9 },
 };
 const u16 gUnknown_080D1CE4[NUM_LANGUAGES][3][3] = {
     [JAPANESE] = {
@@ -2083,7 +2083,7 @@ void sub_8055614(Strc_2A4_8053284 *strc)
 
     s = &strc->sprite23C;
     s->tiles = VramMalloc(6U);
-    s->anim = ANIM_GOAL_RING;
+    s->anim = ANIM__ID(SA3, GOAL_RING);
     s->variant = 8;
     s->oamFlags = SPRITE_OAM_ORDER(2);
     s->frameFlags = 0x40000;

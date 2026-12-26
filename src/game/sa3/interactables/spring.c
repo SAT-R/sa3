@@ -214,7 +214,7 @@ void sub_802DFC8(s16 direction, Sprite *s)
                 s->anim = ANIM__ID(SA3, SPRING_6);
             } else if (gStageData.zone == ZONE_4) {
                 s->tiles = ALLOC_TILES(ANIM_SPRING_4);
-                s->anim = ANIM_SPRING_4;
+                s->anim = ANIM__ID(SA3, SPRING_4);
             } else {
                 s->tiles = ALLOC_TILES(ANIM_SPRING);
                 s->anim = ANIM__ID(SA3, SPRING);

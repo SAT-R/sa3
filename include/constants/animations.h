@@ -675,10 +675,95 @@ typedef enum {
     /* 937 */ ANIM__ID(SA3, PLATFORM_BOSS_6), // TODO: Is it used elsewhere?
     /* 938 */ ANIM__ID(SA3, PLATFORM_CRUMBLING_6),
     /* 939 */ ANIM__ID(SA3, SPRING_PLATFORM_6),
-
-    /* 995 */ ANIM__ID(SA3, BUTTON_SPRING_6) = 995,
-
-    /* 1028 */ ANIM__ID(SA3, STAGE_NOTIF_TEXT_A) = 1028,
+    /* 940 */ ANIM__ID(SA3, MAZE), // 0=Std, 1=Blink Left, 2=Blink Right, 3=Downward std, 6=Corner, 7=Un-Launcher
+    /* 941 */ ANIM__ID(SA3, ACCORDION_SPRING_6),
+    /* 942 */ ANIM__ID(SA3, PLATFORM_ON_A_PATH_6),
+    /* 943 */ ANIM__ID(SA3, PENDULUM_CYBER),
+    /* 944 */ ANIM__ID(SA3, ANIM_944),
+    /* 945 */ ANIM__ID(SA3, MUD_FX),
+    /* 946 */ ANIM__ID(SA3, ANIM_946),
+    /* 947 */ ANIM__ID(SA3, ANIM_947),
+    /* 948 */ ANIM__ID(SA3, GOAL_RING),
+    /* 949 */ ANIM__ID(SA3, SUCTION_VERTICAL),
+    /* 950 */ ANIM__ID(SA3, SUCTION_HORIZONTAL),
+    /* 951 */ ANIM__ID(SA3, PLATFORM_CRUMBLING_4),
+    /* 952 */ ANIM__ID(SA3, PLATFORM_CRUMBLING_5),
+    /* 953 */ ANIM__ID(SA3, BREAKABLE_WALL_4),
+    /* 954 */ ANIM__ID(SA3, BREAKABLE_WALL_5),
+    /* 955 */ ANIM__ID(SA3, SUCTION_STREAM_HORIZONTAL),
+    /* 956 */ ANIM__ID(SA3, SUCTION_STREAM_VERTICAL),
+    /* 957 */ ANIM__ID(SA3, PLATFORM_5_1),
+    /* 958 */ ANIM__ID(SA3, PLATFORM_5_2),
+    /* 959 */ ANIM__ID(SA3, BOSS_7_WIDE_PLATFORM),
+    /* 960 */ ANIM__ID(SA3, ANIM_960),
+    /* 961 */ ANIM__ID(SA3, BOSS_7_NARROW_PLATFORM),
+    /* 962 */ ANIM__ID(SA3, BOSS_7_TUNNEL),
+    /* 963 */ ANIM__ID(SA3, PLATFORM_4_1),
+    /* 964 */ ANIM__ID(SA3, PLATFORM_SQUARE_4),
+    /* 965 */ ANIM__ID(SA3, ANIM_965),
+    /* 966 */ ANIM__ID(SA3, BREAKABLE_WALL_6),
+    /* 967 */ ANIM__ID(SA3, PLATFORM_CRUMBLE_6),
+    /* 968 */ ANIM__ID(SA3, SEESAW_3),
+    /* 969 */ ANIM__ID(SA3, WINDUP_BLOCK_7),
+    /* 970 */ ANIM__ID(SA3, ANIM_970),
+    /* 971 */ ANIM__ID(SA3, WATER_ENTER_OR_LEAVE),
+    /* 972 */ ANIM__ID(SA3, WATER_RUNNING_PARTICLES),
+    /* 973 */ ANIM__ID(SA3, WATER_SURFACE),
+    /* 974 */ ANIM__ID(SA3, PLATFORM_TS),
+    /* 975 */ ANIM__ID(SA3, ANIM_975),
+    /* 976 */ ANIM__ID(SA3, TOY_BALLOON_POPPED),
+    /* 977 */ ANIM__ID(SA3, OMOCHAO0),
+    /* 978 */ ANIM__ID(SA3, OMOCHAO1),
+    /* 979 */ ANIM__ID(SA3, OMOCHAO2),
+    /* 980 */ ANIM__ID(SA3, OMOCHAO3),
+    /* 981 */ ANIM__ID(SA3, OMOCHAO4),
+    /* 982 */ ANIM__ID(SA3, OMOCHAO5),
+    /* 983 */ ANIM__ID(SA3, ACT_RING), // 0 = Act 1, 1 = Act 2, 2 = Act 3, 3 = Crown (completed stage)
+    /* 984 */ ANIM__ID(SA3, SPRING_PLATFORM_4),
+    /* 985 */ ANIM__ID(SA3, ANIM_985),
+    /* 986 */ ANIM__ID(SA3, SLOW_LIFT_7),
+    /* 987 */ ANIM__ID(SA3, SPRING_4),
+    /* 988 */ ANIM__ID(SA3, SPIKES_4),
+    /* 989 */ ANIM__ID(SA3, PLATFORM_WITH_SWITCH_W02),
+    /* 990 */ ANIM__ID(SA3, PLATFORM_WITH_SWITCH_W03),
+    /* 991 */ ANIM__ID(SA3, PLATFORM_WITH_SWITCH_W04),
+    /* 992 */ ANIM__ID(SA3, PLATFORM_WITH_SWITCH_W05),
+    /* 993 */ ANIM__ID(SA3, PLATFORM_WITH_SWITCH_W06),
+    /* 994 */ ANIM__ID(SA3, PLATFORM_WITH_SWITCH_W07),
+    /* 995 */ ANIM__ID(SA3, BUTTON_SPRING_6),
+    /* 996 */ ANIM__ID(SA3, FINALZONE_RING),
+    /* 997 */ ANIM__ID(SA3, PLATFORM_BONUS),
+    /* 998 */ ANIM__ID(SA3, PLATFORM_998),
+    /* 999 */ ANIM__ID(SA3, MUD_FX_CHAOS_ANGEL), // ANIM_MUD_FX with lighter colors, only used in Chaos Angel
+    /* 1000 */ ANIM__ID(SA3, MUD_FX_1000),
+    /* 1001 */ ANIM__ID(SA3, CHAO_NEUTRAL),
+    /* 1002 */ ANIM__ID(SA3, CHAO_UNSURE),
+    /* 1003 */ ANIM__ID(SA3, CHAO_LOOK_OUT),
+    /* 1004 */ ANIM__ID(SA3, CHAO_SITTING),
+    /* 1005 */ ANIM__ID(SA3, CHAO_STANDING),
+    /* 1006 */ ANIM__ID(SA3, CHAO_WALKING),
+    /* 1007 */ ANIM__ID(SA3, TITLE_PRESS_START_JP), // 0: PRESS START, 1: GBA COLOR SETTING, 2: GBA SP COLOR SETTING
+    /* 1008 */ ANIM__ID(SA3, TITLE_COPYRIGHT),
+    /* 1009 */ ANIM__ID(SA3, TITLE_PRESS_START_EN), // 0: PRESS START, 1: GBA COLOR SETTING, 2: GBA SP COLOR SETTING
+    /* 1010 */ ANIM__ID(SA3, TITLE_PRESS_START_DE),
+    /* 1011 */ ANIM__ID(SA3, TITLE_PRESS_START_FR),
+    /* 1012 */ ANIM__ID(SA3, TITLE_PRESS_START_ES),
+    /* 1013 */ ANIM__ID(SA3, TITLE_PRESS_START_IT),
+    /* 1014 */ ANIM__ID(SA3, MAIN_MENU_BUTTONS_JP),
+    /* 1015 */ ANIM__ID(SA3, MAIN_MENU_CHAO_HEAD), // 8bpp (and 4bpp for body and lobe)
+    /* 1016 */ ANIM__ID(SA3, MP_MSG_BOTTOM),
+    /* 1017 */ ANIM__ID(SA3, MP_MSG_MESSAGES),
+    /* 1018 */ ANIM__ID(SA3, MAIN_MENU_BUTTONS_EN),
+    /* 1019 */ ANIM__ID(SA3, MAIN_MENU_BUTTONS_DE),
+    /* 1020 */ ANIM__ID(SA3, MAIN_MENU_BUTTONS_FR),
+    /* 1021 */ ANIM__ID(SA3, MAIN_MENU_BUTTONS_ES),
+    /* 1022 */ ANIM__ID(SA3, MAIN_MENU_BUTTONS_IT),
+    /* 1023 */ ANIM__ID(SA3, OPTIONS_CONTROLS),
+    /* 1024 */ ANIM__ID(SA3, OPTIONS_UNK_JP_1024),
+    /* 1025 */ ANIM__ID(SA3, OPTIONS_UNK_JP_1025),
+    /* 1026 */ ANIM__ID(SA3, OPTIONS_LANGUAGES),
+    /* 1027 */ ANIM__ID(SA3, OPTIONS_KEYBOARD_UI),
+    /* 1028 */ ANIM__ID(SA3, STAGE_NOTIF_TEXT_A),
     /* 1029 */ ANIM__ID(SA3, STAGE_NOTIF_TEXT_B),
     /* 1030 */ ANIM__ID(SA3, OPTIONS_ELEMENTS_JP),
 
@@ -743,12 +828,161 @@ typedef enum {
     ANIM__ID(SA3, SP_STAGE_EMERALD_BLUE),
     ANIM__ID(SA3, SP_STAGE_EMERALD_YELLOW),
     ANIM__ID(SA3, SP_STAGE_EMERALD_GREEN),
-    // 1150
-    ANIM__ID(SA3, SP_STAGE_EMERALD_WHITE),
-    ANIM__ID(SA3, SP_STAGE_EMERALD_CYAN),
-    ANIM__ID(SA3, SP_STAGE_EMERALD_PURPLE),
-
-    ANIM__ID(SA3, BONUS_UI_X) = 1165,
+    /* 1150 */ ANIM__ID(SA3, SP_STAGE_EMERALD_WHITE),
+    /* 1151 */ ANIM__ID(SA3, SP_STAGE_EMERALD_CYAN),
+    /* 1152 */ ANIM__ID(SA3, SP_STAGE_EMERALD_PURPLE),
+    /* 1153 */ ANIM__ID(SA3, SP_STAGE_DISCLAIMERS),
+    /* 1154 */ ANIM__ID(SA3, BONUS_CAPSULE),
+    /* 1155 */ ANIM__ID(SA3, BONUS_CAPSULE_POINTS),
+    /* 1156 */ ANIM__ID(SA3, BONUS_CAPSULE_SWITCH),
+    /* 1157 */ ANIM__ID(SA3, BONUS_UI_EXCLAMATION),
+    /* 1158 */ ANIM__ID(SA3, BONUS_UI_COUNTDOWN),
+    /* 1159 */ ANIM__ID(SA3, BONUS_UI_TIMER_DIGITS),
+    /* 1160 */ ANIM__ID(SA3, BONUS_UI_SCORE),
+    /* 1161 */ ANIM__ID(SA3, 1161),
+    /* 1162 */ ANIM__ID(SA3, 1162),
+    /* 1163 */ ANIM__ID(SA3, BONUS_UI_FLOWER),
+    /* 1164 */ ANIM__ID(SA3, BONUS_UI_BAR),
+    /* 1165 */ ANIM__ID(SA3, BONUS_UI_X),
+    /* 1166 */ ANIM__ID(SA3, SPINNER),
+    /* 1167 */ ANIM__ID(SA3, CONDOR),
+    /* 1168 */ ANIM__ID(SA3, AKATENTO),
+    /* 1169 */ ANIM__ID(SA3, AOTENTO),
+    /* 1170 */ ANIM__ID(SA3, CONDOR_PROJ),
+    /* 1171 */ ANIM__ID(SA3, APE),
+    /* 1172 */ ANIM__ID(SA3, APE_PROJ),
+    /* 1173 */ ANIM__ID(SA3, FROG),
+    /* 1174 */ ANIM__ID(SA3, MINIMOLE),
+    /* 1175 */ ANIM__ID(SA3, BUZZER),
+    /* 1176 */ ANIM__ID(SA3, BUZZER_PROJ),
+    /* 1177 */ ANIM__ID(SA3, JOUSUN), /* Green Plane */
+    /* 1178 */ ANIM__ID(SA3, TAKKON), /* Red Octopus */
+    /* 1179 */ ANIM__ID(SA3, UUTSUBO), /* Yellow Eel */
+    /* 1180 */ ANIM__ID(SA3, TAKKON_PROJ),
+    /* 1181 */ ANIM__ID(SA3, BUBU),
+    /* 1182 */ ANIM__ID(SA3, GAOGAO),
+    /* 1183 */ ANIM__ID(SA3, GUARD),
+    /* 1184 */ ANIM__ID(SA3, GUARD_PROJ),
+    /* 1185 */ ANIM__ID(SA3, JUGGLING),
+    /* 1186 */ ANIM__ID(SA3, JUGGLING_PROJ),
+    /* 1187 */ ANIM__ID(SA3, GINPE), /* Penguin */
+    /* 1188 */ ANIM__ID(SA3, GINPE_PROJ),
+    /* 1189 */ ANIM__ID(SA3, PUFFER),
+    /* 1190 */ ANIM__ID(SA3, PUFFER_PROJ),
+    /* 1191 */ ANIM__ID(SA3, YADOKKA),
+    /* 1192 */ ANIM__ID(SA3, SNOWMAN),
+    /* 1193 */ ANIM__ID(SA3, SNOWMAN_PROJ),
+    /* 1194 */ ANIM__ID(SA3, KYACCHAA), /* Spider */
+    /* 1195 */ ANIM__ID(SA3, KYACCHAA_PROJ),
+    /* 1196 */ ANIM__ID(SA3, GURUGURU),
+    /* 1197 */ ANIM__ID(SA3, KAMAKI), /* Mantis */
+    /* 1198 */ ANIM__ID(SA3, KAMAKI_PROJ),
+    /* 1199 */ ANIM__ID(SA3, CLAMP),
+    /* 1200 */ ANIM__ID(SA3, CLAMP_PROJ),
+    /* 1201 */ ANIM__ID(SA3, MARRUN),
+    /* 1202 */ ANIM__ID(SA3, MUUGADEN),
+    /* 1203 */ ANIM__ID(SA3, MUUGADEN_PART),
+    /* 1204 */ ANIM__ID(SA3, MUUGADEN_PROJ),
+    /* 1205 */ ANIM__ID(SA3, BOSS_1_GROUND_PLATE),
+    /* 1206 */ ANIM__ID(SA3, BOSS_1_HAMMER_HEAD), // 8bpp
+    /* 1207 */ ANIM__ID(SA3, BOSS_1_JOINT),
+    /* 1208 */ ANIM__ID(SA3, BOSS_1_COCKPIT),
+    /* 1209 */ ANIM__ID(SA3, PALETTE_BOSS_1_HAMMER_HIT),
+    /* 1210 */ ANIM__ID(SA3, PALETTE_BOSS_1_COCKPIT_HIT),
+    /* 1211 */ ANIM__ID(SA3, PALETTE_BOSS_1_MACHINE_HIT),
+    /* 1212 */ ANIM__ID(SA3, BOSS_2_BODY), // 8bpp
+    /* 1213 */ ANIM__ID(SA3, BOSS_2_EGGMAN),
+    /* 1214 */ ANIM__ID(SA3, PALETTE_BOSS_2_A),
+    /* 1215 */ ANIM__ID(SA3, PALETTE_BOSS_2_B),
+    /* 1216 */ ANIM__ID(SA3, BOSS_3_COCKPIT),
+    /* 1217 */ ANIM__ID(SA3, BOSS_3_DISC),
+    /* 1218 */ ANIM__ID(SA3, BOSS_3_SCREW),
+    /* 1219 */ ANIM__ID(SA3, BOSS_3_ANKLE),
+    /* 1220 */ ANIM__ID(SA3, BOSS_3_FOOT),
+    /* 1221 */ ANIM__ID(SA3, BOSS_3_PROJ),
+    /* 1222 */ ANIM__ID(SA3, BOSS_3_EGGMAN),
+    /* 1223 */ ANIM__ID(SA3, PALETTE_BOSS_3_A),
+    /* 1224 */ ANIM__ID(SA3, PALETTE_BOSS_3_B),
+    /* 1225 */ ANIM__ID(SA3, BOSS_4_BOX),
+    /* 1226 */ ANIM__ID(SA3, BOSS_4_LID),
+    /* 1227 */ ANIM__ID(SA3, BOSS_4_COCKPIT),
+    /* 1228 */ ANIM__ID(SA3, BOSS_4_GEMERL_MISSILE),
+    /* 1229 */ ANIM__ID(SA3, BOSS_4_GEMERL_IMPACT),
+    /* 1230 */ ANIM__ID(SA3, BOSS_4_ARROW),
+    /* 1231 */ ANIM__ID(SA3, BOSS_4_GEMERL_MACE),
+    /* 1232 */ ANIM__ID(SA3, BOSS_4_GEMERL_MACE_NODE),
+    /* 1233 */ ANIM__ID(SA3, BOSS_4_CLOWN_FACE),
+    /* 1234 */ ANIM__ID(SA3, BOSS_4_CLOWN_COUPLING),
+    /* 1235 */ ANIM__ID(SA3, BOSS_4_CLOWN_NECK),
+    /* 1236 */ ANIM__ID(SA3, BOSS_4_CONFETTI),
+    /* 1237 */ ANIM__ID(SA3, PALETTE_BOSS_4_A),
+    /* 1238 */ ANIM__ID(SA3, PALETTE_BOSS_4_B),
+    /* 1239 */ ANIM__ID(SA3, BOSS_5_COCKPIT),
+    /* 1240 */ ANIM__ID(SA3, BOSS_5_MACE),
+    /* 1241 */ ANIM__ID(SA3, BOSS_5_MACE_NODE),
+    /* 1242 */ ANIM__ID(SA3, BOSS_5_GEAR),
+    /* 1243 */ ANIM__ID(SA3, BOSS_5_RAIL),
+    /* 1244 */ ANIM__ID(SA3, BOSS_5_EGGMAN),
+    /* 1245 */ ANIM__ID(SA3, PALETTE_BOSS_5_A),
+    /* 1246 */ ANIM__ID(SA3, PALETTE_BOSS_5_B),
+    /* 1247 */ ANIM__ID(SA3, BOSS_5_FALLING_PLATFORM),
+    /* 1248 */ ANIM__ID(SA3, BOSS_6_COCKPIT),
+    /* 1249 */ ANIM__ID(SA3, BOSS_6_GEMERL),
+    /* 1250 */ ANIM__ID(SA3, BOSS_6_SHIELDING),
+    /* 1251 */ ANIM__ID(SA3, BOSS_6_HOSE),
+    /* 1252 */ ANIM__ID(SA3, BOSS_6_BALL),
+    /* 1253 */ ANIM__ID(SA3, BOSS_6_EGGMAN),
+    /* 1254 */ ANIM__ID(SA3, PALETTE_BOSS_6_A),
+    /* 1255 */ ANIM__ID(SA3, PALETTE_BOSS_6_B),
+    /* 1256 */ ANIM__ID(SA3, BOSS_7_COCKPIT),
+    /* 1257 */ ANIM__ID(SA3, BOSS_7_GEMERL),
+    /* 1258 */ ANIM__ID(SA3, BOSS_7_RAIL_CHAIN),
+    /* 1259 */ ANIM__ID(SA3, BOSS_7_EGGMAN_ROTATED),
+    /* 1260 */ ANIM__ID(SA3, BOSS_7_EGGMAN),
+    /* 1261 */ ANIM__ID(SA3, BOSS_7_EGGMAN_Y_FLIPPED),
+    /* 1262 */ ANIM__ID(SA3, PALETTE_BOSS_7_A),
+    /* 1263 */ ANIM__ID(SA3, PALETTE_BOSS_7_B),
+    /* 1264 */ ANIM__ID(SA3, BOSS_FINAL_PROJ),
+    /* 1265 */ ANIM__ID(SA3, BOSS_FINAL_HAND),
+    /* 1266 */ ANIM__ID(SA3, BOSS_FINAL_GLASS),
+    /* 1267 */ ANIM__ID(SA3, BOSS_FINAL_EGGMAN),
+    /* 1268 */ ANIM__ID(SA3, PALETTE_BOSS_FINAL_A),
+    /* 1269 */ ANIM__ID(SA3, PALETTE_BOSS_FINAL_B),
+    /* 1270 */ ANIM__ID(SA3, BOSS_FINAL_EXPLOSION),
+    /* 1271 */ ANIM__ID(SA3, NEO_EGGMOBILE),
+    /* 1272 */ ANIM__ID(SA3, EGGMAN_SIDE),
+    /* 1273 */ ANIM__ID(SA3, EXPLOSION_1273),
+    /* 1274 */ ANIM__ID(SA3, BOSS_DEBRIS_A),
+    /* 1275 */ ANIM__ID(SA3, BOSS_DEBRIS_B),
+    /* 1276 */ ANIM__ID(SA3, BOSS_DEBRIS_C),
+    /* 1277 */ ANIM__ID(SA3, BOSS_EXTRA_BODY), // Ultimate Gemerl
+    /* 1278 */ ANIM__ID(SA3, BOSS_EXTRA_CLAW),
+    /* 1279 */ ANIM__ID(SA3, BOSS_EXTRA_ARM_NODE),
+    /* 1280 */ ANIM__ID(SA3, BOSS_EXTRA_MISSILE),
+    /* 1281 */ ANIM__ID(SA3, BOSS_EXTRA_MISSILE_EXPLOSION),
+    /* 1282 */ ANIM__ID(SA3, PALETTE_BOSS_EXTRA_A),
+    /* 1283 */ ANIM__ID(SA3, PALETTE_BOSS_EXTRA_B),
+    /* 1284 */ ANIM__ID(SA3, BOSS_EXTRA_ELECTRIC_SPARK),
+    /* 1285 */ ANIM__ID(SA3, PALETTE_BOSS_EXTRA_C),
+    /* 1286 */ ANIM__ID(SA3, GEMERL_IDLE),
+    /* 1287 */ ANIM__ID(SA3, GEMERL_DEFEATED),
+    /* 1288 */ ANIM__ID(SA3, GEMERL_GET_UP),
+    /* 1289 */ ANIM__ID(SA3, GEMERL_SNIFF),
+    /* 1290 */ ANIM__ID(SA3, GEMERL_HOVER_AWAY),
+    /* 1291 */ ANIM__ID(SA3, GEMERL_DASH),
+    /* 1292 */ ANIM__ID(SA3, GEMERL_DASH_DUST),
+    /* 1293 */ ANIM__ID(SA3, GEMERL_DASH_CHARGE),
+    /* 1294 */ ANIM__ID(SA3, GEMERL_SHIELD),
+    /* 1295 */ ANIM__ID(SA3, GEMERL_LAND_1ST),
+    /* 1296 */ ANIM__ID(SA3, GEMERL_LAND_2ND),
+    /* 1297 */ ANIM__ID(SA3, GEMERL_LAND_3RD),
+    /* 1298 */ ANIM__ID(SA3, GEMERL_TINY_MISSILE),
+    /* 1299 */ ANIM__ID(SA3, GEMERL_INIT_LAUNCH_JUMP), // TODO: Name not official!
+    /* 1300 */ ANIM__ID(SA3, GEMERL_LAUNCH_JUMP_CLOUD), // TODO: Name not official!
+    /* 1301 */ ANIM__ID(SA3, GEMERL_ROTATE_JUMP), // TODO: Name not official!
+    /* 1302 */ ANIM__ID(SA3, GEMERL_BOOSTING),
+    /* 1303 */ ANIM__ID(SA3, GEMERL_HANGING),
+    /* 1304 */ ANIM__ID(SA3, PALETTE_GEMERL_HIT),
 
     // Super Sonic : 1305 - 1307
     // (1305 : a ton of variants/patterns)
@@ -1051,241 +1285,4 @@ typedef enum {
     ANIM__PATTERN_COUNT(SA3, BUNGEE_CORD),
 } EAnimPatternSA3;
 
-#define ANIM_MAZE                      940 // 0=Std, 1=Blink Left, 2=Blink Right, 3=Downward std, 6=Corner, 7=Un-Launcher
-#define ANIM_ACCORDION_SPRING_6        941
-#define ANIM_PLATFORM_ON_A_PATH_6      942
-#define ANIM_PENDULUM_CYBER            943
-#define ANIM_944                       944
-#define ANIM_MUD_FX                    945
-#define ANIM_946                       946
-#define ANIM_947                       947
-#define ANIM_GOAL_RING                 948
-#define ANIM_SUCTION_VERTICAL          949
-#define ANIM_SUCTION_HORIZONTAL        950
-#define ANIM_PLATFORM_CRUMBLING_4      951
-#define ANIM_PLATFORM_CRUMBLING_5      952
-#define ANIM_BREAKABLE_WALL_4          953
-#define ANIM_BREAKABLE_WALL_5          954
-#define ANIM_SUCTION_STREAM_HORIZONTAL 955
-#define ANIM_SUCTION_STREAM_VERTICAL   956
-#define ANIM_PLATFORM_5_1              957
-#define ANIM_PLATFORM_5_2              958
-#define ANIM_BOSS_7_WIDE_PLATFORM      959
-#define ANIM_BOSS_7_NARROW_PLATFORM    961
-#define ANIM_BOSS_7_TUNNEL             962
-#define ANIM_PLATFORM_4_1              963
-#define ANIM_PLATFORM_SQUARE_4         964
-#define ANIM_965                       965
-#define ANIM_BREAKABLE_WALL_6          966
-#define ANIM_PLATFORM_CRUMBLE_6        967
-#define ANIM_SEESAW_3                  968
-#define ANIM_WINDUP_BLOCK_7            969
-#define ANIM_WATER_ENTER_OR_LEAVE      971
-#define ANIM_WATER_RUNNING_PARTICLES   972
-#define ANIM_WATER_SURFACE             973
-#define ANIM_PLATFORM_TS               974
-#define ANIM_TOY_BALLOON_POPPED        976
-#define ANIM_OMOCHAO0                  977
-#define ANIM_OMOCHAO1                  978
-#define ANIM_OMOCHAO2                  979
-#define ANIM_OMOCHAO3                  980
-#define ANIM_OMOCHAO4                  981
-#define ANIM_OMOCHAO5                  982
-#define ANIM_ACT_RING                  983 // 0 = Act 1, 1 = Act 2, 2 = Act 3, 3 = Crown (completed stage)
-#define ANIM_SPRING_PLATFORM_4         984
-#define ANIM_SLOW_LIFT_7               986
-#define ANIM_SPRING_4                  987
-#define ANIM_SPIKES_4                  988
-#define ANIM_PLATFORM_WITH_SWITCH_W02  989
-#define ANIM_PLATFORM_WITH_SWITCH_W03  990
-#define ANIM_PLATFORM_WITH_SWITCH_W04  991
-#define ANIM_PLATFORM_WITH_SWITCH_W05  992
-#define ANIM_PLATFORM_WITH_SWITCH_W06  993
-#define ANIM_PLATFORM_WITH_SWITCH_W07  994
-#define ANIM_BUTTON_SPRING_6           995
-#define ANIM_FINALZONE_RING            996
-#define ANIM_PLATFORM_BONUS            997
-#define ANIM_PLATFORM_998              998
-#define ANIM_MUD_FX_CHAOS_ANGEL        999 // ANIM_MUD_FX with lighter colors, only used in Chaos Angel
-#define ANIM_MUD_FX_1000               1000
-#define ANIM_CHAO_NEUTRAL              1001
-#define ANIM_CHAO_UNSURE               1002
-#define ANIM_CHAO_LOOK_OUT             1003
-#define ANIM_CHAO_SITTING              1004
-#define ANIM_CHAO_STANDING             1005
-#define ANIM_CHAO_WALKING              1006
-#define ANIM_TITLE_PRESS_START_JP      1007 // 0: PRESS START, 1: GBA COLOR SETTING, 2: GBA SP COLOR SETTING
-#define ANIM_TITLE_COPYRIGHT           1008
-#define ANIM_TITLE_PRESS_START_EN      1009 // 0: PRESS START, 1: GBA COLOR SETTING, 2: GBA SP COLOR SETTING
-#define ANIM_TITLE_PRESS_START_DE      1010
-#define ANIM_TITLE_PRESS_START_FR      1011
-#define ANIM_TITLE_PRESS_START_ES      1012
-#define ANIM_TITLE_PRESS_START_IT      1013
-#define ANIM_MAIN_MENU_BUTTONS_JP      1014
-#define ANIM_MAIN_MENU_CHAO_HEAD       1015 // 8bpp (and 4bpp for body and lobe)
-#define ANIM_MP_MSG_BOTTOM             1016
-#define ANIM_MP_MSG_MESSAGES           1017
-#define ANIM_MAIN_MENU_BUTTONS_EN      1018
-#define ANIM_MAIN_MENU_BUTTONS_DE      1019
-#define ANIM_MAIN_MENU_BUTTONS_FR      1020
-#define ANIM_MAIN_MENU_BUTTONS_ES      1021
-#define ANIM_MAIN_MENU_BUTTONS_IT      1022
-#define ANIM_OPTIONS_CONTROLS          1023
-#define ANIM_OPTIONS_UNK_JP_1024       1024
-#define ANIM_OPTIONS_UNK_JP_1025       1025
-#define ANIM_OPTIONS_LANGUAGES         1026
-#define ANIM_OPTIONS_KEYBOARD_UI       1027
-
-#define ANIM_SP_STAGE_DISCLAIMERS         1153
-#define ANIM_BONUS_CAPSULE                1154
-#define ANIM_BONUS_CAPSULE_POINTS         1155
-#define ANIM_BONUS_CAPSULE_SWITCH         1156
-#define ANIM_BONUS_UI_EXCLAMATION         1157
-#define ANIM_BONUS_UI_COUNTDOWN           1158
-#define ANIM_BONUS_UI_TIMER_DIGITS        1159
-#define ANIM_BONUS_UI_SCORE               1160
-#define ANIM_BONUS_UI_FLOWER              1163
-#define ANIM_BONUS_UI_BAR                 1164
-#define ANIM_BONUS_UI_X                   1165
-#define ANIM_SPINNER                      1166
-#define ANIM_CONDOR                       1167
-#define ANIM_AKATENTO                     1168
-#define ANIM_AOTENTO                      1169
-#define ANIM_CONDOR_PROJ                  1170
-#define ANIM_APE                          1171
-#define ANIM_APE_PROJ                     1172
-#define ANIM_FROG                         1173
-#define ANIM_MINIMOLE                     1174
-#define ANIM_BUZZER                       1175
-#define ANIM_BUZZER_PROJ                  1176
-#define ANIM_JOUSUN                       1177 /* Green Plane */
-#define ANIM_TAKKON                       1178 /* Red Octopus */
-#define ANIM_UUTSUBO                      1179 /* Yellow Eel */
-#define ANIM_TAKKON_PROJ                  1180
-#define ANIM_BUBU                         1181
-#define ANIM_GAOGAO                       1182
-#define ANIM_GUARD                        1183
-#define ANIM_GUARD_PROJ                   1184
-#define ANIM_JUGGLING                     1185
-#define ANIM_JUGGLING_PROJ                1186
-#define ANIM_GINPE                        1187 /* Penguin */
-#define ANIM_GINPE_PROJ                   1188
-#define ANIM_PUFFER                       1189
-#define ANIM_PUFFER_PROJ                  1190
-#define ANIM_YADOKKA                      1191
-#define ANIM_SNOWMAN                      1192
-#define ANIM_SNOWMAN_PROJ                 1193
-#define ANIM_KYACCHAA                     1194 /* Spider */
-#define ANIM_KYACCHAA_PROJ                1195
-#define ANIM_GURUGURU                     1196
-#define ANIM_KAMAKI                       1197 /* Mantis */
-#define ANIM_KAMAKI_PROJ                  1198
-#define ANIM_CLAMP                        1199
-#define ANIM_CLAMP_PROJ                   1200
-#define ANIM_MARRUN                       1201
-#define ANIM_MUUGADEN                     1202
-#define ANIM_MUUGADEN_PART                1203
-#define ANIM_MUUGADEN_PROJ                1204
-#define ANIM_BOSS_1_GROUND_PLATE          1205
-#define ANIM_BOSS_1_HAMMER_HEAD           1206 // 8bpp
-#define ANIM_BOSS_1_JOINT                 1207
-#define ANIM_BOSS_1_COCKPIT               1208
-#define ANIM_PALETTE_BOSS_1_HAMMER_HIT    1209
-#define ANIM_PALETTE_BOSS_1_COCKPIT_HIT   1210
-#define ANIM_PALETTE_BOSS_1_MACHINE_HIT   1211
-#define ANIM_BOSS_2_BODY                  1212 // 8bpp
-#define ANIM_BOSS_2_EGGMAN                1213
-#define ANIM_PALETTE_BOSS_2_A             1214
-#define ANIM_PALETTE_BOSS_2_B             1215
-#define ANIM_BOSS_3_COCKPIT               1216
-#define ANIM_BOSS_3_DISC                  1217
-#define ANIM_BOSS_3_SCREW                 1218
-#define ANIM_BOSS_3_ANKLE                 1219
-#define ANIM_BOSS_3_FOOT                  1220
-#define ANIM_BOSS_3_PROJ                  1221
-#define ANIM_BOSS_3_EGGMAN                1222
-#define ANIM_PALETTE_BOSS_3_A             1223
-#define ANIM_PALETTE_BOSS_3_B             1224
-#define ANIM_BOSS_4_BOX                   1225
-#define ANIM_BOSS_4_LID                   1226
-#define ANIM_BOSS_4_COCKPIT               1227
-#define ANIM_BOSS_4_GEMERL_MISSILE        1228
-#define ANIM_BOSS_4_GEMERL_IMPACT         1229
-#define ANIM_BOSS_4_ARROW                 1230
-#define ANIM_BOSS_4_GEMERL_MACE           1231
-#define ANIM_BOSS_4_GEMERL_MACE_NODE      1232
-#define ANIM_BOSS_4_CLOWN_FACE            1233
-#define ANIM_BOSS_4_CLOWN_COUPLING        1234
-#define ANIM_BOSS_4_CLOWN_NECK            1235
-#define ANIM_BOSS_4_CONFETTI              1236
-#define ANIM_PALETTE_BOSS_4_A             1237
-#define ANIM_PALETTE_BOSS_4_B             1238
-#define ANIM_BOSS_5_COCKPIT               1239
-#define ANIM_BOSS_5_MACE                  1240
-#define ANIM_BOSS_5_MACE_NODE             1241
-#define ANIM_BOSS_5_GEAR                  1242
-#define ANIM_BOSS_5_RAIL                  1243
-#define ANIM_BOSS_5_EGGMAN                1244
-#define ANIM_PALETTE_BOSS_5_A             1245
-#define ANIM_PALETTE_BOSS_5_B             1246
-#define ANIM_BOSS_5_FALLING_PLATFORM      1247
-#define ANIM_BOSS_6_COCKPIT               1248
-#define ANIM_BOSS_6_GEMERL                1249
-#define ANIM_BOSS_6_SHIELDING             1250
-#define ANIM_BOSS_6_HOSE                  1251
-#define ANIM_BOSS_6_BALL                  1252
-#define ANIM_BOSS_6_EGGMAN                1253
-#define ANIM_PALETTE_BOSS_6_A             1254
-#define ANIM_PALETTE_BOSS_6_B             1255
-#define ANIM_BOSS_7_COCKPIT               1256
-#define ANIM_BOSS_7_GEMERL                1257
-#define ANIM_BOSS_7_RAIL_CHAIN            1258
-#define ANIM_BOSS_7_EGGMAN_ROTATED        1259
-#define ANIM_BOSS_7_EGGMAN                1260
-#define ANIM_BOSS_7_EGGMAN_Y_FLIPPED      1261
-#define ANIM_PALETTE_BOSS_7_A             1262
-#define ANIM_PALETTE_BOSS_7_B             1263
-#define ANIM_BOSS_FINAL_PROJ              1264
-#define ANIM_BOSS_FINAL_HAND              1265
-#define ANIM_BOSS_FINAL_GLASS             1266
-#define ANIM_BOSS_FINAL_EGGMAN            1267
-#define ANIM_PALETTE_BOSS_FINAL_A         1268
-#define ANIM_PALETTE_BOSS_FINAL_B         1269
-#define ANIM_BOSS_FINAL_EXPLOSION         1270
-#define ANIM_NEO_EGGMOBILE                1271
-#define ANIM_EGGMAN_SIDE                  1272
-#define ANIM_EXPLOSION_1273               1273
-#define ANIM_BOSS_DEBRIS_A                1274
-#define ANIM_BOSS_DEBRIS_B                1275
-#define ANIM_BOSS_DEBRIS_C                1276
-#define ANIM_BOSS_EXTRA_BODY              1277 // Ultimate Gemerl
-#define ANIM_BOSS_EXTRA_CLAW              1278
-#define ANIM_BOSS_EXTRA_ARM_NODE          1279
-#define ANIM_BOSS_EXTRA_MISSILE           1280
-#define ANIM_BOSS_EXTRA_MISSILE_EXPLOSION 1281
-#define ANIM_PALETTE_BOSS_EXTRA_A         1282
-#define ANIM_PALETTE_BOSS_EXTRA_B         1283
-#define ANIM_BOSS_EXTRA_ELECTRIC_SPARK    1284
-#define ANIM_PALETTE_BOSS_EXTRA_C         1285
-#define ANIM_GEMERL_IDLE                  1286
-#define ANIM_GEMERL_DEFEATED              1287
-#define ANIM_GEMERL_GET_UP                1288
-#define ANIM_GEMERL_SNIFF                 1289
-#define ANIM_GEMERL_HOVER_AWAY            1290
-#define ANIM_GEMERL_DASH                  1291
-#define ANIM_GEMERL_DASH_DUST             1292
-#define ANIM_GEMERL_DASH_CHARGE           1293
-#define ANIM_GEMERL_SHIELD                1294
-#define ANIM_GEMERL_LAND_1ST              1295
-#define ANIM_GEMERL_LAND_2ND              1296
-#define ANIM_GEMERL_LAND_3RD              1297
-#define ANIM_GEMERL_TINY_MISSILE          1298
-#define ANIM_GEMERL_INIT_LAUNCH_JUMP      1299 // TODO: Name not official!
-#define ANIM_GEMERL_LAUNCH_JUMP_CLOUD     1300 // TODO: Name not official!
-#define ANIM_GEMERL_ROTATE_JUMP           1301 // TODO: Name not official!
-#define ANIM_GEMERL_BOOSTING              1302
-#define ANIM_GEMERL_HANGING               1303
-#define ANIM_PALETTE_GEMERL_HIT           1304
-
-#define ANIM_COUNT 1524
 #endif // GUARD_ANIMATIONS_SA3_H

@@ -46,12 +46,12 @@ typedef struct TileInfo_Demo {
 } TileInfo_Demo;
 
 const TileInfo_Demo sTileInfoPressStart[NUM_LANGUAGES] = {
-    [JAPANESE] = { ANIM_TITLE_PRESS_START_JP, 0, 46 }, //
-    [ENGLISH] = { ANIM_TITLE_PRESS_START_EN, 0, 30 }, //
-    [GERMAN] = { ANIM_TITLE_PRESS_START_DE, 0, 34 }, //
-    [FRENCH] = { ANIM_TITLE_PRESS_START_FR, 0, 46 }, //
-    [SPANISH] = { ANIM_TITLE_PRESS_START_ES, 0, 30 }, //
-    [ITALIAN] = { ANIM_TITLE_PRESS_START_IT, 0, 30 }, //
+    [JAPANESE] = { ANIM__ID(SA3, TITLE_PRESS_START_JP), 0, 46 }, //
+    [ENGLISH] = { ANIM__ID(SA3, TITLE_PRESS_START_EN), 0, 30 }, //
+    [GERMAN] = { ANIM__ID(SA3, TITLE_PRESS_START_DE), 0, 34 }, //
+    [FRENCH] = { ANIM__ID(SA3, TITLE_PRESS_START_FR), 0, 46 }, //
+    [SPANISH] = { ANIM__ID(SA3, TITLE_PRESS_START_ES), 0, 30 }, //
+    [ITALIAN] = { ANIM__ID(SA3, TITLE_PRESS_START_IT), 0, 30 }, //
 };
 
 void Task_DemoPlaySplashTexts(void);

@@ -183,7 +183,7 @@ Task *CreateEggChaserBoss(u8 *bossPhase, s32 worldX, s32 worldY)
     for (i = 0; i < ARRAY_COUNT(boss->sprGears); i++) {
         s = &boss->sprGears[i];
         s->tiles = vram;
-        s->anim = ANIM_BOSS_5_GEAR;
+        s->anim = ANIM__ID(SA3, BOSS_5_GEAR);
         s->variant = 0;
         s->oamFlags = SPRITE_OAM_ORDER(10);
         s->animCursor = 0;
@@ -201,7 +201,7 @@ Task *CreateEggChaserBoss(u8 *bossPhase, s32 worldX, s32 worldY)
 
     s = &boss->sprMace;
     s->tiles = vram;
-    s->anim = ANIM_BOSS_5_MACE;
+    s->anim = ANIM__ID(SA3, BOSS_5_MACE);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(19);
     s->animCursor = 0;
@@ -218,7 +218,7 @@ Task *CreateEggChaserBoss(u8 *bossPhase, s32 worldX, s32 worldY)
 
     s = &boss->sprMaceNode;
     s->tiles = vram;
-    s->anim = ANIM_BOSS_5_MACE_NODE;
+    s->anim = ANIM__ID(SA3, BOSS_5_MACE_NODE);
     s->variant = 1;
     s->oamFlags = SPRITE_OAM_ORDER(19);
     s->animCursor = 0;
@@ -235,7 +235,7 @@ Task *CreateEggChaserBoss(u8 *bossPhase, s32 worldX, s32 worldY)
 
     s = &boss->sprCockpit;
     s->tiles = vram;
-    s->anim = ANIM_BOSS_5_COCKPIT;
+    s->anim = ANIM__ID(SA3, BOSS_5_COCKPIT);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(17);
     s->animCursor = 0;
@@ -250,7 +250,7 @@ Task *CreateEggChaserBoss(u8 *bossPhase, s32 worldX, s32 worldY)
 
     s = &boss->sprEggman;
     s->tiles = vram;
-    s->anim = ANIM_BOSS_5_EGGMAN;
+    s->anim = ANIM__ID(SA3, BOSS_5_EGGMAN);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(16);
     s->animCursor = 0;
@@ -265,7 +265,7 @@ Task *CreateEggChaserBoss(u8 *bossPhase, s32 worldX, s32 worldY)
 
     s = &boss->sprRail;
     s->tiles = vram;
-    s->anim = ANIM_BOSS_5_RAIL;
+    s->anim = ANIM__ID(SA3, BOSS_5_RAIL);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(18);
     s->animCursor = 0;
@@ -280,7 +280,7 @@ Task *CreateEggChaserBoss(u8 *bossPhase, s32 worldX, s32 worldY)
 
     s = &boss->sprRailPiece;
     s->tiles = vram;
-    s->anim = ANIM_BOSS_5_RAIL;
+    s->anim = ANIM__ID(SA3, BOSS_5_RAIL);
     s->variant = 1;
     s->oamFlags = SPRITE_OAM_ORDER(18);
     s->animCursor = 0;
@@ -341,12 +341,12 @@ void Task_Chaser_8071DF8(void)
 
     switch (boss->unk14) {
         case 60:
-            s->anim = ANIM_BOSS_5_EGGMAN;
+            s->anim = ANIM__ID(SA3, BOSS_5_EGGMAN);
             s->variant = 1;
             break;
 
         case 120:
-            s->anim = ANIM_BOSS_5_EGGMAN;
+            s->anim = ANIM__ID(SA3, BOSS_5_EGGMAN);
             s->variant = 0;
             break;
 
@@ -929,10 +929,10 @@ void sub_8072B80(EggChaserBoss *boss)
             case 20:
                 if (--boss->unk36 == 0) {
                     s = &boss->sprGears[0];
-                    s->anim = ANIM_BOSS_5_GEAR;
+                    s->anim = ANIM__ID(SA3, BOSS_5_GEAR);
                     s->variant = 1;
                     s = &boss->sprGears[1];
-                    s->anim = ANIM_BOSS_5_GEAR;
+                    s->anim = ANIM__ID(SA3, BOSS_5_GEAR);
                     s->variant = 2;
                     boss->unk36 = 1;
                     boss->unk34 = 10;
@@ -1049,8 +1049,8 @@ void sub_8072DA4(EggChaserBoss *boss)
         boss->unk13 = 0x7A;
         sprEggman->variant = 2;
         sprEggman->prevVariant = -1;
-        sub_8078DB0(ANIM_PALETTE_BOSS_5_A, 0, 0x7A, 0);
-        sub_8078DB0(ANIM_PALETTE_BOSS_5_B, 0, 0x7A, 0);
+        sub_8078DB0(ANIM__ID(SA3, PALETTE_BOSS_5_A), 0, 0x7A, 0);
+        sub_8078DB0(ANIM__ID(SA3, PALETTE_BOSS_5_B), 0, 0x7A, 0);
         if (CURRENT_GAME_MODE == GAME_MODE_MP_STORY_COOP) {
             if (gStageData.playerIndex == 0) {
                 if (boss->unk12 != 0) {
@@ -1078,7 +1078,7 @@ void CreateChaserPlatform(s32 x, s32 y, EggChaserBoss *boss)
     platform->players[0] = boss->players[0];
     platform->players[1] = boss->players[1];
     s->tiles = boss->vramPlatformTiles;
-    s->anim = ANIM_BOSS_5_FALLING_PLATFORM;
+    s->anim = ANIM__ID(SA3, BOSS_5_FALLING_PLATFORM);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;

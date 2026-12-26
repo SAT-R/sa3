@@ -130,7 +130,7 @@ void CreateBonusFlower(s16 worldX, s16 worldY, s32 UNUSED character)
 
     flower->s.tiles = ALLOC_TILES(ANIM_BONUS_UI_FLOWER);
     flower->s.oamFlags = SPRITE_OAM_ORDER(22);
-    flower->s.anim = ANIM_BONUS_UI_FLOWER;
+    flower->s.anim = ANIM__ID(SA3, BONUS_UI_FLOWER);
     flower->s.variant = 0;
     flower->s.qAnimDelay = Q(0);
     flower->s.prevVariant = -1;
@@ -205,7 +205,7 @@ void CreateEntity_BonusGameUI(MapEntity *me, u16 regionX, u16 regionY, u8 id)
 
         s->tiles = tiles + (i * SIZEOF_BAR_FRAME);
         s->oamFlags = SPRITE_OAM_ORDER(0);
-        s->anim = ANIM_BONUS_UI_BAR;
+        s->anim = ANIM__ID(SA3, BONUS_UI_BAR);
         s->variant = 0;
         s->qAnimDelay = 0;
         s->prevVariant = -1;
@@ -597,7 +597,7 @@ void Task_803CA28(void)
                 s = &ui->spr540;
                 s->tiles = tiles;
                 tiles += MAX_TILES_VARIANT(ANIM_BONUS_UI_X, 0) * TILE_SIZE_4BPP;
-                s->anim = ANIM_BONUS_UI_X;
+                s->anim = ANIM__ID(SA3, BONUS_UI_X);
                 s->variant = 0;
                 s->oamFlags = SPRITE_OAM_ORDER(1);
                 s->animCursor = 0;
@@ -622,7 +622,7 @@ void Task_803CA28(void)
                 // Lives counter?
                 s = &ui->spr568;
                 s->tiles = tiles;
-                s->anim = ANIM_BONUS_UI_TIMER_DIGITS;
+                s->anim = ANIM__ID(SA3, BONUS_UI_TIMER_DIGITS);
                 s->variant = 0;
                 s->oamFlags = SPRITE_OAM_ORDER(1);
                 s->animCursor = 0;
@@ -796,7 +796,7 @@ void Task_803CF84(void)
                 s = &ui->spr518;
                 s->tiles = tiles;
                 tiles += MAX_TILES_VARIANT(ANIM_BONUS_UI_X, 1) * TILE_SIZE_4BPP;
-                s->anim = ANIM_BONUS_UI_X;
+                s->anim = ANIM__ID(SA3, BONUS_UI_X);
                 s->variant = 1;
                 s->oamFlags = SPRITE_OAM_ORDER(2);
                 s->animCursor = 0;
@@ -813,7 +813,7 @@ void Task_803CF84(void)
                 s = &ui->spr540;
                 s->tiles = tiles;
                 tiles += MAX_TILES_VARIANT(ANIM_BONUS_UI_X, 0) * TILE_SIZE_4BPP;
-                s->anim = ANIM_BONUS_UI_X;
+                s->anim = ANIM__ID(SA3, BONUS_UI_X);
                 s->variant = 0;
                 s->oamFlags = SPRITE_OAM_ORDER(1);
                 s->animCursor = 0;
@@ -838,7 +838,7 @@ void Task_803CF84(void)
                 // Lives counter?
                 s = &ui->spr568;
                 s->tiles = tiles;
-                s->anim = ANIM_BONUS_UI_TIMER_DIGITS;
+                s->anim = ANIM__ID(SA3, BONUS_UI_TIMER_DIGITS);
                 s->variant = 0;
                 s->oamFlags = SPRITE_OAM_ORDER(1);
                 s->animCursor = 0;

@@ -209,13 +209,13 @@ void sub_804D08C(Sprite *s, s16 i)
     if (i & 0x2) {
         // Horizontal
         s->tiles = ALLOC_TILES_VARIANT(ANIM_MAZE, 3);
-        s->anim = ANIM_MAZE;
+        s->anim = ANIM__ID(SA3, MAZE);
         s->variant = 3;
         flags |= ((i & 0x1) ? SPRITE_FLAG(Y_FLIP, 1) : SPRITE_FLAG(Y_FLIP, 0));
     } else {
         // Vertical
         s->tiles = ALLOC_TILES_VARIANT(ANIM_MAZE, 0);
-        s->anim = ANIM_MAZE;
+        s->anim = ANIM__ID(SA3, MAZE);
         s->variant = 0;
 
         flags |= ((i & 0x1) ? SPRITE_FLAG(X_FLIP, 1) : SPRITE_FLAG(X_FLIP, 0));
@@ -369,7 +369,7 @@ void sub_804D360(Sprite *s, s16 i, s16 param2)
     }
 
     s->tiles = ALLOC_TILES_VARIANT(ANIM_MAZE, 6);
-    s->anim = ANIM_MAZE;
+    s->anim = ANIM__ID(SA3, MAZE);
     s->variant = 6;
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;
@@ -482,13 +482,13 @@ void sub_804D658(Sprite *s, s16 i)
     if (i & 0x2) {
         // Horizontal
         s->tiles = ALLOC_TILES_VARIANT(ANIM_MAZE, 7);
-        s->anim = ANIM_MAZE;
+        s->anim = ANIM__ID(SA3, MAZE);
         s->variant = 7;
         flags |= ((i & 0x1) ? SPRITE_FLAG(Y_FLIP, 0) : SPRITE_FLAG(Y_FLIP, 1));
     } else {
         // Vertical
         s->tiles = ALLOC_TILES_VARIANT(ANIM_MAZE, 8);
-        s->anim = ANIM_MAZE;
+        s->anim = ANIM__ID(SA3, MAZE);
         s->variant = 8;
 
         flags |= ((i & 0x1) ? SPRITE_FLAG(X_FLIP, 0) : SPRITE_FLAG(X_FLIP, 1));

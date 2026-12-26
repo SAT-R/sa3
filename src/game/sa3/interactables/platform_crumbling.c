@@ -172,16 +172,17 @@ void sub_8038F28(Sprite *s)
         } break;
         case ZONE_4: {
             s->tiles = ALLOC_TILES(ANIM_PLATFORM_CRUMBLING_4);
-            s->anim = ANIM_PLATFORM_CRUMBLING_4;
+            s->anim = ANIM__ID(SA3, PLATFORM_CRUMBLING_4);
             s->variant = 0;
         } break;
         case ZONE_5: {
 #ifdef BUG_FIX
+            // This must be the SIZE of an animation pattern, not the animation index.
             s->tiles = ALLOC_TILES(ANIM_PLATFORM_CRUMBLING_5);
 #else
-            s->tiles = VramMalloc(ANIM_PLATFORM_CRUMBLING_5);
+            s->tiles = VramMalloc(ANIM__ID(SA3, PLATFORM_CRUMBLING_5));
 #endif
-            s->anim = ANIM_PLATFORM_CRUMBLING_5;
+            s->anim = ANIM__ID(SA3, PLATFORM_CRUMBLING_5);
             s->variant = 0;
         } break;
         case ZONE_6: {

@@ -85,7 +85,7 @@ void CreateAnimationEd(void)
 
     {
         const s32 indicatorSize = 4;
-        AnimId anim = ANIM_BUZZER_PROJ;
+        AnimId anim = ANIM__ID(SA3, BUZZER_PROJ);
         u8 pattern = 0;
         sprIndicator->palId = 2;
         SPRITE_INIT(sprIndicator, indicatorSize, anim, pattern, 3, 3);

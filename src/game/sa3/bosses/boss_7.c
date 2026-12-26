@@ -363,7 +363,7 @@ Task *CreateEggGravity(u8 *bossPhase, s32 worldX, s32 worldY)
     vram = VramMalloc(0x41);
     s = &boss->sprCockpit;
     s->tiles = vram;
-    s->anim = ANIM_BOSS_7_COCKPIT;
+    s->anim = ANIM__ID(SA3, BOSS_7_COCKPIT);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(21);
     s->animCursor = 0;
@@ -378,7 +378,7 @@ Task *CreateEggGravity(u8 *bossPhase, s32 worldX, s32 worldY)
 
     s = &boss->spr80;
     s->tiles = vram;
-    s->anim = ANIM_BOSS_7_EGGMAN_ROTATED;
+    s->anim = ANIM__ID(SA3, BOSS_7_EGGMAN_ROTATED);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(20);
     s->animCursor = 0;
@@ -393,7 +393,7 @@ Task *CreateEggGravity(u8 *bossPhase, s32 worldX, s32 worldY)
 
     s = &boss->sprGemerlAnchor;
     s->tiles = vram;
-    s->anim = ANIM_BOSS_7_GEMERL;
+    s->anim = ANIM__ID(SA3, BOSS_7_GEMERL);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(22);
     s->animCursor = 0;
@@ -708,8 +708,8 @@ void Task_D8_8075674(void)
             }
 
             if (var_r2 != 0) {
-                sub_8078DB0(ANIM_PALETTE_BOSS_7_A, 0, 0x3A, 0);
-                sub_8078DB0(ANIM_PALETTE_BOSS_7_B, 0, 0x3A, 0);
+                sub_8078DB0(ANIM__ID(SA3, PALETTE_BOSS_7_A), 0, 0x3A, 0);
+                sub_8078DB0(ANIM__ID(SA3, PALETTE_BOSS_7_B), 0, 0x3A, 0);
                 boss->unk32 = 0;
                 boss->unk2B = 0xB;
                 gemerlAnchor->anim = gUnknown_080D592C[boss->unk23].anim;
@@ -1258,7 +1258,7 @@ void sub_8076550(EggGravity *boss)
     {
         Sprite *s = &strc4C->s;
         s->tiles = boss->vram4C;
-        s->anim = ANIM_BOSS_7_TUNNEL;
+        s->anim = ANIM__ID(SA3, BOSS_7_TUNNEL);
         s->variant = 0;
         s->oamFlags = SPRITE_OAM_ORDER(8);
         s->animCursor = 0;
@@ -1493,7 +1493,7 @@ Task *sub_8076A54(EggGravity *boss)
 
     sprCC = &strc100->sprCC;
     sprCC->tiles = VramMalloc(MAX_TILES(ANIM_BOSS_7_RAIL_CHAIN));
-    sprCC->anim = ANIM_BOSS_7_RAIL_CHAIN;
+    sprCC->anim = ANIM__ID(SA3, BOSS_7_RAIL_CHAIN);
     sprCC->variant = 0;
     sprCC->oamFlags = SPRITE_OAM_ORDER(23);
     sprCC->animCursor = 0;

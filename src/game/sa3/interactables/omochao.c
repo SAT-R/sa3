@@ -226,7 +226,7 @@ void Task_80380FC(void)
         gCurTask->main = Task_OmochaoInit;
         omochao->player = NULL;
 
-        omochao->s.anim = ANIM_OMOCHAO0;
+        omochao->s.anim = ANIM__ID(SA3, OMOCHAO0);
         omochao->s.variant = 1;
         omochao->s.frameFlags = SPRITE_FLAG(PRIORITY, 1);
         omochao->s.oamFlags = SPRITE_OAM_ORDER(24);
@@ -312,7 +312,7 @@ END_NONMATCH
 void sub_80384B0(Sprite *s, Sprite *s2)
 {
     s->tiles = ALLOC_TILES(ANIM_OMOCHAO0);
-    s->anim = ANIM_OMOCHAO0;
+    s->anim = ANIM__ID(SA3, OMOCHAO0);
     s->variant = 1;
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;

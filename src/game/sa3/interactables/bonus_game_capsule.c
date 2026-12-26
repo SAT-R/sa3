@@ -390,7 +390,7 @@ void Task_8039DC0(void)
             s = &cap->spr628[2];
             s->tiles = fixedTiles;
             fixedTiles += MAX_TILES_VARIANT(ANIM_BONUS_UI_X, 1) * TILE_SIZE_4BPP;
-            s->anim = ANIM_BONUS_UI_X;
+            s->anim = ANIM__ID(SA3, BONUS_UI_X);
             s->variant = 1;
             s->oamFlags = SPRITE_OAM_ORDER(2);
             s->animCursor = 0;
@@ -407,7 +407,7 @@ void Task_8039DC0(void)
             s = &cap->spr628[3];
             s->tiles = fixedTiles;
             fixedTiles += MAX_TILES_VARIANT(ANIM_BONUS_UI_X, 0) * TILE_SIZE_4BPP;
-            s->anim = ANIM_BONUS_UI_X;
+            s->anim = ANIM__ID(SA3, BONUS_UI_X);
             s->variant = 0;
             s->oamFlags = SPRITE_OAM_ORDER(1);
             s->animCursor = 0;
@@ -423,7 +423,7 @@ void Task_8039DC0(void)
 
             s = &cap->spr628[4];
             s->tiles = fixedTiles;
-            s->anim = ANIM_BONUS_UI_TIMER_DIGITS;
+            s->anim = ANIM__ID(SA3, BONUS_UI_TIMER_DIGITS);
             s->variant = 0;
             s->oamFlags = SPRITE_OAM_ORDER(1);
             s->animCursor = 0;
@@ -1245,7 +1245,7 @@ u32 sub_803B070(Capsule *cap)
     swit = &cap->switches[switchId];
     s = &swit->s;
     s->prevVariant = -1;
-    s->anim = ANIM_BONUS_CAPSULE_SWITCH;
+    s->anim = ANIM__ID(SA3, BONUS_CAPSULE_SWITCH);
     s->variant = (switchId == 0) ? 0 : 11;
     swit->unk4 = 0;
     swit->unk0 = 1;
@@ -1269,7 +1269,7 @@ void sub_803B118(Capsule *cap, u8 i)
     swit->unk0 = 0;
     swit->unk4 = 0;
 
-    s->anim = ANIM_BONUS_CAPSULE_SWITCH;
+    s->anim = ANIM__ID(SA3, BONUS_CAPSULE_SWITCH);
     s->variant = (cap->unkE == 0) ? 9 : 20;
     s->prevVariant = -1;
     UpdateSpriteAnimation(s);
@@ -1281,7 +1281,7 @@ void sub_803B118(Capsule *cap, u8 i)
         swit->unk4 = 0;
         swit->unk0 = 1;
 
-        s->anim = ANIM_BONUS_CAPSULE_SWITCH;
+        s->anim = ANIM__ID(SA3, BONUS_CAPSULE_SWITCH);
         s->variant = (i == 0) ? 0 : 11;
         s->prevVariant = -1;
 
@@ -1309,7 +1309,7 @@ void sub_803B1A4(Capsule *cap)
                 if (swit->unk4 > 19) {
                     s->prevVariant = -1;
 
-                    s->anim = ANIM_BONUS_CAPSULE_SWITCH;
+                    s->anim = ANIM__ID(SA3, BONUS_CAPSULE_SWITCH);
                     s->variant = (i == 0) ? 9 : 20;
                     swit->unk0 = 0;
                     swit->unk4 = 0;
@@ -1317,12 +1317,12 @@ void sub_803B1A4(Capsule *cap)
             } else if (swit->unk4 == 60) {
                 s->prevVariant = -1;
 
-                s->anim = ANIM_BONUS_CAPSULE_SWITCH;
+                s->anim = ANIM__ID(SA3, BONUS_CAPSULE_SWITCH);
                 s->variant = (i == 0) ? 3 : 14;
             } else if (swit->unk4 == 120) {
                 s->prevVariant = -1;
 
-                s->anim = ANIM_BONUS_CAPSULE_SWITCH;
+                s->anim = ANIM__ID(SA3, BONUS_CAPSULE_SWITCH);
                 s->variant = (i == 0) ? 6 : 17;
             }
         }
@@ -1761,7 +1761,7 @@ void CreatePointsPopUp(u16 x, u16 y, u8 variant)
     popup->unk4 = 45;
 
     s->tiles = ALLOC_TILES(ANIM_BONUS_CAPSULE_POINTS);
-    s->anim = ANIM_BONUS_CAPSULE_POINTS;
+    s->anim = ANIM__ID(SA3, BONUS_CAPSULE_POINTS);
     s->variant = variant;
     s->oamFlags = SPRITE_OAM_ORDER(2);
     s->animCursor = 0;
@@ -1846,7 +1846,7 @@ void sub_803BE48(void)
 void sub_803BE9C(Sprite *s)
 {
     s->tiles = ALLOC_TILES(ANIM_BONUS_CAPSULE);
-    s->anim = ANIM_BONUS_CAPSULE;
+    s->anim = ANIM__ID(SA3, BONUS_CAPSULE);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(21);
     s->animCursor = 0;
@@ -1863,7 +1863,7 @@ void sub_803BE9C(Sprite *s)
 void sub_803BEE0(Sprite *s)
 {
     s->tiles = ALLOC_TILES(ANIM_BONUS_UI_SCORE);
-    s->anim = ANIM_BONUS_UI_SCORE;
+    s->anim = ANIM__ID(SA3, BONUS_UI_SCORE);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(8);
     s->animCursor = 0;
@@ -1879,7 +1879,7 @@ void sub_803BEE0(Sprite *s)
 void sub_803BF20(Sprite *s, u8 id, u32 frameFlags)
 {
     s->tiles = ALLOC_TILES(ANIM_BONUS_CAPSULE_SWITCH);
-    s->anim = ANIM_BONUS_CAPSULE_SWITCH;
+    s->anim = ANIM__ID(SA3, BONUS_CAPSULE_SWITCH);
     s->variant = (id == 0) ? 9 : 20;
     s->oamFlags = SPRITE_OAM_ORDER(22);
     s->animCursor = 0;

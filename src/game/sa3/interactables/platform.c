@@ -673,22 +673,23 @@ static void InitSprite(u16 kindA, u16 kindA2MakeWoodPlatform, Sprite *s)
         { ANIM__ID(SA3, PLATFORM_1_1), 1, MAX_TILES_VARIANT(ANIM_PLATFORM_1_1, 1) },
         { ANIM__ID(SA3, PLATFORM_WIDE_2_1), 0, MAX_TILES(ANIM_PLATFORM_WIDE_2_1) },
         { ANIM__ID(SA3, PLATFORM_SQUARE_3), 0, MAX_TILES(ANIM_PLATFORM_SQUARE_3) },
-        { ANIM_PLATFORM_SQUARE_4, 0, MAX_TILES(ANIM_PLATFORM_SQUARE_4) },
-        { ANIM_PLATFORM_TS, 0, MAX_TILES(ANIM_PLATFORM_TS) },
+        { ANIM__ID(SA3, PLATFORM_SQUARE_4), 0, MAX_TILES(ANIM_PLATFORM_SQUARE_4) },
+        { ANIM__ID(SA3, PLATFORM_TS), 0, MAX_TILES(ANIM_PLATFORM_TS) },
         { ANIM__ID(SA3, PLATFORM_BOSS_6), 1, MAX_TILES_VARIANT(ANIM_PLATFORM_BOSS_6, 1) },
         { ANIM__ID(SA3, PLATFORM_CA), 1, MAX_TILES_VARIANT(ANIM_PLATFORM_CA, 1) },
         { ANIM__ID(SA3, PLATFORM_TALL_2_1), 0, MAX_TILES(ANIM_PLATFORM_TALL_2_1) },
     };
     const u16 animsHubworld[NUM_COURSE_ZONES][3] = {
-        { ANIM_965, ZONE_1, 10 }, { ANIM_965, ZONE_2, 10 }, { ANIM_965, ZONE_3, 10 }, { ANIM_965, ZONE_4, 10 },
-        { ANIM_965, ZONE_5, 10 }, { ANIM_965, ZONE_6, 10 }, { ANIM_965, ZONE_7, 10 },
+        { ANIM__ID(SA3, ANIM_965), ZONE_1, 10 }, { ANIM__ID(SA3, ANIM_965), ZONE_2, 10 }, { ANIM__ID(SA3, ANIM_965), ZONE_3, 10 },
+        { ANIM__ID(SA3, ANIM_965), ZONE_4, 10 }, { ANIM__ID(SA3, ANIM_965), ZONE_5, 10 }, { ANIM__ID(SA3, ANIM_965), ZONE_6, 10 },
+        { ANIM__ID(SA3, ANIM_965), ZONE_7, 10 },
     };
     const u16 array2[7][3] = {
         { ANIM__ID(SA3, PLATFORM_1_1), 0, MAX_TILES_VARIANT(ANIM_PLATFORM_1_1, 0) },
         { ANIM__ID(SA3, PLATFORM_2), 0, MAX_TILES_VARIANT(ANIM_PLATFORM_2, 0) },
         { ANIM__ID(SA3, PLATFORM_CRUMBLING_3_IDLE), 0, 18 },
-        { ANIM_PLATFORM_4_1, 0, 18 },
-        { ANIM_PLATFORM_5_1, 0, 18 },
+        { ANIM__ID(SA3, PLATFORM_4_1), 0, 18 },
+        { ANIM__ID(SA3, PLATFORM_5_1), 0, 18 },
         { ANIM__ID(SA3, PLATFORM_BOSS_6), 0, 18 },
         { ANIM__ID(SA3, PLATFORM_CA), 0, 18 },
     };
@@ -699,7 +700,7 @@ static void InitSprite(u16 kindA, u16 kindA2MakeWoodPlatform, Sprite *s)
     if (CURRENT_GAME_MODE != GAME_MODE_MP_SINGLE_PACK) {
         if (kindA == 2) {
             if (gStageData.act == ACT_BONUS_ENEMIES) {
-                anim = ANIM_PLATFORM_BONUS;
+                anim = ANIM__ID(SA3, PLATFORM_BONUS);
                 variant = 0;
                 tileCount = MAX_TILES_VARIANT(ANIM_PLATFORM_BONUS, 0);
             } else if (kindA2MakeWoodPlatform) {
@@ -713,7 +714,7 @@ static void InitSprite(u16 kindA, u16 kindA2MakeWoodPlatform, Sprite *s)
             }
         } else {
             if (gStageData.act == ACT_BONUS_ENEMIES) {
-                anim = ANIM_PLATFORM_BONUS;
+                anim = ANIM__ID(SA3, PLATFORM_BONUS);
                 variant = 1;
                 tileCount = MAX_TILES_VARIANT(ANIM_PLATFORM_BONUS, 1);
             } else if (gStageData.act != ACT_HUB) {

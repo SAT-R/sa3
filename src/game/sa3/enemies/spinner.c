@@ -43,7 +43,7 @@ void sub_8058C74(Spinner *spinner)
     tiles = ALLOC_TILES(ANIM_SPINNER);
     s = &spinner->s;
     s->tiles = tiles;
-    s->anim = ANIM_SPINNER;
+    s->anim = ANIM__ID(SA3, SPINNER);
     s->variant = 0;
     s->prevVariant = -1;
 

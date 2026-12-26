@@ -63,10 +63,10 @@ void CreateEntity_PlatformSquare(MapEntity *me, u16 regionX, u16 regionY, u8 id)
     s = &platform->s;
     s->tiles = ALLOC_TILES(ANIM_PLATFORM_BONUS);
     if (gStageData.act == ACT_BONUS_ENEMIES) {
-        s->anim = ANIM_PLATFORM_BONUS;
+        s->anim = ANIM__ID(SA3, PLATFORM_BONUS);
         s->variant = 0;
     } else {
-        s->anim = ANIM_PLATFORM_TS;
+        s->anim = ANIM__ID(SA3, PLATFORM_TS);
         s->variant = 0;
     }
 

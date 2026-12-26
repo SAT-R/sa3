@@ -212,7 +212,7 @@ void sub_8068C38(void)
 
     if (boss->unkD != 0) {
         if (--boss->unkD == 0) {
-            s->anim = ANIM_BOSS_1_COCKPIT;
+            s->anim = ANIM__ID(SA3, BOSS_1_COCKPIT);
             s->variant = 0;
         }
     }
@@ -449,7 +449,7 @@ static void InitSpriteGroundPlate(EggHammerTankIII *boss)
     boss->unkEC = boss->qWorldY + Q(8);
 
     s->tiles = ALLOC_TILES(ANIM_BOSS_1_GROUND_PLATE);
-    s->anim = ANIM_BOSS_1_GROUND_PLATE;
+    s->anim = ANIM__ID(SA3, BOSS_1_GROUND_PLATE);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(20);
     s->animCursor = 0;
@@ -513,7 +513,7 @@ static void InitSpriteHammerHead(EggHammerTankIII *boss)
 {
     Sprite *s = &boss->sprHammerHead;
     s->tiles = (u8 *)(BG_VRAM + 0x4040);
-    s->anim = ANIM_BOSS_1_HAMMER_HEAD;
+    s->anim = ANIM__ID(SA3, BOSS_1_HAMMER_HEAD);
     s->variant = 0;
     s->prevVariant = -1;
     s->oamFlags = SPRITE_OAM_ORDER(10);
@@ -541,7 +541,7 @@ void InitSpriteCockpit(EggHammerTankIII *boss)
     boss->vram48 = vram;
 
     s->tiles = vram;
-    s->anim = ANIM_BOSS_1_COCKPIT;
+    s->anim = ANIM__ID(SA3, BOSS_1_COCKPIT);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(19);
     s->animCursor = 0;
@@ -565,7 +565,7 @@ void InitSpriteCockpit(EggHammerTankIII *boss)
 
     s = &boss->sprJoint;
     s->tiles = vram;
-    s->anim = ANIM_BOSS_1_JOINT;
+    s->anim = ANIM__ID(SA3, BOSS_1_JOINT);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(21);
     s->animCursor = 0;
@@ -737,7 +737,7 @@ void sub_8069814(EggHammerTankIII *boss)
         case UNK2C_STATE_E:
             if (--boss->delay == 0) {
                 sub_807A4A8();
-                s->anim = ANIM_BOSS_1_COCKPIT;
+                s->anim = ANIM__ID(SA3, BOSS_1_COCKPIT);
                 s->variant = 1;
                 boss->delay = DELAY_STATE_F;
                 boss->unk2C = UNK2C_STATE_F;
@@ -746,7 +746,7 @@ void sub_8069814(EggHammerTankIII *boss)
 
         case UNK2C_STATE_F:
             if (--boss->delay == 0) {
-                s->anim = ANIM_BOSS_1_COCKPIT;
+                s->anim = ANIM__ID(SA3, BOSS_1_COCKPIT);
                 s->variant = 0;
                 boss->delay = DELAY_STATE_G;
                 boss->unk2C = UNK2C_STATE_G;
@@ -1040,7 +1040,7 @@ void sub_8069DEC(EggHammerTankIII *boss)
             };
             if ((temp_r1_7 < 0) && (boss->unk64 >= 0)) {
                 s = (Sprite *)&boss->sprCockpit;
-                s->anim = ANIM_BOSS_1_COCKPIT;
+                s->anim = ANIM__ID(SA3, BOSS_1_COCKPIT);
                 s->variant = 3;
                 s->oamFlags = SPRITE_OAM_ORDER(19);
                 s->frameFlags = 0x2000;
@@ -1256,13 +1256,13 @@ void sub_806A5DC(EggHammerTankIII *boss)
             sub_80299D4(MUS_VS__BOSS_PINCH);
         }
 
-        s->anim = ANIM_BOSS_1_COCKPIT;
+        s->anim = ANIM__ID(SA3, BOSS_1_COCKPIT);
         s->variant = 2;
 
         boss->unkD = 0x7A;
-        sub_8078DB0(ANIM_PALETTE_BOSS_1_HAMMER_HIT, 0, 0x7A, 1); // Body
-        sub_8078DB0(ANIM_PALETTE_BOSS_1_MACHINE_HIT, 0, 0x7A, 0); // Joints and Base
-        sub_8078DB0(ANIM_PALETTE_BOSS_1_COCKPIT_HIT, 0, 0x7A, 0); // Eggman
+        sub_8078DB0(ANIM__ID(SA3, PALETTE_BOSS_1_HAMMER_HIT), 0, 0x7A, 1); // Body
+        sub_8078DB0(ANIM__ID(SA3, PALETTE_BOSS_1_MACHINE_HIT), 0, 0x7A, 0); // Joints and Base
+        sub_8078DB0(ANIM__ID(SA3, PALETTE_BOSS_1_COCKPIT_HIT), 0, 0x7A, 0); // Eggman
         m4aSongNumStart(SE_235);
         PlayVoiceEggmanHit();
 

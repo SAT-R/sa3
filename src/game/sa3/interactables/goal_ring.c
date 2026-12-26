@@ -153,7 +153,7 @@ void sub_80340B4(Sprite *s)
 {
     // Main sprite
     s->tiles = ALLOC_TILES(ANIM_GOAL_RING);
-    s->anim = ANIM_GOAL_RING;
+    s->anim = ANIM__ID(SA3, GOAL_RING);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;
@@ -168,7 +168,7 @@ void sub_80340B4(Sprite *s)
 
     // Sparkle effect
     s->tiles = ALLOC_TILES_VARIANT(ANIM_GOAL_RING, 8);
-    s->anim = ANIM_GOAL_RING;
+    s->anim = ANIM__ID(SA3, GOAL_RING);
     s->variant = 8;
     s->oamFlags = SPRITE_OAM_ORDER(23);
     s->animCursor = 0;

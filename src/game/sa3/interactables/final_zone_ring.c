@@ -120,7 +120,7 @@ void InitFinalZoneRingSprite(Sprite *s)
 {
     // TODO: Use ALLOC_TILES() here with the proper anim!
     s->tiles = VramMalloc(36);
-    s->anim = ANIM_FINALZONE_RING;
+    s->anim = ANIM__ID(SA3, FINALZONE_RING);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;

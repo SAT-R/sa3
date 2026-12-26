@@ -620,7 +620,7 @@ void sub_358_807BEF0(HyperEggRobo *boss)
     {
         Sprite *s = &boss->spr250;
         s->tiles = ALLOC_TILES(ANIM_BOSS_FINAL_GLASS);
-        s->anim = ANIM_BOSS_FINAL_GLASS;
+        s->anim = ANIM__ID(SA3, BOSS_FINAL_GLASS);
         s->variant = 0;
         s->oamFlags = SPRITE_OAM_ORDER(22);
         s->animCursor = 0;
@@ -636,7 +636,7 @@ void sub_358_807BEF0(HyperEggRobo *boss)
 
         s = &boss->spr228;
         s->tiles = VramMalloc(8U);
-        s->anim = ANIM_BOSS_FINAL_EGGMAN;
+        s->anim = ANIM__ID(SA3, BOSS_FINAL_EGGMAN);
         s->variant = 0;
         s->oamFlags = SPRITE_OAM_ORDER(22);
         s->animCursor = 0;
@@ -683,7 +683,7 @@ void sub_358_807C074(HyperEggRobo *boss)
     for (i = 0; i < ARRAY_COUNT(boss->sprPlatforms); i++) {
         s = &boss->sprPlatforms[i];
         s->tiles = vram;
-        s->anim = ANIM_BOSS_7_WIDE_PLATFORM;
+        s->anim = ANIM__ID(SA3, BOSS_7_WIDE_PLATFORM);
         s->variant = 0;
         s->oamFlags = SPRITE_OAM_ORDER(20);
         s->animCursor = 0;
@@ -1178,7 +1178,7 @@ void sub_358_807CBC8(HyperEggRobo *boss)
     for (i = 0; i < 3; i++) {
         s = &boss->spr2C8[i];
         s->tiles = vram;
-        s->anim = ANIM_BOSS_FINAL_PROJ;
+        s->anim = ANIM__ID(SA3, BOSS_FINAL_PROJ);
         s->variant = 0;
         s->oamFlags = SPRITE_OAM_ORDER(20);
         s->animCursor = 0;
@@ -1285,7 +1285,7 @@ void sub_807CDF0(HyperEggRobo *boss)
             boss->unk194[i].unk8 = (COS(boss->unk194[i].unk16) * boss->unk194[i].unk10) / 0x4000;
             boss->unk194[i].unkC = (SIN(boss->unk194[i].unk16) * boss->unk194[i].unk10) / 0x4000;
             s = &boss->spr2C8[i];
-            s->anim = ANIM_BOSS_FINAL_PROJ;
+            s->anim = ANIM__ID(SA3, BOSS_FINAL_PROJ);
             s->variant = 0;
             m4aSongNumStart(SE_568);
 
@@ -1377,7 +1377,7 @@ void sub_807CFAC(HyperEggRobo *boss)
                 boss->unk194[i].unk18 = 0x6E;
                 boss->unk194[i].unk1A = 0;
                 m4aSongNumStart(SE_569);
-                s->anim = ANIM_BOSS_FINAL_EXPLOSION;
+                s->anim = ANIM__ID(SA3, BOSS_FINAL_EXPLOSION);
                 s->variant = 0;
                 for (sp8 = 0; sp8 < ARRAY_COUNT(boss->players); sp8++) {
                     player = boss->players[sp8];
@@ -1582,7 +1582,7 @@ void sub_358_807D6C4(HyperEggRobo *boss)
     s = &boss->spr278[0];
     tf = &boss->tf340[0];
     s->tiles = VramMalloc(64);
-    s->anim = ANIM_BOSS_FINAL_HAND;
+    s->anim = ANIM__ID(SA3, BOSS_FINAL_HAND);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(20);
     s->animCursor = 0;
@@ -1604,7 +1604,7 @@ void sub_358_807D6C4(HyperEggRobo *boss)
     s = &boss->spr278[1];
     tf = &boss->tf340[1];
     s->tiles = VramMalloc(64);
-    s->anim = ANIM_BOSS_FINAL_HAND;
+    s->anim = ANIM__ID(SA3, BOSS_FINAL_HAND);
     s->variant = 6;
     s->oamFlags = SPRITE_OAM_ORDER(20);
     s->animCursor = 0;
@@ -3932,7 +3932,7 @@ Task *CreateAltarEmeraldPostBossCutscene(u8 arg0)
         Sprite *s = (Sprite *)&sceneEggman->sprites[0];
         s->tiles = vram;
         s->oamFlags = SPRITE_OAM_ORDER(21);
-        s->anim = ANIM_EGGMAN_SIDE;
+        s->anim = ANIM__ID(SA3, EGGMAN_SIDE);
         s->variant = 4;
         s->qAnimDelay = 0;
         s->prevVariant = -1;
@@ -3947,7 +3947,7 @@ Task *CreateAltarEmeraldPostBossCutscene(u8 arg0)
         Sprite *s = (Sprite *)&sceneEggman->sprites[1];
         s->tiles = vram;
         s->oamFlags = SPRITE_OAM_ORDER(22);
-        s->anim = ANIM_NEO_EGGMOBILE;
+        s->anim = ANIM__ID(SA3, NEO_EGGMOBILE);
         s->variant = 0;
         s->qAnimDelay = 0;
         s->prevVariant = -1;
@@ -3971,7 +3971,7 @@ Task *CreateAltarEmeraldPostBossCutscene(u8 arg0)
         sceneEggman->vram10 = vram;
         s->tiles = vram;
         s->oamFlags = SPRITE_OAM_ORDER(20);
-        s->anim = ANIM_GEMERL_HOVER_AWAY;
+        s->anim = ANIM__ID(SA3, GEMERL_HOVER_AWAY);
         s->variant = 0;
         s->qAnimDelay = 0;
         s->prevVariant = -1;
@@ -4062,7 +4062,7 @@ void sub_8080BD0(AltarEmeraldCutsceneEggmanEscape *arg0)
                 subStrc14_0->unk8 = 0x180;
                 subStrc14_0->unkC = 0;
                 subStrc14_0->unk18 = 40;
-                temp_r7->anim = ANIM_EGGMAN_SIDE;
+                temp_r7->anim = ANIM__ID(SA3, EGGMAN_SIDE);
                 temp_r7->variant = 8;
                 temp_r7->prevVariant = -1;
                 temp_r7->frameFlags |= 0x400;
@@ -4116,7 +4116,7 @@ void sub_8080BD0(AltarEmeraldCutsceneEggmanEscape *arg0)
                 }
             }
             if (subStrc14_0->unk14 == 10) {
-                temp_r7->anim = ANIM_EGGMAN_SIDE;
+                temp_r7->anim = ANIM__ID(SA3, EGGMAN_SIDE);
                 temp_r7->variant = 4;
                 temp_r7->prevVariant = -1;
             }
@@ -4154,7 +4154,7 @@ void sub_8080BD0(AltarEmeraldCutsceneEggmanEscape *arg0)
                 subStrc14_0->unk8 = 0x180;
                 subStrc14_0->unkC = 0;
                 subStrc14_0->unk18 = 1040;
-                temp_r7->anim = ANIM_EGGMAN_SIDE;
+                temp_r7->anim = ANIM__ID(SA3, EGGMAN_SIDE);
                 temp_r7->variant = 8;
                 temp_r7->prevVariant = -1;
                 temp_r7->frameFlags |= 0x400;
@@ -4167,7 +4167,7 @@ void sub_8080BD0(AltarEmeraldCutsceneEggmanEscape *arg0)
             subStrc14_0->qWorld.x += subStrc14_0->unk8;
             if (I(subStrc14_0->qWorld.x) >= 2300) {
                 subStrc14_0->unk8 = -0x100;
-                temp_r7->anim = ANIM_EGGMAN_SIDE;
+                temp_r7->anim = ANIM__ID(SA3, EGGMAN_SIDE);
                 temp_r7->variant = 0;
                 temp_r7->prevVariant = -1;
                 temp_r7->frameFlags &= ~0x400;
@@ -4191,18 +4191,18 @@ void sub_8080BD0(AltarEmeraldCutsceneEggmanEscape *arg0)
             break;
 
         case 1070:
-            temp_r7->anim = ANIM_EGGMAN_SIDE;
+            temp_r7->anim = ANIM__ID(SA3, EGGMAN_SIDE);
             temp_r7->variant = 8;
             temp_r7->prevVariant = -1;
             subStrc14_0->unk18 = 1060;
             break;
 
         case 1080:
-            temp_r7->anim = ANIM_EGGMAN_SIDE;
+            temp_r7->anim = ANIM__ID(SA3, EGGMAN_SIDE);
             temp_r7->variant = 12;
             temp_r7->prevVariant = -1;
             temp_r7->oamFlags = SPRITE_OAM_ORDER(10);
-            temp_r3->anim = ANIM_NEO_EGGMOBILE;
+            temp_r3->anim = ANIM__ID(SA3, NEO_EGGMOBILE);
             temp_r3->variant = 5;
             temp_r3->prevVariant = -1;
             temp_r3->oamFlags = SPRITE_OAM_ORDER(11);
@@ -4323,7 +4323,7 @@ void sub_80811E0(AltarEmeraldCutsceneEggmanEscape *sceneEggman)
                 unk14->unk8 = 0x180;
                 unk14->unkC = 0;
                 unk14->unk18 = 40;
-                sprGemerl->anim = ANIM_GEMERL_HOVER_AWAY;
+                sprGemerl->anim = ANIM__ID(SA3, GEMERL_HOVER_AWAY);
                 sprGemerl->variant = 0;
                 sprGemerl->prevVariant = -1;
                 sprGemerl->frameFlags |= 0x400;
@@ -4348,7 +4348,7 @@ void sub_80811E0(AltarEmeraldCutsceneEggmanEscape *sceneEggman)
         case 60:
             unk14->qWorld.y += unk14->unkC;
             if (I(unk14->qWorld.y) >= 180) {
-                sprGemerl->anim = ANIM_GEMERL_DASH;
+                sprGemerl->anim = ANIM__ID(SA3, GEMERL_DASH);
                 sprGemerl->variant = 1;
                 sprGemerl->prevVariant = -1;
                 unk14->unk14 = 0x14;
@@ -4359,7 +4359,7 @@ void sub_80811E0(AltarEmeraldCutsceneEggmanEscape *sceneEggman)
             if (--unk14->unk14 == 0) {
                 unk14->unk14 = 0x3C;
                 unk14->unk18 = 80;
-                sprGemerl->anim = ANIM_GEMERL_IDLE;
+                sprGemerl->anim = ANIM__ID(SA3, GEMERL_IDLE);
                 sprGemerl->variant = 0;
                 sprGemerl->prevVariant = -1;
             }
@@ -4368,7 +4368,7 @@ void sub_80811E0(AltarEmeraldCutsceneEggmanEscape *sceneEggman)
             if (--unk14->unk14 == 0) {
                 unk14->unk14 = 0x96;
                 unk14->unk18 = 90;
-                sprGemerl->anim = ANIM_GEMERL_DASH;
+                sprGemerl->anim = ANIM__ID(SA3, GEMERL_DASH);
                 sprGemerl->variant = 2;
                 sprGemerl->prevVariant = -1;
                 sprGemerl->frameFlags &= ~0x400;
@@ -4378,7 +4378,7 @@ void sub_80811E0(AltarEmeraldCutsceneEggmanEscape *sceneEggman)
             if (--unk14->unk14 == 0) {
                 unk14->unk8 = 0x100;
                 unk14->unkC = -0x400;
-                sprGemerl->anim = ANIM_GEMERL_HOVER_AWAY;
+                sprGemerl->anim = ANIM__ID(SA3, GEMERL_HOVER_AWAY);
                 sprGemerl->variant = 0;
                 sprGemerl->prevVariant = -1;
                 sprGemerl->frameFlags |= 0x400;
@@ -4417,7 +4417,7 @@ void sub_80811E0(AltarEmeraldCutsceneEggmanEscape *sceneEggman)
                 unk14->unk8 = 0x180;
                 unk14->unkC = 0;
                 unk14->unk18 = 0x410;
-                sprGemerl->anim = ANIM_GEMERL_HOVER_AWAY;
+                sprGemerl->anim = ANIM__ID(SA3, GEMERL_HOVER_AWAY);
                 sprGemerl->variant = 0;
                 sprGemerl->prevVariant = -1;
                 sprGemerl->frameFlags |= 0x400;
@@ -4438,7 +4438,7 @@ void sub_80811E0(AltarEmeraldCutsceneEggmanEscape *sceneEggman)
         case 1050:
             unk14->qWorld.y += unk14->unkC;
             if (I(unk14->qWorld.y) >= 180) {
-                sprGemerl->anim = ANIM_GEMERL_DASH;
+                sprGemerl->anim = ANIM__ID(SA3, GEMERL_DASH);
                 sprGemerl->variant = 1;
                 sprGemerl->prevVariant = -1;
                 unk14->unk14 = 0x14;
@@ -4450,7 +4450,7 @@ void sub_80811E0(AltarEmeraldCutsceneEggmanEscape *sceneEggman)
             if (--unk14->unk14 == 0) {
                 unk14->unk14 = 0xB4;
                 unk14->unk18 = 1070;
-                sprGemerl->anim = ANIM_GEMERL_SNIFF;
+                sprGemerl->anim = ANIM__ID(SA3, GEMERL_SNIFF);
                 sprGemerl->variant = 0;
                 sprGemerl->prevVariant = -1;
             }
@@ -4459,7 +4459,7 @@ void sub_80811E0(AltarEmeraldCutsceneEggmanEscape *sceneEggman)
             if (--unk14->unk14 == 0) {
                 unk14->unk14 = 0xA;
                 unk14->unk18 = 1075;
-                sprGemerl->anim = ANIM_GEMERL_DASH;
+                sprGemerl->anim = ANIM__ID(SA3, GEMERL_DASH);
                 sprGemerl->variant = 0;
                 sprGemerl->prevVariant = -1;
                 sprGemerl->frameFlags &= ~0x400;
@@ -4478,7 +4478,7 @@ void sub_80811E0(AltarEmeraldCutsceneEggmanEscape *sceneEggman)
         case 1080:
             unk14->qWorld.x += unk14->unk8;
             if (I(unk14->qWorld.x) <= 2140) {
-                sprGemerl->anim = ANIM_GEMERL_SNIFF;
+                sprGemerl->anim = ANIM__ID(SA3, GEMERL_SNIFF);
                 sprGemerl->variant = 0;
                 sprGemerl->prevVariant = -1;
                 unk14->unk8 = 0;

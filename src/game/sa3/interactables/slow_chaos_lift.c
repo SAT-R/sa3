@@ -72,7 +72,7 @@ static void InitSprites(SlowChaosLift *lift)
     tiles = ALLOC_TILES(ANIM_SLOW_LIFT_7);
 
     s->tiles = tiles;
-    s->anim = ANIM_SLOW_LIFT_7;
+    s->anim = ANIM__ID(SA3, SLOW_LIFT_7);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;
@@ -85,7 +85,7 @@ static void InitSprites(SlowChaosLift *lift)
 
     s = &lift->s2;
     s->tiles = tiles;
-    s->anim = ANIM_SLOW_LIFT_7;
+    s->anim = ANIM__ID(SA3, SLOW_LIFT_7);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;

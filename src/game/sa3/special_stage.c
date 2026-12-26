@@ -3829,7 +3829,7 @@ void Task_80B6D78(void)
             m4aSongNumStart(MUS_SPECIAL_STAGE_RESULT_NO_EMERALD);
         }
     } else {
-        const AnimId anim = ANIM_SP_STAGE_DISCLAIMERS;
+        const AnimId anim = ANIM__ID(SA3, SP_STAGE_DISCLAIMERS);
         var_r6 = 0;
         sp18 = 0;
         var_r5 = 0;

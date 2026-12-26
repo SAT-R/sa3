@@ -218,7 +218,7 @@ static void InitSprite(Sprite *s, u16 param1)
 {
     if (gStageData.zone == ZONE_4) {
         s->tiles = ALLOC_TILES(ANIM_SPRING_PLATFORM_4);
-        s->anim = ANIM_SPRING_PLATFORM_4;
+        s->anim = ANIM__ID(SA3, SPRING_PLATFORM_4);
         s->variant = 0;
     } else {
         s->tiles = ALLOC_TILES(ANIM_SPRING_PLATFORM_6);

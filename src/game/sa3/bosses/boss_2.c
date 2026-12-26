@@ -157,10 +157,10 @@ bool8 sub_807A074(void);
 bool32 sub_806CF70(EggWheeler *boss);
 
 const TileInfo2 gUnknown_080D5780[8] = {
-    [0] = { ANIM_BOSS_2_BODY, 0, 100 },    [1] = { ANIM_BOSS_2_EGGMAN, 0, 16 },
-    [2] = { ANIM_BOSS_2_EGGMAN, 1, 16 },   [3] = { ANIM_BOSS_2_EGGMAN, 2, 16 },
-    [4] = { ANIM_BOSS_2_EGGMAN, 3, 16 },   [5] = { ANIM_PALETTE_BOSS_2_A, 0, 0 },
-    [6] = { ANIM_PALETTE_BOSS_2_B, 0, 0 }, [7] = { ANIM__ID(SA3, BREAKABLE_WALL_2), 3, 18 },
+    [0] = { ANIM__ID(SA3, BOSS_2_BODY), 0, 100 },    [1] = { ANIM__ID(SA3, BOSS_2_EGGMAN), 0, 16 },
+    [2] = { ANIM__ID(SA3, BOSS_2_EGGMAN), 1, 16 },   [3] = { ANIM__ID(SA3, BOSS_2_EGGMAN), 2, 16 },
+    [4] = { ANIM__ID(SA3, BOSS_2_EGGMAN), 3, 16 },   [5] = { ANIM__ID(SA3, PALETTE_BOSS_2_A), 0, 0 },
+    [6] = { ANIM__ID(SA3, PALETTE_BOSS_2_B), 0, 0 }, [7] = { ANIM__ID(SA3, BREAKABLE_WALL_2), 3, 18 },
 };
 const u8 gUnknown_080D57C0[] = { 6, 4, 3, 2, 0 };
 const u8 gUnknown_080D57C5[] = { 20, 10, 30, 5, 0, 0, 0 };
@@ -302,7 +302,7 @@ void sub_806AAA4(EggWheeler *boss)
     s3 = &boss->sprExplosion;
     s3->tiles = vram;
     vram += 116 * TILE_SIZE_4BPP;
-    s3->anim = ANIM_EXPLOSION_1273;
+    s3->anim = ANIM__ID(SA3, EXPLOSION_1273);
     s3->variant = 0;
     s3->prevVariant = -1;
     s3->x = I(boss->unk0) - gCamera.x;
@@ -1120,8 +1120,8 @@ bool32 sub_806B844(EggWheeler *boss)
         boss->sprEggman.prevVariant = -1;
 
         boss->unk23 = 0x7A;
-        sub_8078DB0(ANIM_PALETTE_BOSS_2_A, 0, 0x7A, 1);
-        sub_8078DB0(ANIM_PALETTE_BOSS_2_B, 0, 0x7A, 0);
+        sub_8078DB0(ANIM__ID(SA3, PALETTE_BOSS_2_A), 0, 0x7A, 1);
+        sub_8078DB0(ANIM__ID(SA3, PALETTE_BOSS_2_B), 0, 0x7A, 0);
     } else {
         if (boss->unk21 == 0) {
             for (sp0 = 0; sp0 < NUM_SINGLE_PLAYER_CHARS; sp0++) {

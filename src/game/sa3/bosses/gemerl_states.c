@@ -1153,7 +1153,7 @@ void sub_8067840(Gemerl *gemerl)
 void sub_80678C0(Sprite *s0, Sprite *s1, Sprite *s2)
 {
     s0->tiles = ALLOC_TILES(ANIM_GEMERL_IDLE);
-    s0->anim = ANIM_GEMERL_IDLE;
+    s0->anim = ANIM__ID(SA3, GEMERL_IDLE);
     s0->variant = 0;
     s0->oamFlags = SPRITE_OAM_ORDER(19);
     s0->animCursor = 0;
@@ -1165,7 +1165,7 @@ void sub_80678C0(Sprite *s0, Sprite *s1, Sprite *s2)
     s0->frameFlags = SPRITE_FLAG(PRIORITY, 1);
 
     s1->tiles = ALLOC_TILES(ANIM_GEMERL_DASH_DUST);
-    s1->anim = ANIM_GEMERL_DASH_DUST;
+    s1->anim = ANIM__ID(SA3, GEMERL_DASH_DUST);
     s1->variant = 0;
     s1->oamFlags = SPRITE_OAM_ORDER(19);
     s1->animCursor = 0;
@@ -1177,7 +1177,7 @@ void sub_80678C0(Sprite *s0, Sprite *s1, Sprite *s2)
     s1->frameFlags = SPRITE_FLAG(PRIORITY, 1);
 
     s2->tiles = ALLOC_TILES(ANIM_GEMERL_SHIELD);
-    s2->anim = ANIM_GEMERL_SHIELD;
+    s2->anim = ANIM__ID(SA3, GEMERL_SHIELD);
     s2->variant = 0;
     s2->oamFlags = SPRITE_OAM_ORDER(18);
     s2->animCursor = 0;

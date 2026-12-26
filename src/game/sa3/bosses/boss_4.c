@@ -1134,7 +1134,7 @@ NONMATCH("asm/non_matching/game/sa3/bosses/boss_4__sub_806FE98.inc", void sub_80
         confettiSpriteIndex = var_r5 % CONFETTI_SPRITE_COUNT;
         s = &confetti->sprites8[confettiSpriteIndex];
         s->tiles = boss->vram3C + confettiSpriteIndex * TILE_SIZE_4BPP;
-        s->anim = ANIM_BOSS_4_CONFETTI;
+        s->anim = ANIM__ID(SA3, BOSS_4_CONFETTI);
         s->variant = confettiSpriteIndex;
         if (confettiSpriteIndex >= ANIM_BOSS_4_CONFETTI_PATTERN_COUNT) {
             s->variant = confettiSpriteIndex - ANIM_BOSS_4_CONFETTI_PATTERN_COUNT;
@@ -1233,7 +1233,7 @@ void sub_8070138(EggCube *boss)
     s = &boss->sprD0;
     tf = &boss->tf0F8;
     s->tiles = boss->vramC8;
-    s->anim = ANIM_BOSS_4_COCKPIT;
+    s->anim = ANIM__ID(SA3, BOSS_4_COCKPIT);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(10);
     s->animCursor = 0;
@@ -1347,7 +1347,7 @@ void sub_8070370(EggCube *boss)
     s->x = I(boss->unk98) - gCamera.x;
     s->y = I(boss->unk9C) - gCamera.y;
 
-    if ((s->anim == ANIM_BOSS_4_COCKPIT) && (s->variant == 0)) {
+    if ((s->anim == ANIM__ID(SA3, BOSS_4_COCKPIT)) && (s->variant == 0)) {
         tf->rotation = boss->unk22;
         tf->x = s->x;
         tf->y = s->y;
@@ -1397,7 +1397,7 @@ void sub_8070450(EggCube14 *strc14, u8 index)
             s = &boss->spr104;
             tf = &boss->tf12C;
             s->tiles = vram;
-            s->anim = ANIM_BOSS_4_GEMERL_MACE;
+            s->anim = ANIM__ID(SA3, BOSS_4_GEMERL_MACE);
             s->variant = 0;
             s->oamFlags = SPRITE_OAM_ORDER(11);
             s->animCursor = 0;
@@ -1420,7 +1420,7 @@ void sub_8070450(EggCube14 *strc14, u8 index)
 
             s = &boss->spr138[0];
             s->tiles = vram;
-            s->anim = ANIM_BOSS_4_GEMERL_MACE_NODE;
+            s->anim = ANIM__ID(SA3, BOSS_4_GEMERL_MACE_NODE);
             s->variant = 0;
             s->oamFlags = SPRITE_OAM_ORDER(19);
             s->animCursor = 0;
@@ -1441,7 +1441,7 @@ void sub_8070450(EggCube14 *strc14, u8 index)
             s = &boss->spr104;
             tf = &boss->tf12C;
             s->tiles = vram;
-            s->anim = ANIM_BOSS_4_CLOWN_FACE;
+            s->anim = ANIM__ID(SA3, BOSS_4_CLOWN_FACE);
             s->variant = 4;
             s->oamFlags = SPRITE_OAM_ORDER(11);
             s->animCursor = 0;
@@ -1463,7 +1463,7 @@ void sub_8070450(EggCube14 *strc14, u8 index)
 
             s = &boss->spr138[0];
             s->tiles = vram;
-            s->anim = ANIM_BOSS_4_CLOWN_COUPLING;
+            s->anim = ANIM__ID(SA3, BOSS_4_CLOWN_COUPLING);
             s->variant = 0;
             s->oamFlags = SPRITE_OAM_ORDER(12);
             s->animCursor = 0;
@@ -1480,7 +1480,7 @@ void sub_8070450(EggCube14 *strc14, u8 index)
 
             s = &boss->spr138[1];
             s->tiles = vram;
-            s->anim = ANIM_BOSS_4_CLOWN_NECK;
+            s->anim = ANIM__ID(SA3, BOSS_4_CLOWN_NECK);
             s->variant = 0;
             s->oamFlags = SPRITE_OAM_ORDER(12);
             s->animCursor = 0;
@@ -1500,7 +1500,7 @@ void sub_8070450(EggCube14 *strc14, u8 index)
             boss->unkA8 = Q(500);
             boss->unkAC = Q(0);
             s->tiles = vram;
-            s->anim = ANIM_BOSS_4_GEMERL_MISSILE;
+            s->anim = ANIM__ID(SA3, BOSS_4_GEMERL_MISSILE);
             s->variant = 0;
             s->oamFlags = SPRITE_OAM_ORDER(11);
             s->animCursor = 0;
@@ -1519,7 +1519,7 @@ void sub_8070450(EggCube14 *strc14, u8 index)
             boss->unkB8 = Q(500);
             boss->unkBC = Q(0);
             s->tiles = vram;
-            s->anim = ANIM_BOSS_4_ARROW;
+            s->anim = ANIM__ID(SA3, BOSS_4_ARROW);
             s->variant = 0;
             s->oamFlags = SPRITE_OAM_ORDER(4);
             s->animCursor = 0;
@@ -1972,21 +1972,21 @@ void sub_8071034(EggCube *boss)
                     temp_r1->unk6 = 0xC8U;
                 }
             }
-            s->anim = ANIM_BOSS_4_CLOWN_FACE;
+            s->anim = ANIM__ID(SA3, BOSS_4_CLOWN_FACE);
             s->variant = 4;
             if ((temp_r1->unkA >= 0xC0) && (temp_r1->unkA <= 0x140)) {
                 s->variant = 1;
             } else if ((temp_r1->unkA > 0x140) && (temp_r1->unkA < 0x02C0)) {
-                s->anim = ANIM_BOSS_4_CLOWN_FACE;
+                s->anim = ANIM__ID(SA3, BOSS_4_CLOWN_FACE);
                 s->variant = 2;
             } else if ((temp_r1->unkA >= 0x2C0) && (temp_r1->unkA <= 0x340)) {
-                s->anim = ANIM_BOSS_4_CLOWN_FACE;
+                s->anim = ANIM__ID(SA3, BOSS_4_CLOWN_FACE);
                 s->variant = 3;
             }
         } break;
 
         case 200: {
-            s->anim = ANIM_BOSS_4_CLOWN_FACE;
+            s->anim = ANIM__ID(SA3, BOSS_4_CLOWN_FACE);
             s->variant = 0;
             temp_r1->unk8 = 0x3CU;
             temp_r1->unk6 = 210;
@@ -2111,7 +2111,7 @@ void sub_8071410(EggCube *boss)
     u32 oldUnk19 = boss->unk19;
 
     if (oldUnk19 == 0) {
-        sub_8078DB0(ANIM_PALETTE_BOSS_4_A, 0, 0x40, 0);
+        sub_8078DB0(ANIM__ID(SA3, PALETTE_BOSS_4_A), 0, 0x40, 0);
         boss->unk19 = 0x40;
         boss->unk24 = 0x64;
         sub_806F2B8(boss);
@@ -2151,7 +2151,7 @@ void sub_80714C0(EggCube *boss, u8 arg1)
     s32 zero;
 
     if (boss->unk19 == 0) {
-        sub_8078DB0(ANIM_PALETTE_BOSS_4_A, 0, 0x40, 0);
+        sub_8078DB0(ANIM__ID(SA3, PALETTE_BOSS_4_A), 0, 0x40, 0);
         boss->unk19 = 0x40;
         boss->unk24 = 0x64;
         boss->unk18 = arg1;

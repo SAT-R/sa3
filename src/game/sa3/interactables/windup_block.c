@@ -519,7 +519,7 @@ void sub_804783C(WindupBlock *block)
     if (block->unk6F & 0x1) {
         if (gStageData.zone == ZONE_7) {
             s->tiles = ALLOC_TILES_VARIANT(ANIM_WINDUP_BLOCK_7, 3);
-            s->anim = ANIM_WINDUP_BLOCK_7;
+            s->anim = ANIM__ID(SA3, WINDUP_BLOCK_7);
             s->variant = 3;
         } else {
             s->tiles = ALLOC_TILES_VARIANT(ANIM_WINDUP_BLOCK, 1);
@@ -534,7 +534,7 @@ void sub_804783C(WindupBlock *block)
     } else {
         if (gStageData.zone == ZONE_7) {
             s->tiles = ALLOC_TILES_VARIANT(ANIM_WINDUP_BLOCK_7, 1);
-            s->anim = ANIM_WINDUP_BLOCK_7;
+            s->anim = ANIM__ID(SA3, WINDUP_BLOCK_7);
             s->variant = 1;
         } else {
             s->tiles = ALLOC_TILES_VARIANT(ANIM_WINDUP_BLOCK, 1);
@@ -558,7 +558,7 @@ void sub_804783C(WindupBlock *block)
     if (block->unk6F & 0x1) {
         if ((gStageData.zone == ZONE_7) && (gStageData.act != ACT_BONUS_ENEMIES)) {
             s->tiles = ALLOC_TILES_VARIANT(ANIM_WINDUP_BLOCK_7, 2);
-            s->anim = ANIM_WINDUP_BLOCK_7;
+            s->anim = ANIM__ID(SA3, WINDUP_BLOCK_7);
             s->variant = 2;
 
         } else {
@@ -569,7 +569,7 @@ void sub_804783C(WindupBlock *block)
     } else {
         if ((gStageData.zone == ZONE_7) && (gStageData.act != ACT_BONUS_ENEMIES)) {
             s->tiles = ALLOC_TILES_VARIANT(ANIM_WINDUP_BLOCK_7, 0);
-            s->anim = ANIM_WINDUP_BLOCK_7;
+            s->anim = ANIM__ID(SA3, WINDUP_BLOCK_7);
             s->variant = 0;
         } else {
             s->tiles = ALLOC_TILES_VARIANT(ANIM_WINDUP_BLOCK, 0);

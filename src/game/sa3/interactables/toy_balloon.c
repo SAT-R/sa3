@@ -157,6 +157,6 @@ static void ToyBalloon_InitSprite(Sprite *s, u16 pattern)
 
 static void sub_804BAEC(Sprite *s, u16 pattern)
 {
-    s->anim = ANIM_TOY_BALLOON_POPPED;
+    s->anim = ANIM__ID(SA3, TOY_BALLOON_POPPED);
     s->variant = pattern;
 }

@@ -126,7 +126,7 @@ SECTIONS {
         src/game/sa3/interactables/chao.o(.text);
         src/game/sa3/interactables/special_key.o(.text);
         src/game/sa3/interactables/item_box_mp.o(.text);
-        src/game/sa3/interactables/mp_chao.o(.text);
+        src/game/sa3/interactables/chao_mp.o(.text);
         src/game/sa3/interactables/final_zone_ring.o(.text);
         src/game/sa3/interactables/emerald_in_playground.o(.text);
         src/game/sa3/stage/camera.o(.text);

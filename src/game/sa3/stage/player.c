@@ -9534,62 +9534,62 @@ void sub_8010430(Player *p)
     if ((CURRENT_GAME_MODE == GAME_MODE_MP_STORY_COOP) && (gStageData.playerIndex == PLAYER_1)) {
         switch (p->charFlags.animPattern) {
             case 0:
-                s->anim = ANIM_EGGMAN_SIDE;
+                s->anim = ANIM__ID(SA3, EGGMAN_SIDE);
                 s->variant = 0;
                 break;
             case 2:
-                s->anim = ANIM_EGGMAN_SIDE;
+                s->anim = ANIM__ID(SA3, EGGMAN_SIDE);
                 s->variant = 9;
                 break;
             case 3:
-                s->anim = ANIM_EGGMAN_SIDE;
+                s->anim = ANIM__ID(SA3, EGGMAN_SIDE);
                 s->variant = 10;
                 break;
             case 1:
-                s->anim = ANIM_EGGMAN_SIDE;
+                s->anim = ANIM__ID(SA3, EGGMAN_SIDE);
                 s->variant = 1;
                 break;
             case 4:
-                s->anim = ANIM_EGGMAN_SIDE;
+                s->anim = ANIM__ID(SA3, EGGMAN_SIDE);
                 s->variant = 11;
                 break;
             case 5:
-                s->anim = ANIM_EGGMAN_SIDE;
+                s->anim = ANIM__ID(SA3, EGGMAN_SIDE);
                 s->variant = 12;
                 break;
         }
     } else if (p->charFlags.stateId != temp_r5->d.stateId) {
         switch (p->charFlags.stateId) {
             case 300:
-                s->anim = ANIM_EGGMAN_SIDE;
+                s->anim = ANIM__ID(SA3, EGGMAN_SIDE);
                 s->variant = 0;
                 break;
             case 301:
-                s->anim = ANIM_EGGMAN_SIDE;
+                s->anim = ANIM__ID(SA3, EGGMAN_SIDE);
                 s->variant = 9;
                 break;
             case 302:
-                s->anim = ANIM_EGGMAN_SIDE;
+                s->anim = ANIM__ID(SA3, EGGMAN_SIDE);
                 s->variant = 10;
                 break;
             case 303:
-                s->anim = ANIM_EGGMAN_SIDE;
+                s->anim = ANIM__ID(SA3, EGGMAN_SIDE);
                 s->variant = 1;
                 break;
             case 304:
-                s->anim = ANIM_EGGMAN_SIDE;
+                s->anim = ANIM__ID(SA3, EGGMAN_SIDE);
                 s->variant = 11;
                 break;
             case 305:
-                s->anim = ANIM_EGGMAN_SIDE;
+                s->anim = ANIM__ID(SA3, EGGMAN_SIDE);
                 s->variant = 2;
                 break;
             case 306:
-                s->anim = ANIM_EGGMAN_SIDE;
+                s->anim = ANIM__ID(SA3, EGGMAN_SIDE);
                 s->variant = 12;
                 break;
             case 307:
-                s->anim = ANIM_EGGMAN_SIDE;
+                s->anim = ANIM__ID(SA3, EGGMAN_SIDE);
                 s->variant = 6;
                 break;
         }
@@ -14806,7 +14806,7 @@ void sub_80172F0(Player *p, s16 newY)
     Sprite *s = &strc->s;
     s->tiles = VramMalloc(12);
     s->frameFlags = 0x0000;
-    s->anim = ANIM_WATER_ENTER_OR_LEAVE;
+    s->anim = ANIM__ID(SA3, WATER_ENTER_OR_LEAVE);
     s->x = 0;
     s->y = 0;
     s->oamFlags = SPRITE_OAM_ORDER(0);
@@ -14839,7 +14839,7 @@ void Player_8017364(Player *p)
             s->frameFlags |= 0x400;
             SPRITE_FLAG_SET_VALUE(s, PRIORITY, 1);
         }
-        s->anim = ANIM_WATER_RUNNING_PARTICLES;
+        s->anim = ANIM__ID(SA3, WATER_RUNNING_PARTICLES);
         s->x = 0;
         s->y = 0;
         s->oamFlags = SPRITE_OAM_ORDER(0);
@@ -16886,14 +16886,14 @@ const u16 gUnknown_080CE7E2[PAS_COUNT][2] = {
     [PAS__SUPER_SONIC__TRANSFORMATION_4] = { ANIM__ID(SA3, SONIC_TO_SUPER_SONIC), 4 },
     [PAS__SUPER_SONIC__TRANSFORMATION_5] = { ANIM__ID(SA3, SONIC_TO_SUPER_SONIC), 5 },
     [PAS__SUPER_SONIC__TRANSFORMATION_6] = { ANIM__ID(SA3, SONIC_TO_SUPER_SONIC), 6 },
-    [PAS__NEO_EGGMOBILE__A] = { ANIM_NEO_EGGMOBILE, 0 },
-    [PAS__NEO_EGGMOBILE__B] = { ANIM_NEO_EGGMOBILE, 2 },
-    [PAS__NEO_EGGMOBILE__C] = { ANIM_NEO_EGGMOBILE, 3 },
-    [PAS__NEO_EGGMOBILE__D] = { ANIM_NEO_EGGMOBILE, 1 },
-    [PAS__NEO_EGGMOBILE__E] = { ANIM_NEO_EGGMOBILE, 4 },
-    [PAS__NEO_EGGMOBILE__F] = { ANIM_NEO_EGGMOBILE, 0 },
-    [PAS__NEO_EGGMOBILE__G] = { ANIM_NEO_EGGMOBILE, 5 },
-    [PAS__NEO_EGGMOBILE__H] = { ANIM_NEO_EGGMOBILE, 0 },
+    [PAS__NEO_EGGMOBILE__A] = { ANIM__ID(SA3, NEO_EGGMOBILE), 0 },
+    [PAS__NEO_EGGMOBILE__B] = { ANIM__ID(SA3, NEO_EGGMOBILE), 2 },
+    [PAS__NEO_EGGMOBILE__C] = { ANIM__ID(SA3, NEO_EGGMOBILE), 3 },
+    [PAS__NEO_EGGMOBILE__D] = { ANIM__ID(SA3, NEO_EGGMOBILE), 1 },
+    [PAS__NEO_EGGMOBILE__E] = { ANIM__ID(SA3, NEO_EGGMOBILE), 4 },
+    [PAS__NEO_EGGMOBILE__F] = { ANIM__ID(SA3, NEO_EGGMOBILE), 0 },
+    [PAS__NEO_EGGMOBILE__G] = { ANIM__ID(SA3, NEO_EGGMOBILE), 5 },
+    [PAS__NEO_EGGMOBILE__H] = { ANIM__ID(SA3, NEO_EGGMOBILE), 0 },
 };
 const s16 gUnknown_080CECB2[RSF_COUNT][2] = {
     { 8, Q(0.25) }, { 12, Q(0.25) }, { 14, Q(0.25) }, { 16, Q(0.25) }, { 18, Q(0.25) },

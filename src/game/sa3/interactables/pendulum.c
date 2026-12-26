@@ -181,7 +181,7 @@ NONMATCH("asm/non_matching/game/interactables/pendulum__sub_804BEE4.inc", void s
     u32 offset;
 
     if (zone == ZONE_6) {
-        anim = ANIM_PENDULUM_CYBER;
+        anim = ANIM__ID(SA3, PENDULUM_CYBER);
     } else {
         anim = ANIM__ID(SA3, PENDULUM);
     }

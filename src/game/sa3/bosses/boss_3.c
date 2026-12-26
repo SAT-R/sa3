@@ -93,22 +93,22 @@ void sub_8078E34(s32 *sp0, VoidFn func);
 extern s32 IsCollidingWithCheese(Sprite *);
 
 const Strc_80D57CC gUnknown_080D57CC[SPRITE_ARR_1_COUNT] = {
-    [0] = { ANIM_BOSS_3_COCKPIT, 0x00, 0x13, 0x01, 0x00, 0x40, 0x00 }, //
-    [1] = { ANIM_BOSS_3_EGGMAN, 0x00, 0x12, 0x01, 0x00, 0x08, 0x00 }, //
-    [2] = { ANIM_BOSS_3_DISC, 0x00, 0x12, 0x01, 0x00, 0x00, 0x00 }, //
-    [3] = { ANIM_BOSS_3_DISC, 0x00, 0x12, 0x00, 0x01, 0x09, 0x00 }, //
-    [4] = { ANIM_BOSS_3_ANKLE, 0x00, 0x12, 0x01, 0x00, 0x00, 0x00 }, //
-    [5] = { ANIM_BOSS_3_ANKLE, 0x00, 0x12, 0x00, 0x01, 0x0C, 0x00 }, //
-    [6] = { ANIM_BOSS_3_FOOT, 0x01, 0x12, 0x01, 0x00, 0x00, 0x00 }, //
-    [7] = { ANIM_BOSS_3_FOOT, 0x01, 0x12, 0x00, 0x01, 0x19, 0x00 }, //
-    [8] = { ANIM_BOSS_3_SCREW, 0x00, 0x12, 0x01, 0x00, 0x00, 0x00 }, //
-    [9] = { ANIM_BOSS_3_SCREW, 0x00, 0x12, 0x00, 0x00, 0x00, 0x00 }, //
-    [10] = { ANIM_BOSS_3_SCREW, 0x00, 0x12, 0x00, 0x00, 0x00, 0x00 }, //
-    [11] = { ANIM_BOSS_3_SCREW, 0x00, 0x12, 0x00, 0x00, 0x00, 0x00 }, //
-    [12] = { ANIM_BOSS_3_SCREW, 0x00, 0x12, 0x00, 0x01, 0x00, 0x00 }, //
-    [13] = { ANIM_BOSS_3_SCREW, 0x00, 0x12, 0x00, 0x01, 0x00, 0x00 }, //
-    [14] = { ANIM_BOSS_3_SCREW, 0x00, 0x12, 0x00, 0x01, 0x00, 0x00 }, //
-    [15] = { ANIM_BOSS_3_SCREW, 0x00, 0x12, 0x00, 0x01, 0x06, 0x00 } //
+    [0] = { ANIM__ID(SA3, BOSS_3_COCKPIT), 0x00, 0x13, 0x01, 0x00, 0x40, 0x00 }, //
+    [1] = { ANIM__ID(SA3, BOSS_3_EGGMAN), 0x00, 0x12, 0x01, 0x00, 0x08, 0x00 }, //
+    [2] = { ANIM__ID(SA3, BOSS_3_DISC), 0x00, 0x12, 0x01, 0x00, 0x00, 0x00 }, //
+    [3] = { ANIM__ID(SA3, BOSS_3_DISC), 0x00, 0x12, 0x00, 0x01, 0x09, 0x00 }, //
+    [4] = { ANIM__ID(SA3, BOSS_3_ANKLE), 0x00, 0x12, 0x01, 0x00, 0x00, 0x00 }, //
+    [5] = { ANIM__ID(SA3, BOSS_3_ANKLE), 0x00, 0x12, 0x00, 0x01, 0x0C, 0x00 }, //
+    [6] = { ANIM__ID(SA3, BOSS_3_FOOT), 0x01, 0x12, 0x01, 0x00, 0x00, 0x00 }, //
+    [7] = { ANIM__ID(SA3, BOSS_3_FOOT), 0x01, 0x12, 0x00, 0x01, 0x19, 0x00 }, //
+    [8] = { ANIM__ID(SA3, BOSS_3_SCREW), 0x00, 0x12, 0x01, 0x00, 0x00, 0x00 }, //
+    [9] = { ANIM__ID(SA3, BOSS_3_SCREW), 0x00, 0x12, 0x00, 0x00, 0x00, 0x00 }, //
+    [10] = { ANIM__ID(SA3, BOSS_3_SCREW), 0x00, 0x12, 0x00, 0x00, 0x00, 0x00 }, //
+    [11] = { ANIM__ID(SA3, BOSS_3_SCREW), 0x00, 0x12, 0x00, 0x00, 0x00, 0x00 }, //
+    [12] = { ANIM__ID(SA3, BOSS_3_SCREW), 0x00, 0x12, 0x00, 0x01, 0x00, 0x00 }, //
+    [13] = { ANIM__ID(SA3, BOSS_3_SCREW), 0x00, 0x12, 0x00, 0x01, 0x00, 0x00 }, //
+    [14] = { ANIM__ID(SA3, BOSS_3_SCREW), 0x00, 0x12, 0x00, 0x01, 0x00, 0x00 }, //
+    [15] = { ANIM__ID(SA3, BOSS_3_SCREW), 0x00, 0x12, 0x00, 0x01, 0x06, 0x00 } //
 };
 
 const s32 gUnknown_080D584C[9] = {
@@ -325,7 +325,7 @@ void sub_806D404(EggFoot *boss)
         boss->sprites478[i].y = 0;
         s->tiles = vram;
         s->oamFlags = SPRITE_OAM_ORDER(21);
-        s->anim = ANIM_BOSS_3_PROJ;
+        s->anim = ANIM__ID(SA3, BOSS_3_PROJ);
         s->variant = 0;
         s->qAnimDelay = 0;
         s->prevVariant = -1;
@@ -438,19 +438,19 @@ void sub_806D808(EggFoot *arg0, u8 pattern)
 
     switch (pattern) {
         case 1:
-            s->anim = ANIM_BOSS_3_EGGMAN;
+            s->anim = ANIM__ID(SA3, BOSS_3_EGGMAN);
             s->variant = pattern;
             break;
         case 0:
-            s->anim = ANIM_BOSS_3_EGGMAN;
+            s->anim = ANIM__ID(SA3, BOSS_3_EGGMAN);
             s->variant = pattern;
             break;
         case 2:
-            s->anim = ANIM_BOSS_3_EGGMAN;
+            s->anim = ANIM__ID(SA3, BOSS_3_EGGMAN);
             s->variant = pattern;
             break;
         case 3:
-            s->anim = ANIM_BOSS_3_EGGMAN;
+            s->anim = ANIM__ID(SA3, BOSS_3_EGGMAN);
             s->variant = pattern;
             break;
     }
@@ -545,8 +545,8 @@ void sub_806DA20(EggFoot *boss)
         m4aSongNumStart(SE_235);
         PlayVoiceEggmanHit();
         sub_806D808(boss, 2);
-        sub_8078DB0(ANIM_PALETTE_BOSS_3_A, 0, 0x7A, 0);
-        sub_8078DB0(ANIM_PALETTE_BOSS_3_B, 0, 0x7A, 0);
+        sub_8078DB0(ANIM__ID(SA3, PALETTE_BOSS_3_A), 0, 0x7A, 0);
+        sub_8078DB0(ANIM__ID(SA3, PALETTE_BOSS_3_B), 0, 0x7A, 0);
         boss->unk32 = 0x7A;
 
         if (CURRENT_GAME_MODE == GAME_MODE_MP_STORY_COOP) {

@@ -104,7 +104,7 @@ void CreateStageWaterTask(s32 arg0, u32 flags)
     sub_8052D2C(water);
     s = &water->s;
     s->tiles = OBJ_VRAM0 + 0x4D80;
-    s->anim = ANIM_WATER_SURFACE;
+    s->anim = ANIM__ID(SA3, WATER_SURFACE);
     s->variant = 0;
     s->prevVariant = -1;
     s->oamFlags = SPRITE_OAM_ORDER(0);

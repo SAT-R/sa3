@@ -130,7 +130,7 @@ static void RenderRingDuringInit(ActRing *ring)
     u8 act = ring->act;
 
     s->tiles = ALLOC_TILES(ANIM_ACT_RING);
-    s->anim = ANIM_ACT_RING;
+    s->anim = ANIM__ID(SA3, ACT_RING);
     s->variant = act;
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;
@@ -146,7 +146,7 @@ static void RenderRingDuringInit(ActRing *ring)
         // Add crown on-top
         s = &ring->s1;
         s->tiles = ALLOC_TILES_VARIANT(ANIM_ACT_RING, 3);
-        s->anim = ANIM_ACT_RING;
+        s->anim = ANIM__ID(SA3, ACT_RING);
         s->variant = 3;
         s->oamFlags = SPRITE_OAM_ORDER(24);
         s->animCursor = 0;

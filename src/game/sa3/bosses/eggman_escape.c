@@ -125,7 +125,7 @@ void sub_8078E34(s32 *param0, VoidFn fn)
     s = (Sprite *)&strcC8->sprites[0];
     s->tiles = vram;
     s->oamFlags = SPRITE_OAM_ORDER(19);
-    s->anim = ANIM_EGGMAN_SIDE;
+    s->anim = ANIM__ID(SA3, EGGMAN_SIDE);
     s->variant = 4;
     s->qAnimDelay = 0;
     s->prevVariant = -1;
@@ -139,7 +139,7 @@ void sub_8078E34(s32 *param0, VoidFn fn)
     s2 = (Sprite *)&strcC8->sprites[1];
     s2->tiles = vram;
     s2->oamFlags = SPRITE_OAM_ORDER(20);
-    s2->anim = ANIM_NEO_EGGMOBILE;
+    s2->anim = ANIM__ID(SA3, NEO_EGGMOBILE);
     s2->variant = 0;
     s2->qAnimDelay = 0;
     s2->prevVariant = -1;
@@ -153,7 +153,7 @@ void sub_8078E34(s32 *param0, VoidFn fn)
     s = (Sprite *)&strcC8->sprites[2];
     s->tiles = vram;
     s->oamFlags = SPRITE_OAM_ORDER(18);
-    s->anim = ANIM_GEMERL_IDLE;
+    s->anim = ANIM__ID(SA3, GEMERL_IDLE);
     s->variant = 0;
     s->qAnimDelay = 0;
     s->prevVariant = -1;
@@ -261,7 +261,7 @@ void Task_C8_807990C(void)
         switch (gStageData.zone) {
             case ZONE_2: {
                 s = (Sprite *)&strcC8->sprites[2];
-                s->anim = ANIM_GEMERL_HOVER_AWAY;
+                s->anim = ANIM__ID(SA3, GEMERL_HOVER_AWAY);
                 s->variant = 0;
                 s->prevVariant = -1;
                 gCurTask->main = Task_C8_8079C60;
@@ -269,7 +269,7 @@ void Task_C8_807990C(void)
 
             case ZONE_4: {
                 s = (Sprite *)&strcC8->sprites[2];
-                s->anim = ANIM_GEMERL_HANGING;
+                s->anim = ANIM__ID(SA3, GEMERL_HANGING);
                 s->variant = 0;
                 s->prevVariant = -1;
                 s->frameFlags |= 0x400;
@@ -287,7 +287,7 @@ void Task_C8_807990C(void)
                 s->frameFlags = 0;
 
                 s = (Sprite *)&strcC8->sprites[2];
-                s->anim = ANIM_GEMERL_HOVER_AWAY;
+                s->anim = ANIM__ID(SA3, GEMERL_HOVER_AWAY);
                 s->variant = 0;
                 s->prevVariant = -1;
                 s->oamFlags = SPRITE_OAM_ORDER(10);
@@ -306,7 +306,7 @@ void Task_C8_807990C(void)
                 s->frameFlags = 0;
 
                 s = (Sprite *)&strcC8->sprites[2];
-                s->anim = ANIM_GEMERL_HOVER_AWAY;
+                s->anim = ANIM__ID(SA3, GEMERL_HOVER_AWAY);
                 s->variant = 0;
                 s->prevVariant = -1;
                 s->oamFlags = SPRITE_OAM_ORDER(10);
@@ -361,7 +361,7 @@ void Task_C8_8079AB4(void)
         s = (Sprite *)&strcC8->sprites[1];
         s->frameFlags |= 0x400;
         s = (Sprite *)&strcC8->sprites[2];
-        s->anim = ANIM_GEMERL_HOVER_AWAY;
+        s->anim = ANIM__ID(SA3, GEMERL_HOVER_AWAY);
         s->variant = 0;
         s->prevVariant = -1;
         s->frameFlags |= 0x400;
@@ -434,7 +434,7 @@ void Task_C8_8079C60(void)
         s = (Sprite *)&strcC8->sprites[1];
         s->frameFlags |= 0x400;
         s = (Sprite *)&strcC8->sprites[2];
-        s->anim = ANIM_GEMERL_HOVER_AWAY;
+        s->anim = ANIM__ID(SA3, GEMERL_HOVER_AWAY);
         s->variant = 0;
         s->prevVariant = -1;
         s->frameFlags |= 0x400;
@@ -505,7 +505,7 @@ void Task_C8_8079DFC(void)
         s = (Sprite *)&strcC8->sprites[1];
         s->frameFlags |= 0x400;
         s = (Sprite *)&strcC8->sprites[2];
-        s->anim = ANIM_GEMERL_HOVER_AWAY;
+        s->anim = ANIM__ID(SA3, GEMERL_HOVER_AWAY);
         s->variant = 0;
         s->prevVariant = -1;
         s->frameFlags |= 0x400;

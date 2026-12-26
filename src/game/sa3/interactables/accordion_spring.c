@@ -234,7 +234,7 @@ void sub_803F9F0(Sprite *s)
     if ((gStageData.zone == ZONE_6) && (gStageData.act != ACT_BONUS_ENEMIES)) {
         // s->tiles = ALLOC_TILES(ANIM_ACCORDION_SPRING_6);
         s->tiles = VramMalloc(0x16);
-        s->anim = ANIM_ACCORDION_SPRING_6;
+        s->anim = ANIM__ID(SA3, ACCORDION_SPRING_6);
         s->variant = 0;
     } else {
         // s->tiles = ALLOC_TILES(ANIM__ID(SA3, ACCORDION_SPRING_2));

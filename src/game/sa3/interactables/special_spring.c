@@ -142,7 +142,7 @@ static void InitSprites(SpecialSpring *spring)
     if ((LOADED_SAVE->collectedEmeralds >> gStageData.zone) & 0x1) {
         s = &spring->sprCompletionCrown;
         s->tiles = ALLOC_TILES_VARIANT(ANIM_ACT_RING, 3);
-        s->anim = ANIM_ACT_RING;
+        s->anim = ANIM__ID(SA3, ACT_RING);
         s->variant = 3;
         s->oamFlags = SPRITE_OAM_ORDER(24);
         s->animCursor = 0;

@@ -63,10 +63,10 @@ static inline void sub_808706C_inline(UltimateGemerl *boss, u8 handType)
     for (i = 0; i < ARRAY_COUNT(boss->spr3B4); i++) {
         s = &boss->spr3B4[i];
         if (handType == 0) {
-            s->anim = ANIM_BOSS_EXTRA_CLAW;
+            s->anim = ANIM__ID(SA3, BOSS_EXTRA_CLAW);
             s->variant = 1;
         } else {
-            s->anim = ANIM_BOSS_EXTRA_CLAW;
+            s->anim = ANIM__ID(SA3, BOSS_EXTRA_CLAW);
             s->variant = 0;
         }
     }
@@ -278,7 +278,7 @@ void sub_878_8081FBC(UltimateGemerl *boss)
         Sprite *s = &boss->spr38C;
         SpriteTransform *tf = &boss->tf83C;
         s->tiles = VramMalloc(0x80U);
-        s->anim = ANIM_BOSS_EXTRA_BODY;
+        s->anim = ANIM__ID(SA3, BOSS_EXTRA_BODY);
         s->variant = 0;
         s->oamFlags = SPRITE_OAM_ORDER(10);
         s->animCursor = 0;
@@ -443,13 +443,13 @@ void sub_878_8082428(UltimateGemerl *boss)
             break;
         case 50:
             boss->unkF0 = 6;
-            s->anim = ANIM_BOSS_EXTRA_BODY;
+            s->anim = ANIM__ID(SA3, BOSS_EXTRA_BODY);
             s->variant = 1;
             boss->unkEF++;
             break;
         case 51:
             if (--boss->unkF0 == 0) {
-                s->anim = ANIM_BOSS_EXTRA_BODY;
+                s->anim = ANIM__ID(SA3, BOSS_EXTRA_BODY);
                 s->variant = 2;
                 boss->unkEF++;
                 break;
@@ -459,13 +459,13 @@ void sub_878_8082428(UltimateGemerl *boss)
             break;
         case 100:
             boss->unkF0 = 6;
-            s->anim = ANIM_BOSS_EXTRA_BODY;
+            s->anim = ANIM__ID(SA3, BOSS_EXTRA_BODY);
             s->variant = 1;
             boss->unkEF++;
             break;
         case 101:
             if (--boss->unkF0 == 0) {
-                s->anim = ANIM_BOSS_EXTRA_BODY;
+                s->anim = ANIM__ID(SA3, BOSS_EXTRA_BODY);
                 s->variant = 0;
                 boss->unkEF++;
                 break;
@@ -476,7 +476,7 @@ void sub_878_8082428(UltimateGemerl *boss)
             break;
         case 150:
             boss->unk108 = 2;
-            s->anim = ANIM_GEMERL_DEFEATED;
+            s->anim = ANIM__ID(SA3, GEMERL_DEFEATED);
             s->variant = 0;
             s->oamFlags = SPRITE_OAM_ORDER(19);
             s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
@@ -508,7 +508,7 @@ void sub_878_80824F4(UltimateGemerl *boss)
         s = &boss->spr3B4[var_r8];
         tf = &boss->tf848[var_r8];
         s->tiles = vram;
-        s->anim = ANIM_BOSS_EXTRA_CLAW;
+        s->anim = ANIM__ID(SA3, BOSS_EXTRA_CLAW);
         s->variant = 1;
         s->oamFlags = SPRITE_OAM_ORDER(10);
         s->animCursor = 0;
@@ -537,7 +537,7 @@ void sub_878_80824F4(UltimateGemerl *boss)
             boss->strc16C[var_r8][var_r5].qWorldY = boss->qUnkA0;
             s = &boss->spr454[var_r8][var_r5];
             s->tiles = vram2;
-            s->anim = ANIM_BOSS_EXTRA_ARM_NODE;
+            s->anim = ANIM__ID(SA3, BOSS_EXTRA_ARM_NODE);
             s->variant = 0;
             s->oamFlags = SPRITE_OAM_ORDER(19);
             s->animCursor = 0;
@@ -558,7 +558,7 @@ void sub_878_80824F4(UltimateGemerl *boss)
     }
     s = &boss->spr814;
     s->tiles = ALLOC_TILES(ANIM_BOSS_EXTRA_ELECTRIC_SPARK);
-    s->anim = ANIM_BOSS_EXTRA_ELECTRIC_SPARK;
+    s->anim = ANIM__ID(SA3, BOSS_EXTRA_ELECTRIC_SPARK);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(9);
     s->animCursor = 0;
@@ -669,21 +669,21 @@ void sub_878_8082A4C(UltimateGemerl *boss)
         s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
         switch (j) {
             case 0:
-                s->anim = ANIM_BOSS_EXTRA_CLAW;
+                s->anim = ANIM__ID(SA3, BOSS_EXTRA_CLAW);
                 s->variant = 4;
                 break;
             case 1:
-                s->anim = ANIM_BOSS_EXTRA_CLAW;
+                s->anim = ANIM__ID(SA3, BOSS_EXTRA_CLAW);
                 s->variant = 2;
                 break;
             case 2:
-                s->anim = ANIM_BOSS_EXTRA_CLAW;
+                s->anim = ANIM__ID(SA3, BOSS_EXTRA_CLAW);
                 s->variant = 0;
                 s->frameFlags |= 0x20;
                 s->frameFlags |= 0xD;
                 break;
             case 3:
-                s->anim = ANIM_BOSS_EXTRA_CLAW;
+                s->anim = ANIM__ID(SA3, BOSS_EXTRA_CLAW);
                 s->variant = 6;
                 break;
         }
@@ -701,7 +701,7 @@ void sub_878_8082A4C(UltimateGemerl *boss)
             boss->strc16C[j][i].qWorldY = boss->qUnkA0;
             s = &boss->spr454[j][i];
             s->tiles = vramTilesArmNode;
-            s->anim = ANIM_BOSS_EXTRA_ARM_NODE;
+            s->anim = ANIM__ID(SA3, BOSS_EXTRA_ARM_NODE);
             s->variant = 0;
             s->oamFlags = SPRITE_OAM_ORDER(19);
             s->animCursor = 0;
@@ -2133,7 +2133,7 @@ void sub_878_80853D8(UltimateGemerl *boss)
     {
         Sprite *s = &boss->spr74;
         s->tiles = ALLOC_TILES(ANIM_EGGMAN_SIDE);
-        s->anim = ANIM_EGGMAN_SIDE;
+        s->anim = ANIM__ID(SA3, EGGMAN_SIDE);
         s->variant = 0;
         s->oamFlags = SPRITE_OAM_ORDER(17);
         s->animCursor = 0;
@@ -2183,7 +2183,7 @@ void sub_878_80854B8(UltimateGemerl *boss, u8 param1)
         }
     } else {
         boss->unk14 = 120;
-        sub_8078DB0(ANIM_PALETTE_BOSS_EXTRA_A, 0, 120, 0U);
+        sub_8078DB0(ANIM__ID(SA3, PALETTE_BOSS_EXTRA_A), 0, 120, 0U);
         boss->unk12 = 100;
         m4aSongNumStart(SE_235);
 
@@ -3191,7 +3191,7 @@ void ExtraBoss_CreateMissile(UltimateGemerl *boss, u8 arg1)
     m4aSongNumStart(SE_MINECART_DESTROYED);
     s = &missile->spr18;
     tf = &missile->tf40;
-    s->anim = ANIM_BOSS_EXTRA_MISSILE;
+    s->anim = ANIM__ID(SA3, BOSS_EXTRA_MISSILE);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(11);
     s->animCursor = 0;
@@ -3248,7 +3248,7 @@ void Task_Missile_8086B94(void)
             }
             break;
         case 100:
-            s->anim = ANIM_BOSS_EXTRA_MISSILE_EXPLOSION;
+            s->anim = ANIM__ID(SA3, BOSS_EXTRA_MISSILE_EXPLOSION);
             s->variant = 0;
             m4aSongNumStart(SE_CAPSULE_DESTROY);
             missile->unk10 = 0x15;
@@ -3314,7 +3314,7 @@ void BossExtra_CreateExplosion(s16 arg0, s16 arg1, s16 arg2, u16 arg3, u8 arg4, 
     expl->unk8 = ((COS(arg3 & 0x3FF) * arg2) >> 0xE);
     expl->unkA = ((SIN(arg3 & 0x3FF) * arg2) >> 0xE);
     s->tiles = vram;
-    s->anim = ANIM_EXPLOSION_1273;
+    s->anim = ANIM__ID(SA3, EXPLOSION_1273);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(8);
     s->animCursor = 0;
@@ -3434,10 +3434,10 @@ void sub_808706C(UltimateGemerl *boss, u8 param1)
     do {
         temp_r0 = &boss->spr3B4[var_r2];
         if (param1 == 0) {
-            temp_r0->anim = ANIM_BOSS_EXTRA_CLAW;
+            temp_r0->anim = ANIM__ID(SA3, BOSS_EXTRA_CLAW);
             temp_r0->variant = 1;
         } else {
-            temp_r0->anim = ANIM_BOSS_EXTRA_CLAW;
+            temp_r0->anim = ANIM__ID(SA3, BOSS_EXTRA_CLAW);
             temp_r0->variant = 0;
         }
         var_r2 += 1;

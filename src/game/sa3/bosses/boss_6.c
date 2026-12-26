@@ -183,7 +183,7 @@ Task *CreateEggPinball(u8 *bossPhase, s32 worldX, s32 worldY)
 
     s = &boss->spr70;
     s->tiles = vram;
-    s->anim = ANIM_BOSS_6_COCKPIT;
+    s->anim = ANIM__ID(SA3, BOSS_6_COCKPIT);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(17);
     s->animCursor = 0;
@@ -198,7 +198,7 @@ Task *CreateEggPinball(u8 *bossPhase, s32 worldX, s32 worldY)
 
     s = &boss->spr98;
     s->tiles = vram;
-    s->anim = ANIM_BOSS_6_HOSE;
+    s->anim = ANIM__ID(SA3, BOSS_6_HOSE);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(18);
     s->animCursor = 0;
@@ -213,7 +213,7 @@ Task *CreateEggPinball(u8 *bossPhase, s32 worldX, s32 worldY)
 
     s = &boss->sprGemerlHead;
     s->tiles = vram;
-    s->anim = ANIM_BOSS_6_GEMERL;
+    s->anim = ANIM__ID(SA3, BOSS_6_GEMERL);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(15);
     s->animCursor = 0;
@@ -228,7 +228,7 @@ Task *CreateEggPinball(u8 *bossPhase, s32 worldX, s32 worldY)
 
     s = &boss->sprShielding;
     s->tiles = vram;
-    s->anim = ANIM_BOSS_6_SHIELDING;
+    s->anim = ANIM__ID(SA3, BOSS_6_SHIELDING);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(14);
     s->animCursor = 0;
@@ -243,7 +243,7 @@ Task *CreateEggPinball(u8 *bossPhase, s32 worldX, s32 worldY)
 
     s = &boss->sprEggman;
     s->tiles = vram;
-    s->anim = ANIM_BOSS_6_EGGMAN;
+    s->anim = ANIM__ID(SA3, BOSS_6_EGGMAN);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(13);
     s->animCursor = 0;
@@ -259,7 +259,7 @@ Task *CreateEggPinball(u8 *bossPhase, s32 worldX, s32 worldY)
     // TODO: This 2nd Eggman sprite seems entirely redundant?
     s = &boss->sprEggman2;
     s->tiles = vram;
-    s->anim = ANIM_BOSS_6_EGGMAN;
+    s->anim = ANIM__ID(SA3, BOSS_6_EGGMAN);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(13);
     s->animCursor = 0;
@@ -393,11 +393,11 @@ void Task_Boss_8073B5C(void)
 
     switch (boss->unk44) { /* irregular */
         case 60:
-            s->anim = ANIM_BOSS_6_EGGMAN;
+            s->anim = ANIM__ID(SA3, BOSS_6_EGGMAN);
             s->variant = 1;
             break;
         case 120:
-            s->anim = ANIM_BOSS_6_EGGMAN;
+            s->anim = ANIM__ID(SA3, BOSS_6_EGGMAN);
             s->variant = 0;
             break;
         case 180:
@@ -720,7 +720,7 @@ void CreateEggPinballBall(EggPinball *boss)
     ball->players[0] = boss->players[0];
     ball->players[1] = boss->players[1];
     s->tiles = boss->vram50;
-    s->anim = ANIM_BOSS_6_BALL;
+    s->anim = ANIM__ID(SA3, BOSS_6_BALL);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(16);
     s->animCursor = 0;
@@ -880,7 +880,7 @@ NONMATCH("asm/non_matching/game/sa3/bosses/boss_6__sub_807467C.inc", void sub_80
     inPlayer->qSpeedAirX = 0 - ((s32)((u16)inPlayer->qSpeedAirX << 0x10) >> 0x11);
     inPlayer->qSpeedAirY = 0 - ((s32)((u16)inPlayer->qSpeedAirY << 0x10) >> 0x11);
     temp_r7->tiles = boss->vram54;
-    temp_r7->anim = ANIM_BOSS_6_BALL;
+    temp_r7->anim = ANIM__ID(SA3, BOSS_6_BALL);
     temp_r7->variant = 1;
     temp_r7->prevVariant = -1;
 
@@ -1065,8 +1065,8 @@ void sub_Boss_8074AF0(EggPinball *boss)
         s->variant = 2;
         s->prevVariant = -1;
 
-        sub_8078DB0(ANIM_PALETTE_BOSS_6_A, 0, 0xB4, 0);
-        sub_8078DB0(ANIM_PALETTE_BOSS_6_B, 0, 0xB4, 0);
+        sub_8078DB0(ANIM__ID(SA3, PALETTE_BOSS_6_A), 0, 0xB4, 0);
+        sub_8078DB0(ANIM__ID(SA3, PALETTE_BOSS_6_B), 0, 0xB4, 0);
 
         if (CURRENT_GAME_MODE == GAME_MODE_MP_STORY_COOP) {
             if (gStageData.playerIndex == PLAYER_1) {

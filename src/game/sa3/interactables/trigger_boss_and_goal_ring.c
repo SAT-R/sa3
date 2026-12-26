@@ -90,7 +90,7 @@ void CreateBossTriggerZoneOutline(TriggerBossOrGoal *trig)
     outline->maxY = I(camState->qMaxY);
 
     s->tiles = VramMalloc(4);
-    s->anim = ANIM_SEESAW_1;
+    s->anim = ANIM__ID(SA3, SEESAW_1);
     s->variant = 3;
     s->prevVariant = -1;
     s->oamFlags = SPRITE_OAM_ORDER(0);

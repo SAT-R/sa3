@@ -127,11 +127,11 @@ void sub_80407AC(Sprite *s)
 {
     if (gStageData.zone == ZONE_7) {
         s->tiles = ALLOC_TILES(ANIM_MUD_FX_CHAOS_ANGEL);
-        s->anim = ANIM_MUD_FX_CHAOS_ANGEL;
+        s->anim = ANIM__ID(SA3, MUD_FX_CHAOS_ANGEL);
         s->variant = 0;
     } else {
         s->tiles = ALLOC_TILES(ANIM_MUD_FX);
-        s->anim = ANIM_MUD_FX;
+        s->anim = ANIM__ID(SA3, MUD_FX);
         s->variant = 0;
     }
 

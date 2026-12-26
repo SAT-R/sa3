@@ -206,7 +206,7 @@ static void InitSprite(Sprite *s)
 
         case ZONE_6: {
             s->tiles = ALLOC_TILES(ANIM_PLATFORM_ON_A_PATH_6);
-            s->anim = ANIM_PLATFORM_ON_A_PATH_6;
+            s->anim = ANIM__ID(SA3, PLATFORM_ON_A_PATH_6);
             s->variant = 0;
         } break;
 
