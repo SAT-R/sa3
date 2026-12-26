@@ -424,7 +424,7 @@ void sub_8048D98(PandaCart *cart)
         Sprite *s = &cart->sprB8[i];
 
         s->tiles = tiles;
-        s->anim = ANIM_ROCKET;
+        s->anim = ANIM__ID(SA3, ROCKET);
         s->variant = tileInfo[i][SPTI_PATTERN];
         s->oamFlags = SPRITE_OAM_ORDER(8);
         s->animCursor = 0;
@@ -499,7 +499,7 @@ void sub_8048FF8(Sprite *s)
                           + MAX_TILES_VARIANT(ANIM_ROCKET, 1) //
                           + MAX_TILES_VARIANT(ANIM_ROCKET, 2) //
                           + MAX_TILES_VARIANT(ANIM_ROCKET, 3));
-    s->anim = ANIM_PANDA_CART;
+    s->anim = ANIM__ID(SA3, PANDA_CART);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(12);
     s->animCursor = 0;

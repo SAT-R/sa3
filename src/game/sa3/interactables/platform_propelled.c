@@ -242,7 +242,7 @@ static void InitSprite(Sprite *s)
     PlatformPropelled *platform = TASK_DATA(gCurTask);
 
     s->tiles = ALLOC_TILES(ANIM_PROPELLER_BUTTON_PLATFORM);
-    s->anim = ANIM_PROPELLER_BUTTON_PLATFORM;
+    s->anim = ANIM__ID(SA3, PROPELLER_BUTTON_PLATFORM);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;

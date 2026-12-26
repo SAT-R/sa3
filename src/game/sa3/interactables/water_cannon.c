@@ -47,7 +47,7 @@ static inline void InitWaterEffectSprite_inline(WaterCannon *cannon)
 {
     Sprite *s = &cannon->s2;
     s->tiles = cannon->tiles + MAX_TILES(ANIM_WATER_CANNON) * TILE_SIZE_4BPP;
-    s->anim = ANIM_WATER_CANNON_SPLASH;
+    s->anim = ANIM__ID(SA3, WATER_CANNON_SPLASH);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(12);
     s->animCursor = 0;
@@ -158,7 +158,7 @@ void sub_803F188(WaterCannon *cannon)
 
     s = &cannon->s;
     s->tiles = tiles;
-    s->anim = ANIM_WATER_CANNON;
+    s->anim = ANIM__ID(SA3, WATER_CANNON);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(12);
     s->animCursor = 0;
@@ -258,7 +258,7 @@ void InitWaterEffectSprite(WaterCannon *cannon)
 {
     Sprite *s = &cannon->s2;
     s->tiles = cannon->tiles + MAX_TILES(ANIM_WATER_CANNON) * TILE_SIZE_4BPP;
-    s->anim = ANIM_WATER_CANNON_SPLASH;
+    s->anim = ANIM__ID(SA3, WATER_CANNON_SPLASH);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(12);
     s->animCursor = 0;

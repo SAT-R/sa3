@@ -74,7 +74,7 @@ static void Task_ToyBalloon(void)
     for (i = 0; i < NUM_SINGLE_PLAYER_CHARS; i++) {
         p = GET_SP_PLAYER_V0(i);
 
-        if (!sub_802C0D4(p) && (s->anim == ANIM_TOY_BALLOON)) {
+        if (!sub_802C0D4(p) && (s->anim == ANIM__ID(SA3, TOY_BALLOON))) {
             if (sub_8020700(s, balloon->worldX, balloon->worldY, 0, p, 0)) {
                 if (p->qSpeedAirX > Q(2.5)) {
                     SetPlayerCallback(p, Player_8009B4C);
@@ -139,11 +139,11 @@ static void TaskDestructor_ToyBalloon(struct Task *t)
     VramFree(balloon->s.tiles);
 }
 
-static void ToyBalloon_InitSprite(Sprite *s, u16 variant)
+static void ToyBalloon_InitSprite(Sprite *s, u16 pattern)
 {
     s->tiles = ALLOC_TILES(ANIM_TOY_BALLOON);
-    s->anim = ANIM_TOY_BALLOON;
-    s->variant = variant;
+    s->anim = ANIM__ID(SA3, TOY_BALLOON);
+    s->variant = pattern;
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;
     s->qAnimDelay = 0;
@@ -155,8 +155,8 @@ static void ToyBalloon_InitSprite(Sprite *s, u16 variant)
     UpdateSpriteAnimation(s);
 }
 
-static void sub_804BAEC(Sprite *s, u16 variant)
+static void sub_804BAEC(Sprite *s, u16 pattern)
 {
     s->anim = ANIM_TOY_BALLOON_POPPED;
-    s->variant = variant;
+    s->variant = pattern;
 }

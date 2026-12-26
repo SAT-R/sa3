@@ -133,7 +133,7 @@ void TaskDestructor_FactoryRing(struct Task *t)
 void FactoryRing_InitSprite(Sprite *s)
 {
     s->tiles = ALLOC_TILES(ANIM_FACTORY_RING);
-    s->anim = ANIM_FACTORY_RING;
+    s->anim = ANIM__ID(SA3, FACTORY_RING);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;

@@ -268,7 +268,7 @@ void TaskDestructor_UfoPlatform(struct Task *t)
 static void InitSprite(Sprite *s)
 {
     s->tiles = ALLOC_TILES(ANIM_UFO_PLATFORM);
-    s->anim = ANIM_UFO_PLATFORM;
+    s->anim = ANIM__ID(SA3, UFO_PLATFORM);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;

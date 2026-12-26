@@ -212,7 +212,7 @@ void sub_80499B8(Sprite *s)
     // but for this IA, tiles are stored in a "pseudo-compressed" way,
     // so we have to come up with a different macro.
     s->tiles = VramMalloc(26);
-    s->anim = ANIM_GONDOLA;
+    s->anim = ANIM__ID(SA3, GONDOLA);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;

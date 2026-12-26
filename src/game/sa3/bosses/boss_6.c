@@ -920,7 +920,7 @@ NONMATCH("asm/non_matching/game/sa3/bosses/boss_6__CreateEggPinballOuterPlatform
     platform->players[1] = boss->players[1];
     boss->unk34[param3] = &platform->unk24;
     s->tiles = VramMalloc(18);
-    s->anim = ANIM_PLATFORM_BOSS_6;
+    s->anim = ANIM__ID(SA3, PLATFORM_BOSS_6);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(18);
     s->animCursor = 0;

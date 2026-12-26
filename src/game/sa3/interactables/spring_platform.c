@@ -222,7 +222,7 @@ static void InitSprite(Sprite *s, u16 param1)
         s->variant = 0;
     } else {
         s->tiles = ALLOC_TILES(ANIM_SPRING_PLATFORM_6);
-        s->anim = ANIM_SPRING_PLATFORM_6;
+        s->anim = ANIM__ID(SA3, SPRING_PLATFORM_6);
         s->variant = 0;
     }
 

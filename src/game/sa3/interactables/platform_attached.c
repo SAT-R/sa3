@@ -143,11 +143,11 @@ void sub_803EBE0(Sprite *s, Sprite2 *s2)
         patterns[1] = ANIM__PATTERN(SA3, BUNGEE_CORD, NODE);
     } else {
         tileSizes[0] = MAX_TILES_VARIANT(ANIM_ATTACHED_PLATFORM, 0);
-        anims[0] = ANIM_ATTACHED_PLATFORM;
+        anims[0] = ANIM__ID(SA3, ATTACHED_PLATFORM);
         patterns[0] = 0;
 
         tileSizes[1] = MAX_TILES_VARIANT(ANIM_ATTACHED_PLATFORM, 2);
-        anims[1] = ANIM_ATTACHED_PLATFORM;
+        anims[1] = ANIM__ID(SA3, ATTACHED_PLATFORM);
         patterns[1] = 2;
     }
 

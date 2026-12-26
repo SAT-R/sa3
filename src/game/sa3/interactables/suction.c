@@ -178,7 +178,7 @@ void sub_80433C8(Suction *suction)
     } else {
         if (suction->unk68 & 0x2) {
             s->tiles = ALLOC_TILES(ANIM_SUCTION_3_VERTICAL);
-            s->anim = ANIM_SUCTION_3_VERTICAL;
+            s->anim = ANIM__ID(SA3, SUCTION_3_VERTICAL);
             s->variant = 0;
 
             if (suction->unk68 & 0x1) {
@@ -186,7 +186,7 @@ void sub_80433C8(Suction *suction)
             }
         } else {
             s->tiles = ALLOC_TILES(ANIM_SUCTION_3_HORIZONTAL);
-            s->anim = ANIM_SUCTION_3_HORIZONTAL;
+            s->anim = ANIM__ID(SA3, SUCTION_3_HORIZONTAL);
             s->variant = 0;
 
             if (suction->unk68 & 0x1) {

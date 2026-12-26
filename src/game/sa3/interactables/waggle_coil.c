@@ -119,10 +119,8 @@ void sub_804018C(void)
     WaggleCoil *coil = TASK_DATA(gCurTask);
     Sprite *s = &coil->s;
     MapEntity *me = coil->base.me;
-    s32 worldX, worldY;
-
-    worldX = TO_WORLD_POS(coil->base.meX, coil->base.regionX);
-    worldY = TO_WORLD_POS(me->y, coil->base.regionY);
+    CamCoord worldX = TO_WORLD_POS(coil->base.meX, coil->base.regionX);
+    CamCoord worldY = TO_WORLD_POS(me->y, coil->base.regionY);
 
     if (!IsWorldPtActive(worldX, worldY)) {
         me->x = coil->base.meX;

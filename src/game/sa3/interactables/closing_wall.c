@@ -172,7 +172,7 @@ void sub_804AC58(ClosingWall *wall)
 
     s = &wall->s[0];
     s->tiles = wall->tiles;
-    s->anim = ANIM_CLOSING_WALL;
+    s->anim = ANIM__ID(SA3, CLOSING_WALL);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;
@@ -186,7 +186,7 @@ void sub_804AC58(ClosingWall *wall)
 
     s = &wall->s[1];
     s->tiles = wall->tiles;
-    s->anim = ANIM_CLOSING_WALL;
+    s->anim = ANIM__ID(SA3, CLOSING_WALL);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;

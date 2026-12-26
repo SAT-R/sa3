@@ -119,7 +119,7 @@ void CreateEntity_Rocket(MapEntity *me, u16 regionX, u16 regionY, u8 id)
         Sprite *s = &rocket->sprites[i];
 
         s->tiles = tiles;
-        s->anim = ANIM_ROCKET;
+        s->anim = ANIM__ID(SA3, ROCKET);
         s->variant = tileInfo[i][SPTI_PATTERN];
 
         s->oamFlags = (i == 0) ? (SPRITE_FLAG(X_FLIP, 1) | SPRITE_FLAG(MOSAIC, 1)) : SPRITE_FLAG_MASK_MOSAIC;

@@ -140,10 +140,10 @@ void sub_804B0F8(Sprite *s, s16 param1)
     s->tiles = ALLOC_TILES(ANIM_ICE_LAUNCHER);
 
     if (param1 == 0) {
-        s->anim = ANIM_ICE_LAUNCHER;
+        s->anim = ANIM__ID(SA3, ICE_LAUNCHER);
         s->variant = 0;
     } else {
-        s->anim = ANIM_ICE_LAUNCHER;
+        s->anim = ANIM__ID(SA3, ICE_LAUNCHER);
         s->variant = 2;
 
         if (param1 == 1) {

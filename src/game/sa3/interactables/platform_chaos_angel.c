@@ -177,7 +177,7 @@ void TaskDestructor_PlatformChaosAngel(struct Task *t)
 static void InitSprite(Sprite *s)
 {
     s->tiles = ALLOC_TILES(ANIM_FALL_PLATFORM_CA);
-    s->anim = ANIM_FALL_PLATFORM_CA;
+    s->anim = ANIM__ID(SA3, FALL_PLATFORM_CA);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;

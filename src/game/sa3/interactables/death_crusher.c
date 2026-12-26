@@ -232,11 +232,11 @@ static void InitSprite(Sprite *s, u8 hasLED)
 {
     if (!hasLED) {
         s->tiles = ALLOC_TILES(ANIM_DEATH_CRUSHER_NO_LED);
-        s->anim = ANIM_DEATH_CRUSHER_NO_LED;
+        s->anim = ANIM__ID(SA3, DEATH_CRUSHER_NO_LED);
         s->variant = 0;
     } else {
         s->tiles = ALLOC_TILES(ANIM_DEATH_CRUSHER_SPIKED);
-        s->anim = ANIM_DEATH_CRUSHER;
+        s->anim = ANIM__ID(SA3, DEATH_CRUSHER);
         s->variant = 0;
     }
 
@@ -291,36 +291,36 @@ static void UpdateAnimations(void)
         timeAlive = crusher->timeAlive;
         if (timeAlive == 0) {
             // With LED, off
-            s->anim = ANIM_DEATH_CRUSHER;
+            s->anim = ANIM__ID(SA3, DEATH_CRUSHER);
             s->variant = 0;
         } else if (timeAlive < 174) {
             // With LED, on
-            s->anim = ANIM_DEATH_CRUSHER;
+            s->anim = ANIM__ID(SA3, DEATH_CRUSHER);
             s->variant = 1;
             s->animSpeed = timeAlive / 8u;
         } else if (timeAlive < 180) {
-            s->anim = ANIM_DEATH_CRUSHER_SPIKED;
+            s->anim = ANIM__ID(SA3, DEATH_CRUSHER_SPIKED);
             s->variant = 0;
             s->animSpeed = SPRITE_ANIM_SPEED(1.0);
         } else if (timeAlive < 182) {
-            s->anim = ANIM_DEATH_CRUSHER_SPIKED;
+            s->anim = ANIM__ID(SA3, DEATH_CRUSHER_SPIKED);
             s->variant = 1;
         } else if (timeAlive < 184) {
-            s->anim = ANIM_DEATH_CRUSHER_SPIKED;
+            s->anim = ANIM__ID(SA3, DEATH_CRUSHER_SPIKED);
             s->variant = 2;
         } else if (timeAlive < 304) {
-            s->anim = ANIM_DEATH_CRUSHER_SPIKED;
+            s->anim = ANIM__ID(SA3, DEATH_CRUSHER_SPIKED);
             s->variant = 3;
         } else if (timeAlive < 306) {
-            s->anim = ANIM_DEATH_CRUSHER_SPIKED;
+            s->anim = ANIM__ID(SA3, DEATH_CRUSHER_SPIKED);
             s->variant = 2;
         } else if (timeAlive < 308) {
-            s->anim = ANIM_DEATH_CRUSHER_SPIKED;
+            s->anim = ANIM__ID(SA3, DEATH_CRUSHER_SPIKED);
             s->variant = 1;
         } else if (timeAlive < 320) {
             // Remove (bounds of) 2nd hitbox
             CPU_FILL(0, &s->hitboxes[1].b, sizeof(s->hitboxes[0].b), 16);
-            s->anim = ANIM_DEATH_CRUSHER;
+            s->anim = ANIM__ID(SA3, DEATH_CRUSHER);
             s->variant = 0;
         }
     }

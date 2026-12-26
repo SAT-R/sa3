@@ -127,7 +127,7 @@ static void InitSprites(SpecialSpring *spring)
 {
     Sprite *s = &spring->s0;
     s->tiles = ALLOC_TILES(ANIM_SPECIAL_SPRING);
-    s->anim = ANIM_SPECIAL_SPRING;
+    s->anim = ANIM__ID(SA3, SPECIAL_SPRING);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;

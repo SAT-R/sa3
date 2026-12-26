@@ -249,23 +249,23 @@ void sub_80417F0(BonusUfo *ufo)
 
         if (ufo->unkB1 == ACT_BOSS) {
             if (IS_ACT_COMPLETE(zone, BOSS)) {
-                s->anim = ANIM_BONUS_UFO;
+                s->anim = ANIM__ID(SA3, BONUS_UFO);
                 ufo->unkB0 = 8; // "closed"
             } else {
                 if (ARE_STAGE_ACTS_COMPLETE(zone)) {
-                    s->anim = ANIM_BONUS_UFO;
+                    s->anim = ANIM__ID(SA3, BONUS_UFO);
                     ufo->unkB0 = 4; // "active"
                 } else {
-                    s->anim = ANIM_BONUS_UFO;
+                    s->anim = ANIM__ID(SA3, BONUS_UFO);
                     ufo->unkB0 = 7;
                 }
             }
         } else if (((ufo->unkB1 == ACT_BONUS_CAPSULE) && !(gStageData.unkBE[zone] & 0x1))
                    || ((ufo->unkB1 == ACT_BONUS_ENEMIES) && !(gStageData.unkBE[zone] & 0x2))) {
-            s->anim = ANIM_BONUS_UFO;
+            s->anim = ANIM__ID(SA3, BONUS_UFO);
             ufo->unkB0 = 0;
         } else {
-            s->anim = ANIM_BONUS_UFO;
+            s->anim = ANIM__ID(SA3, BONUS_UFO);
             ufo->unkB0 = 3;
         }
         // _080418D6
@@ -287,7 +287,7 @@ void sub_80417F0(BonusUfo *ufo)
         UpdateSpriteAnimation(s);
 
         s3->tiles = tilesRay;
-        s3->anim = ANIM_BONUS_UFO_RAY;
+        s3->anim = ANIM__ID(SA3, BONUS_UFO_RAY);
         s3->variant = 0;
         s3->oamFlags = SPRITE_OAM_ORDER(12);
         s3->animCursor = 0;

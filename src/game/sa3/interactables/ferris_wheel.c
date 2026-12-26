@@ -198,7 +198,7 @@ void sub_8046E20(FerrisWheel *wheel)
 
     s = &wheel->s;
     s->tiles = wheel->tiles;
-    s->anim = ANIM_FERRIS_WHEEL;
+    s->anim = ANIM__ID(SA3, FERRIS_WHEEL);
     s->variant = 1;
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;
@@ -212,7 +212,7 @@ void sub_8046E20(FerrisWheel *wheel)
 
     s2 = &wheel->s2;
     s2->tiles = wheel->tiles + MAX_TILES_VARIANT(ANIM_FERRIS_WHEEL, 0) * TILE_SIZE_4BPP;
-    s2->anim = ANIM_FERRIS_WHEEL;
+    s2->anim = ANIM__ID(SA3, FERRIS_WHEEL);
     s2->variant = 0;
     s2->oamFlags = SPRITE_OAM_ORDER(24);
     s2->animCursor = 0;

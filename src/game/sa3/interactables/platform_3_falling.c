@@ -145,7 +145,7 @@ void sub_8042EA8(PlatformMaybeFalling *platform)
     for (i = 0; i < (s32)ARRAY_COUNT(platform->sprites); i++) {
         Sprite *s = &platform->sprites[i];
         s->tiles = platform->tiles;
-        s->anim = ANIM_PLATFORM_3_0;
+        s->anim = ANIM__ID(SA3, PLATFORM_3_0);
         s->variant = 0;
         s->oamFlags = SPRITE_OAM_ORDER(24);
         s->animCursor = 0;

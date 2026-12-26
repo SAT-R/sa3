@@ -635,6 +635,46 @@ typedef enum {
     /* 897 */ ANIM__ID(SA3, PLATFORM_SH),
     /* 898 */ ANIM__ID(SA3, PLATFORM_ON_A_PATH_3),
     /* 899 */ ANIM__ID(SA3, BREAKABLE_WALL_3),
+    /* 900 */ ANIM__ID(SA3, PLATFORM_3_0),
+    /* 901 */ ANIM__ID(SA3, SUCTION_3_VERTICAL),
+    /* 902 */ ANIM__ID(SA3, SUCTION_3_HORIZONTAL),
+    /* 903 */ ANIM__ID(SA3, DEATH_CRUSHER_SPIKED),
+    /* 904 */ ANIM__ID(SA3, DEATH_CRUSHER_NO_LED),
+    /* 905 */ ANIM__ID(SA3, DEATH_CRUSHER),
+    /* 906 */ ANIM__ID(SA3, PLATFORM_CRUMBLING_3_IDLE), // Might instead be ANIM_PLATFORM_FALLING_3 ?
+    /* 907 */ ANIM__ID(SA3, PLATFORM_CRUMBLING_3),
+    /* 908 */ ANIM__ID(SA3, PROPELLER_BUTTON_PLATFORM),
+    /* 909 */ ANIM__ID(SA3, PLATFORM_SQUARE_3),
+    /* 910 */ ANIM__ID(SA3, WATER_CANNON),
+    /* 911 */ ANIM__ID(SA3, FACTORY_RING),
+    /* 912 */ ANIM__ID(SA3, SPECIAL_SPRING),
+    /* 913 */ ANIM__ID(SA3, BONUS_UFO),
+    /* 914 */ ANIM__ID(SA3, BONUS_UFO_RAY),
+    /* 915 */ ANIM__ID(SA3, ROCKET),
+    /* 916 */ ANIM__ID(SA3, FERRIS_WHEEL),
+    /* 917 */ ANIM__ID(SA3, TOY_BALLOON),
+    /* 918 */ ANIM__ID(SA3, SPRING_IN_A_BOX),
+    /* 919 */ ANIM__ID(SA3, PANDA_CART),
+    /* 920 */ ANIM__ID(SA3, PENDULUM),
+    /* 921 */ ANIM__ID(SA3, PLATFORM_SPIKED),
+    /* 922 */ ANIM__ID(SA3, ICE_SPIKE),
+    /* 923 */ ANIM__ID(SA3, ICE_LAUNCHER),
+    /* 924 */ ANIM__ID(SA3, WINDUP_BLOCK),
+    /* 925 */ ANIM__ID(SA3, MINECART),
+    /* 926 */ ANIM__ID(SA3, AIR_BUBBLES),
+    /* 927 */ ANIM__ID(SA3, ATTACHED_PLATFORM),
+    /* 928 */ ANIM__ID(SA3, GONDOLA),
+    /* 929 */ ANIM__ID(SA3, BOULDER),
+    /* 930 */ ANIM__ID(SA3, CLOSING_WALL),
+    /* 931 */ ANIM__ID(SA3, UFO_PLATFORM),
+    /* 932 */ ANIM__ID(SA3, PLATFORM_CA),
+    /* 933 */ ANIM__ID(SA3, FALL_PLATFORM_CA),
+    /* 934 */ ANIM__ID(SA3, WATER_CANNON_SPLASH),
+    /* 935 */ ANIM__ID(SA3, PLATFORM_CRUMBLING_7),
+    /* 936 */ ANIM__ID(SA3, SPRING_6),
+    /* 937 */ ANIM__ID(SA3, PLATFORM_BOSS_6), // TODO: Is it used elsewhere?
+    /* 938 */ ANIM__ID(SA3, PLATFORM_CRUMBLING_6),
+    /* 939 */ ANIM__ID(SA3, SPRING_PLATFORM_6),
 
     /* 995 */ ANIM__ID(SA3, BUTTON_SPRING_6) = 995,
 
@@ -1011,46 +1051,6 @@ typedef enum {
     ANIM__PATTERN_COUNT(SA3, BUNGEE_CORD),
 } EAnimPatternSA3;
 
-#define ANIM_PLATFORM_3_0              900
-#define ANIM_SUCTION_3_VERTICAL        901
-#define ANIM_SUCTION_3_HORIZONTAL      902
-#define ANIM_DEATH_CRUSHER_SPIKED      903
-#define ANIM_DEATH_CRUSHER_NO_LED      904
-#define ANIM_DEATH_CRUSHER             905
-#define ANIM_PLATFORM_CRUMBLING_3_IDLE 906 // Might instead be ANIM_PLATFORM_FALLING_3 ?
-#define ANIM_PLATFORM_CRUMBLING_3      907
-#define ANIM_PROPELLER_BUTTON_PLATFORM 908
-#define ANIM_PLATFORM_SQUARE_3         909
-#define ANIM_WATER_CANNON              910
-#define ANIM_FACTORY_RING              911
-#define ANIM_SPECIAL_SPRING            912
-#define ANIM_BONUS_UFO                 913
-#define ANIM_BONUS_UFO_RAY             914
-#define ANIM_ROCKET                    915
-#define ANIM_FERRIS_WHEEL              916
-#define ANIM_TOY_BALLOON               917
-#define ANIM_SPRING_IN_A_BOX           918
-#define ANIM_PANDA_CART                919
-#define ANIM_PENDULUM                  920
-#define ANIM_PLATFORM_SPIKED           921
-#define ANIM_ICE_SPIKE                 922
-#define ANIM_ICE_LAUNCHER              923
-#define ANIM_WINDUP_BLOCK              924
-#define ANIM_MINECART                  925
-#define ANIM_AIR_BUBBLES               926
-#define ANIM_ATTACHED_PLATFORM         927
-#define ANIM_GONDOLA                   928
-#define ANIM_BOULDER                   929
-#define ANIM_CLOSING_WALL              930
-#define ANIM_UFO_PLATFORM              931
-#define ANIM_PLATFORM_CA               932
-#define ANIM_FALL_PLATFORM_CA          933
-#define ANIM_WATER_CANNON_SPLASH       934
-#define ANIM_PLATFORM_CRUMBLING_7      935
-#define ANIM_SPRING_6                  936
-#define ANIM_PLATFORM_BOSS_6           937 // TODO: Is it used elsewhere?
-#define ANIM_PLATFORM_CRUMBLING_6      938
-#define ANIM_SPRING_PLATFORM_6         939
 #define ANIM_MAZE                      940 // 0=Std, 1=Blink Left, 2=Blink Right, 3=Downward std, 6=Corner, 7=Un-Launcher
 #define ANIM_ACCORDION_SPRING_6        941
 #define ANIM_PLATFORM_ON_A_PATH_6      942

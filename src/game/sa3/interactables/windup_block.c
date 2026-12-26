@@ -523,7 +523,7 @@ void sub_804783C(WindupBlock *block)
             s->variant = 3;
         } else {
             s->tiles = ALLOC_TILES_VARIANT(ANIM_WINDUP_BLOCK, 1);
-            s->anim = ANIM_WINDUP_BLOCK;
+            s->anim = ANIM__ID(SA3, WINDUP_BLOCK);
             s->variant = 3;
         }
 
@@ -538,7 +538,7 @@ void sub_804783C(WindupBlock *block)
             s->variant = 1;
         } else {
             s->tiles = ALLOC_TILES_VARIANT(ANIM_WINDUP_BLOCK, 1);
-            s->anim = ANIM_WINDUP_BLOCK;
+            s->anim = ANIM__ID(SA3, WINDUP_BLOCK);
             s->variant = 1;
         }
     }
@@ -563,7 +563,7 @@ void sub_804783C(WindupBlock *block)
 
         } else {
             s->tiles = ALLOC_TILES_VARIANT(ANIM_WINDUP_BLOCK, 2);
-            s->anim = ANIM_WINDUP_BLOCK;
+            s->anim = ANIM__ID(SA3, WINDUP_BLOCK);
             s->variant = 2;
         }
     } else {
@@ -573,7 +573,7 @@ void sub_804783C(WindupBlock *block)
             s->variant = 0;
         } else {
             s->tiles = ALLOC_TILES_VARIANT(ANIM_WINDUP_BLOCK, 0);
-            s->anim = ANIM_WINDUP_BLOCK;
+            s->anim = ANIM__ID(SA3, WINDUP_BLOCK);
             s->variant = 0;
         }
     }

@@ -183,7 +183,7 @@ NONMATCH("asm/non_matching/game/interactables/pendulum__sub_804BEE4.inc", void s
     if (zone == ZONE_6) {
         anim = ANIM_PENDULUM_CYBER;
     } else {
-        anim = ANIM_PENDULUM;
+        anim = ANIM__ID(SA3, PENDULUM);
     }
 
     // TODO: Create a macro for this kind of situation.

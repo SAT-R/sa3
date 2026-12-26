@@ -14874,7 +14874,7 @@ void sub_80173F0(Player *p)
     s = &strc->s;
     s->tiles = vram;
     s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
-    s->anim = ANIM_FACTORY_RING;
+    s->anim = ANIM__ID(SA3, FACTORY_RING);
     s->x = 0;
     s->y = 0;
     s->oamFlags = SPRITE_OAM_ORDER(0);
@@ -14893,7 +14893,7 @@ void sub_80173F0(Player *p)
     s = &strc->s2;
     s->tiles = (vram + 0x120);
     s->frameFlags = SPRITE_FLAG(PRIORITY, 1);
-    s->anim = ANIM_FACTORY_RING;
+    s->anim = ANIM__ID(SA3, FACTORY_RING);
     s->x = 0;
     s->y = 0;
     s->oamFlags = SPRITE_OAM_ORDER(0);

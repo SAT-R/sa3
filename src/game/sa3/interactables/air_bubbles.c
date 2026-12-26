@@ -61,7 +61,7 @@ void CreateEntity_AirBubbles(MapEntity *me, u16 regionX, u16 regionY, u8 id)
     s = &bubbles->s;
     s->tiles = ALLOC_TILES_VARIANT(ANIM_AIR_BUBBLES, 1);
     s->oamFlags = SPRITE_OAM_ORDER(12);
-    s->anim = ANIM_AIR_BUBBLES;
+    s->anim = ANIM__ID(SA3, AIR_BUBBLES);
     s->variant = 1;
     s->qAnimDelay = 0;
     s->prevVariant = -1;
@@ -164,7 +164,7 @@ void CreateBigAirBubble(s16 worldX, s16 worldY, u8 variant)
     s = &bubble->s;
     s->tiles = tiles;
     s->oamFlags = SPRITE_OAM_ORDER(12);
-    s->anim = ANIM_AIR_BUBBLES;
+    s->anim = ANIM__ID(SA3, AIR_BUBBLES);
     s->variant = variant;
     s->qAnimDelay = 0;
     s->prevVariant = -1;

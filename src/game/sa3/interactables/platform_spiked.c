@@ -89,7 +89,7 @@ void CreateEntity_PlatformSpiked(MapEntity *me, u16 regionX, u16 regionY, u8 id)
 
     s = &platform->s;
     s->tiles = ALLOC_TILES(ANIM_PLATFORM_SPIKED);
-    s->anim = ANIM_PLATFORM_SPIKED;
+    s->anim = ANIM__ID(SA3, PLATFORM_SPIKED);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;

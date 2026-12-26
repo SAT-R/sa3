@@ -119,7 +119,7 @@ void Task_Minecart(void)
             cart->qUnk88 = Q(0);
             cart->qUnk8C = 0;
 
-            s->anim = ANIM_MINECART;
+            s->anim = ANIM__ID(SA3, MINECART);
             s->variant = 1;
 
             if (cart->player == 0) {
@@ -401,7 +401,7 @@ void sub_804831C(Minecart *cart)
     }
 
     s->tiles = cart->tiles;
-    s->anim = ANIM_MINECART;
+    s->anim = ANIM__ID(SA3, MINECART);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(12);
     s->animCursor = 0;
@@ -427,7 +427,7 @@ void sub_8048384(Minecart *cart)
 
     if (cart->tiles) {
         s->tiles = cart->tiles;
-        s->anim = ANIM_MINECART;
+        s->anim = ANIM__ID(SA3, MINECART);
         s->variant = 2;
         s->oamFlags = SPRITE_OAM_ORDER(8);
         s->animCursor = 0;
@@ -440,7 +440,7 @@ void sub_8048384(Minecart *cart)
         UpdateSpriteAnimation(s);
 
         s2->tiles = cart->tiles + MAX_TILES_VARIANT(ANIM_MINECART, 2) * TILE_SIZE_4BPP;
-        s2->anim = ANIM_MINECART;
+        s2->anim = ANIM__ID(SA3, MINECART);
         s2->variant = 3;
         s2->oamFlags = SPRITE_OAM_ORDER(8);
         s2->animCursor = 0;

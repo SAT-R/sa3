@@ -90,7 +90,7 @@ void CreateEntity_IceSpike(MapEntity *me, u16 regionX, u16 regionY, u8 id)
     s = &spike->s;
     s->tiles = tiles;
     s->oamFlags = SPRITE_OAM_ORDER(24);
-    s->anim = ANIM_ICE_SPIKE;
+    s->anim = ANIM__ID(SA3, ICE_SPIKE);
     s->variant = 0;
     s->qAnimDelay = 0;
     s->prevVariant = -1;
@@ -105,7 +105,7 @@ void CreateEntity_IceSpike(MapEntity *me, u16 regionX, u16 regionY, u8 id)
         s = &spike->s2[i];
         s->tiles = tiles;
         s->oamFlags = SPRITE_OAM_ORDER(24);
-        s->anim = ANIM_ICE_SPIKE;
+        s->anim = ANIM__ID(SA3, ICE_SPIKE);
         s->variant = 1 + i;
         s->qAnimDelay = 0;
         s->prevVariant = -1;

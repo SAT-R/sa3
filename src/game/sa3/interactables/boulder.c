@@ -359,7 +359,7 @@ void InitBoulderSprite(Boulder *boulder)
     }
 
     s->tiles = boulder->tiles;
-    s->anim = ANIM_BOULDER;
+    s->anim = ANIM__ID(SA3, BOULDER);
     s->variant = 0;
     s->oamFlags = SPRITE_OAM_ORDER(24);
     s->animCursor = 0;
@@ -383,7 +383,7 @@ void InitDebrisSprites(Boulder *boulder)
 
     s = &boulder->s;
     s->tiles = boulder->tiles;
-    s->anim = ANIM_BOULDER;
+    s->anim = ANIM__ID(SA3, BOULDER);
     s->variant = 1;
     s->oamFlags = SPRITE_OAM_ORDER(8);
     s->animCursor = 0;
@@ -397,7 +397,7 @@ void InitDebrisSprites(Boulder *boulder)
 
     s = &boulder->s2;
     s->tiles = boulder->tiles + MAX_TILES_VARIANT(ANIM_BOULDER, 1) * TILE_SIZE_4BPP;
-    s->anim = ANIM_BOULDER;
+    s->anim = ANIM__ID(SA3, BOULDER);
     s->variant = 2;
     s->oamFlags = SPRITE_OAM_ORDER(8);
     s->animCursor = 0;
